@@ -44,6 +44,7 @@ export class RuleEngine {
     private readonly getReopenWindowSeconds: () => number,
     metadataKey: Buffer | null = null,
     private readonly linkLimit = 100,
+    private readonly getSuppressionWindowSeconds: () => number = () => 0,
   ) {
     this.events = new EventRepository(db, metadataKey);
     this.rules = new RuleRepository(db);
@@ -52,7 +53,7 @@ export class RuleEngine {
   runOnce(nowOverride?: Date): EvaluationSummary {
     const now = nowOverride ?? this.clock.now();
     const summary = emptySummary();
-    const enabledRules = this.rules.listEnabled();
+    const enabledRules = [...this.rules.listEnabled()].sort((a, b) => b.priority - a.priority);
     for (const rule of enabledRules) {
       this.evaluateRule(rule, now, summary);
     }
@@ -68,7 +69,7 @@ export class RuleEngine {
   evaluateService(service: string, nowOverride?: Date): EvaluationSummary {
     const now = nowOverride ?? this.clock.now();
     const summary = emptySummary();
-    const rules = this.rules.listEnabled();
+    const rules = [...this.rules.listEnabled()].sort((a, b) => b.priority - a.priority);
     for (const rule of rules) {
       if (!serviceMatchesPattern(rule.servicePattern, service)) continue;
       this.evaluateRule(rule, now, summary, service);
@@ -117,6 +118,24 @@ export class RuleEngine {
           lastTriggeredAt,
         });
         if (!evaluation.shouldFire) continue;
+        const suppressionWindow = this.getSuppressionWindowSeconds();
+        if (suppressionWindow > 0) {
+          const since = new Date(now.getTime() - suppressionWindow * 1000).toISOString();
+          const recent = this.incidents.findRecentActiveByServiceEnvironment(
+            group.service,
+            group.environment,
+            since,
+          );
+          const suppressedByHigher = recent.some((incident) => {
+            if (!incident.ruleId || incident.ruleId === rule.id) return false;
+            const other = this.rules.findById(incident.ruleId, true);
+            return Boolean(other && other.priority > rule.priority);
+          });
+          if (suppressedByHigher) {
+            summary.suppressed += 1;
+            continue;
+          }
+        }
         const matchingEvents = this.events.matchEventsForRule(
           {
             ...query,

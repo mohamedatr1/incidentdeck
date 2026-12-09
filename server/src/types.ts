@@ -45,6 +45,7 @@ export interface AlertRule {
   windowSeconds: number;
   cooldownSeconds: number;
   reopenWindowSeconds: number | null;
+  priority: number;
   incidentSeverity: Severity;
   enabled: boolean;
   createdBy: string | null;

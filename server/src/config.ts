@@ -36,6 +36,7 @@ const envSchema = z.object({
   OIDC_CLIENT_SECRET: z.string().max(512).optional(),
   OIDC_REDIRECT_URI: z.string().max(1024).optional(),
   OIDC_DEFAULT_ROLE: z.enum(['viewer', 'responder']).default('viewer'),
+  PAGERDUTY_ROUTING_KEY: z.string().max(512).optional(),
   TLS_CERT_PATH: z.string().max(1024).optional(),
   TLS_KEY_PATH: z.string().max(1024).optional(),
 });
@@ -66,6 +67,7 @@ export interface AppConfig {
   autoMigrate: boolean;
   shutdownTimeoutMs: number;
   webhookSecret: string | null;
+  pagerDutyRoutingKey: string | null;
   mfaEncryptionKey: Buffer | null;
   metadataEncryptionKey: Buffer | null;
   ruleLinkLimit: number;
@@ -111,6 +113,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     autoMigrate: value.AUTO_MIGRATE,
     shutdownTimeoutMs: value.SHUTDOWN_TIMEOUT_MS,
     webhookSecret: value.NOTIFICATION_WEBHOOK_SECRET ?? null,
+    pagerDutyRoutingKey: value.PAGERDUTY_ROUTING_KEY ?? null,
     mfaEncryptionKey: null,
     metadataEncryptionKey: null,
     ruleLinkLimit: value.RULE_LINK_LIMIT,

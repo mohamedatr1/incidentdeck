@@ -109,6 +109,7 @@ export const ruleCreateSchema = z
     windowSeconds: z.coerce.number().int().min(1).max(86_400),
     cooldownSeconds: z.coerce.number().int().min(0).max(604_800),
     reopenWindowSeconds: z.coerce.number().int().min(0).max(604_800).optional().nullable(),
+    priority: z.coerce.number().int().min(-100).max(100).default(0),
     incidentSeverity: z.enum(SEVERITIES),
     enabled: z.boolean().default(true),
   })
@@ -287,6 +288,8 @@ export const settingsUpdateSchema = z
     reopenWindowSeconds: z.coerce.number().int().min(0).max(604_800).optional(),
     organizationName: z.string().trim().min(1).max(80).optional(),
     maxReopens: z.coerce.number().int().min(0).max(100).optional(),
+    suppressionWindowSeconds: z.coerce.number().int().min(0).max(604_800).optional(),
+    pagingProvider: z.enum(['webhook', 'pagerduty', 'slack']).optional(),
     webhookUrl: z
       .string()
       .trim()

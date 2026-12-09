@@ -29,7 +29,9 @@ jobs:
         run: npm run test:load
       - uses: browser-actions/setup-chrome@v1
         id: chrome
-      - name: Browser end-to-end with visual baselines
+      # Visual baselines are generated on the developer's machine/browser and
+      # are intentionally not compared in CI (font/antialiasing differs by OS).
+      - name: Browser end-to-end
         env:
           UI_E2E_BROWSER: ${{ steps.chrome.outputs.chrome-path }}
-        run: npm run test:ui -- --visual
+        run: npm run test:ui

@@ -1,0 +1,136 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import request from 'supertest';
+import { NotificationService } from '../src/services/notify';
+import {
+  ADMIN_EMAIL,
+  createRuleInput,
+  createTestContext,
+  eventPayload,
+  loginAgent,
+  type TestContext,
+} from './helpers';
+
+const logger = { warn: () => undefined, info: () => undefined, error: () => undefined } as never;
+
+function captureFetch() {
+  const calls: Array<{ url: string; body: string }> = [];
+  const fakeFetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    calls.push({ url: String(url), body: String(init?.body ?? '') });
+    return new Response('{}', { status: 200 });
+  }) as typeof fetch;
+  return { calls, fakeFetch };
+}
+
+const stubIncident = {
+  id: 'inc_stub1',
+  title: 'Checkout is down',
+  severity: 'critical',
+  status: 'open',
+  service: 'checkout-api',
+  environment: 'production',
+  assignedTo: null,
+  createdAt: '2026-06-01T00:00:00.000Z',
+  resolvedAt: null,
+} as never;
+
+describe('paging providers and priority suppression', () => {
+  let ctx: TestContext;
+
+  beforeEach(async () => {
+    ctx = await createTestContext();
+  });
+
+  afterEach(() => {
+    ctx.cleanup();
+  });
+
+  it('formats PagerDuty and Slack payloads and skips PagerDuty without a routing key', async () => {
+    const { calls, fakeFetch } = captureFetch();
+    const pd = new NotificationService(
+      () => 'https://events.pagerduty.com/integration/x/enqueue',
+      null,
+      logger,
+      fakeFetch,
+      () => 'pagerduty',
+      'pd-routing-key',
+    );
+    await pd.notify({ type: 'created', incident: stubIncident });
+    expect(calls).toHaveLength(1);
+    const pdBody = JSON.parse(calls[0]!.body);
+    expect(pdBody.routing_key).toBe('pd-routing-key');
+    expect(pdBody.event_action).toBe('trigger');
+    expect(pdBody.dedup_key).toBe('inc_stub1');
+    expect(pdBody.payload.severity).toBe('critical');
+    expect(pdBody.payload.component).toBe('checkout-api');
+
+    const { calls: slackCalls, fakeFetch: slackFetch } = captureFetch();
+    const slack = new NotificationService(
+      () => 'https://hooks.slack.com/services/x',
+      null,
+      logger,
+      slackFetch,
+      () => 'slack',
+    );
+    await slack.notify({ type: 'resolved', incident: stubIncident });
+    expect(slackCalls).toHaveLength(1);
+    const slackBody = JSON.parse(slackCalls[0]!.body);
+    expect(slackBody.text).toContain('Checkout is down');
+    expect(slackBody.text).toContain('open');
+
+    const { calls: noneCalls, fakeFetch: noneFetch } = captureFetch();
+    const unconfigured = new NotificationService(
+      () => 'https://events.pagerduty.com/integration/x/enqueue',
+      null,
+      logger,
+      noneFetch,
+      () => 'pagerduty',
+      null,
+    );
+    await unconfigured.notify({ type: 'created', incident: stubIncident });
+    expect(noneCalls).toHaveLength(0);
+  });
+
+  it('suppresses lower-priority firings while a higher-priority incident is active', async () => {
+    const admin = await loginAgent(ctx.app, ADMIN_EMAIL);
+    ctx.services.settings.update(ctx.users.admin, { suppressionWindowSeconds: 3600 });
+
+    const low = await admin.agent
+      .post('/api/rules')
+      .set('x-csrf-token', admin.csrfToken)
+      .send(createRuleInput({ name: 'Low prio', servicePattern: 'prio-svc', threshold: 1, cooldownSeconds: 0, priority: 0 }));
+    const high = await admin.agent
+      .post('/api/rules')
+      .set('x-csrf-token', admin.csrfToken)
+      .send(createRuleInput({ name: 'High prio', servicePattern: 'prio-svc', threshold: 1, cooldownSeconds: 0, priority: 10 }));
+    expect(low.status).toBe(201);
+    expect(high.status).toBe(201);
+    expect(high.body.rule.priority).toBe(10);
+
+    const first = await request(ctx.app)
+      .post('/api/events')
+      .set('x-api-key', ctx.apiKey)
+      .send(eventPayload({ service: 'prio-svc', idempotencyKey: 'prio-0001' }));
+    expect(first.status).toBe(201);
+    const afterFirst = ctx.services.incidents.list({ page: 1, pageSize: 10 });
+    expect(afterFirst.total).toBe(1);
+    expect(afterFirst.items[0]!.ruleId).toBe(high.body.rule.id);
+
+    // Resolve the high-priority incident and disable its rule: the low rule fires next.
+    const incident = afterFirst.items[0]!;
+    const acked = ctx.services.incidents.acknowledge(incident.id, ctx.users.admin, incident.version);
+    ctx.services.incidents.resolve(incident.id, ctx.users.admin, acked.version, 'High priority incident resolved for suppression test.');
+    await admin.agent
+      .patch(`/api/rules/${high.body.rule.id}`)
+      .set('x-csrf-token', admin.csrfToken)
+      .send({ enabled: false });
+
+    const second = await request(ctx.app)
+      .post('/api/events')
+      .set('x-api-key', ctx.apiKey)
+      .send(eventPayload({ service: 'prio-svc', idempotencyKey: 'prio-0002' }));
+    expect(second.status).toBe(201);
+    const afterSecond = ctx.services.incidents.list({ page: 1, pageSize: 10 });
+    expect(afterSecond.total).toBe(2);
+    expect(afterSecond.items.find((entry) => entry.id !== incident.id)?.ruleId).toBe(low.body.rule.id);
+  });
+});

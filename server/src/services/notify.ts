@@ -17,27 +17,67 @@ export class NotificationService {
     private readonly secret: string | null,
     private readonly logger: Logger,
     private readonly fetchImpl: typeof fetch = fetch,
+    private readonly getProvider: () => 'webhook' | 'pagerduty' | 'slack' = () => 'webhook',
+    private readonly pagerDutyRoutingKey: string | null = null,
   ) {}
 
   async notify(event: IncidentEventNotification): Promise<void> {
     const url = this.getWebhookUrl().trim();
     if (!url) return;
-    const body = JSON.stringify({
-      type: `incident.${event.type}`,
-      incident: {
-        id: event.incident.id,
-        title: event.incident.title,
-        severity: event.incident.severity,
-        status: event.incident.status,
-        service: event.incident.service,
-        environment: event.incident.environment,
-        assignedTo: event.incident.assignedTo,
-        createdAt: event.incident.createdAt,
-        resolvedAt: event.incident.resolvedAt,
-      },
-    });
+    const provider = this.getProvider();
+    const incident = event.incident;
+    let body: string;
+    if (provider === 'pagerduty') {
+      if (!this.pagerDutyRoutingKey) {
+        this.logger.warn({ event: 'webhook_skipped', reason: 'missing_pagerduty_routing_key' }, 'PagerDuty routing key not configured; skipping notification');
+        return;
+      }
+      body = JSON.stringify({
+        routing_key: this.pagerDutyRoutingKey,
+        event_action: event.type === 'resolved' ? 'resolve' : 'trigger',
+        dedup_key: incident.id,
+        payload: {
+          summary: `[${incident.severity}] ${incident.title}`,
+          source: 'IncidentDeck',
+          severity: incident.severity,
+          component: incident.service,
+          group: incident.environment,
+          custom_details: { id: incident.id, status: incident.status },
+        },
+      });
+    } else if (provider === 'slack') {
+      body = JSON.stringify({
+        text: `[${incident.severity.toUpperCase()}] ${incident.title} (${incident.service}/${incident.environment}) — ${incident.status}`,
+        attachments: [
+          {
+            fallback: incident.title,
+            fields: [
+              { title: 'Status', value: incident.status, short: true },
+              { title: 'Service', value: incident.service, short: true },
+              { title: 'Environment', value: incident.environment, short: true },
+              { title: 'Severity', value: incident.severity, short: true },
+            ],
+          },
+        ],
+      });
+    } else {
+      body = JSON.stringify({
+        type: `incident.${event.type}`,
+        incident: {
+          id: incident.id,
+          title: incident.title,
+          severity: incident.severity,
+          status: incident.status,
+          service: incident.service,
+          environment: incident.environment,
+          assignedTo: incident.assignedTo,
+          createdAt: incident.createdAt,
+          resolvedAt: incident.resolvedAt,
+        },
+      });
+    }
     const headers: Record<string, string> = { 'content-type': 'application/json' };
-    if (this.secret) {
+    if (this.secret && provider === 'webhook') {
       headers['x-incidentdeck-signature'] = crypto
         .createHmac('sha256', this.secret)
         .update(body)

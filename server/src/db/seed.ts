@@ -171,6 +171,7 @@ export async function seedDatabase(
         cooldownSeconds: number;
         incidentSeverity: Severity;
         enabled: boolean;
+        priority: number;
       }> = [
         {
           name: 'Checkout error burst',
@@ -184,6 +185,7 @@ export async function seedDatabase(
           cooldownSeconds: 300,
           incidentSeverity: 'critical',
           enabled: true,
+          priority: 0,
         },
         {
           name: 'Auth gateway critical event',
@@ -197,6 +199,7 @@ export async function seedDatabase(
           cooldownSeconds: 600,
           incidentSeverity: 'critical' as const,
           enabled: true,
+          priority: 0,
         },
         {
           name: 'Payments warning pressure',
@@ -210,6 +213,7 @@ export async function seedDatabase(
           cooldownSeconds: 300,
           incidentSeverity: 'error',
           enabled: true,
+          priority: 0,
         },
       ];
       for (const spec of ruleSpecs) {

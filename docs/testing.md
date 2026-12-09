@@ -173,6 +173,6 @@ npm run test:ui -- --visual
 npm run test:load
 ```
 
-Encryption/tenancy coverage (`server/tests/tenancy.test.ts`): SQLCipher file at rest rejects wrong keys and reads back with the right key, plain databases stay plain without a key, Host-header tenant routing falls back correctly, and `TENANTS` parsing validates duplicates/shape. The `rekey-db` conversion was smoke-verified plaintext→encrypted→plaintext with row counts preserved. This is a self-assessment, not a formal penetration test; no third-party pentest has been performed.
+Encryption/tenancy coverage (`server/tests/tenancy.test.ts`): SQLCipher file at rest rejects wrong keys and reads back with the right key, plain databases stay plain without a key, Host-header tenant routing falls back correctly, and `TENANTS` parsing validates duplicates/shape. The `rekey-db` conversion was smoke-verified plaintext→encrypted→plaintext with row counts preserved. Live header/cookie smoke (built server): CSP, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, and `HttpOnly; SameSite=Strict` session cookie observed. Windows `SIGTERM` to a spawned server was empirically checked: the process terminates without running the JS graceful handler (no shutdown log), so restart safety relies on WAL recovery as the E2E proves. This is a self-assessment, not a formal penetration test; no third-party pentest has been performed.
 
 `npm test` and `npm run test:e2e` create and remove their own temporary databases; they do not modify `./data/incidentdeck.db`.

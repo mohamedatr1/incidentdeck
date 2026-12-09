@@ -28,7 +28,7 @@ Screenshots are regenerated against a seeded temporary database by `npm run test
 - **Operations UI** — warm "signal paper" workspace with an ink navigation rail and burnt-amber accent: overview, incident queue, incident detail, event explorer, rules, services, audit history and settings. Inter/JetBrains Mono bundled locally, tabular figures, flat hairline surfaces, and full keyboard/focus support. Real API data, pagination, search, filters, loading/error/empty states, confirmations and responsive layouts.
 - **Security** — Argon2id passwords, optional TOTP MFA with single-use backup codes (secrets encrypted at rest with `MFA_ENCRYPTION_KEY`), optional generic OIDC SSO, hashed opaque sessions, HTTP-only/SameSite cookies, CSRF tokens, origin checks, RBAC, database-backed rate limits, scoped/quota'd API keys, parameterized SQL, Helmet headers and safe error envelopes.
 - **Operations** — health endpoint, public status page (`/status`, names/counts only), checksummed migrations, graceful shutdown, structured logs, startup configuration validation, atomic demo seeding, event simulator, integrity-checked backup, guarded restore, and retention pruning of unlinked events (`npm run prune`).
-- **Verification** — 106 automated tests across domain, services, HTTP, security, concurrency, persistence and the scale/security tranche; a reproducible 18-assertion API end-to-end scenario that restarts the server and tests reopening; a 38-assertion browser E2E (with `--visual`) driving the real UI including Settings administration and MFA; and local load smokes (burst + sustained). CI (`.github/workflows/ci.yml`) runs the same gates.
+- **Verification** — 108 automated tests across domain, services, HTTP, security, concurrency, persistence and the scale/security tranche; a reproducible 18-assertion API end-to-end scenario that restarts the server and tests reopening; a 38-assertion browser E2E (with `--visual`) driving the real UI including Settings administration and MFA; and local load smokes (burst + sustained). CI (`.github/workflows/ci.yml`) runs the same gates.
 
 ## Quick start
 
@@ -194,7 +194,7 @@ Final verification on Windows, Node 24.14.1:
 
 ```
 npm run typecheck   → passed (server + web)
-npm test            → 11 files, 106 tests passed
+npm test            → 12 files, 108 tests passed
 npm run test:e2e    → E2E PASS — 18 assertions passed (API lifecycle, restart, reopen)
 npm run build       → server compile + Vite production build passed
 npm run test:ui -- --visual
@@ -290,7 +290,7 @@ See [`docs/threat-model.md`](docs/threat-model.md) for what is **not** covered.
 
 ## Known limitations (summary)
 
-Single-host only (multiple processes sharing one SQLite file are supported: DB-backed rate limits and a leader-elected worker). Host-based multi-tenancy is available via `TENANTS=host=path,...` (database per tenant, routed by Host header). The live database can be encrypted at rest with SQLCipher (`DATABASE_ENCRYPTION_KEY`, convert with `npm run rekey-db`); event metadata can also be encrypted. No SSO beyond generic OIDC, paging providers beyond webhooks, or cross-host scaling. TLS can be terminated by the app (`TLS_CERT_PATH`/`TLS_KEY_PATH`) or, preferably, a reverse proxy. Background evaluation is eventually consistent (~5s) though ingestion evaluates synchronously. Event search uses an FTS5 trigram index; cursor pagination is available opt-in on list endpoints alongside offset pagination. Details are documented in the report and threat model.
+Single-host only (multiple processes sharing one SQLite file are supported: DB-backed rate limits and a leader-elected worker). Host-based multi-tenancy is available via `TENANTS=host=path,...` (database per tenant, routed by Host header). The live database can be encrypted at rest with SQLCipher (`DATABASE_ENCRYPTION_KEY`, convert with `npm run rekey-db`); event metadata can also be encrypted. SSO is generic OIDC plus TOTP MFA; paging formats cover generic webhooks, PagerDuty, and Slack. TLS can be terminated by the app (`TLS_CERT_PATH`/`TLS_KEY_PATH`) or, preferably, a reverse proxy. Background evaluation is eventually consistent (~5s) though ingestion evaluates synchronously. Event search uses an FTS5 trigram index; cursor pagination is available opt-in on list endpoints alongside offset pagination. Details are documented in the report and threat model.
 
 ## License
 

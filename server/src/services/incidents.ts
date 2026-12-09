@@ -91,6 +91,10 @@ export class IncidentService {
     return this.incidents.list(filters);
   }
 
+  findRecentActiveByServiceEnvironment(service: string, environment: string, since: string): IncidentRecord[] {
+    return this.incidents.findRecentActiveByServiceEnvironment(service, environment, since);
+  }
+
   get(id: string): IncidentRecord {
     const incident = this.incidents.findById(id);
     if (!incident) throw notFound('Incident not found');

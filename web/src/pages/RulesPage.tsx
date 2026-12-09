@@ -37,6 +37,7 @@ interface RuleFormState {
   windowSeconds: string;
   cooldownSeconds: string;
   reopenWindowSeconds: string;
+  priority: string;
   incidentSeverity: Severity;
   enabled: boolean;
 }
@@ -63,6 +64,7 @@ function emptyForm(): RuleFormState {
     windowSeconds: '120',
     cooldownSeconds: '300',
     reopenWindowSeconds: '',
+    priority: '0',
     incidentSeverity: 'error',
     enabled: true,
   };
@@ -80,6 +82,7 @@ function formFromRule(rule: AlertRule): RuleFormState {
     windowSeconds: String(rule.windowSeconds),
     cooldownSeconds: String(rule.cooldownSeconds),
     reopenWindowSeconds: rule.reopenWindowSeconds === null ? '' : String(rule.reopenWindowSeconds),
+    priority: String(rule.priority ?? 0),
     incidentSeverity: rule.incidentSeverity,
     enabled: rule.enabled,
   };
@@ -160,6 +163,7 @@ export function RulesPage() {
         windowSeconds: Number(form.windowSeconds),
         cooldownSeconds: Number(form.cooldownSeconds),
         reopenWindowSeconds: form.reopenWindowSeconds.trim() === '' ? null : Number(form.reopenWindowSeconds),
+        priority: Number(form.priority) || 0,
         incidentSeverity: form.incidentSeverity,
         enabled: form.enabled,
       };
@@ -245,6 +249,8 @@ export function RulesPage() {
     if (!Number.isInteger(threshold) || threshold < 1) return setFormError('Threshold must be a positive integer.');
     if (!Number.isInteger(windowSeconds) || windowSeconds < 1) return setFormError('Window must be at least 1 second.');
     if (!Number.isInteger(cooldown) || cooldown < 0) return setFormError('Cooldown must be zero or greater.');
+    const priority = Number(form.priority);
+    if (!Number.isInteger(priority) || priority < -100 || priority > 100) return setFormError('Priority must be an integer between -100 and 100.');
     if (form.reopenWindowSeconds.trim() !== '') {
       const reopen = Number(form.reopenWindowSeconds);
       if (!Number.isInteger(reopen) || reopen < 0) return setFormError('Reopen window must be zero or greater, or blank for the global setting.');
@@ -377,7 +383,12 @@ export function RulesPage() {
                           <span className="cell-sub">within {secondsLabel(rule.windowSeconds)}</span>
                         </div>
                       </td>
-                      <td className="mono">{secondsLabel(rule.cooldownSeconds)}</td>
+                      <td>
+                        <div className="cell-title">
+                          <span className="mono">{secondsLabel(rule.cooldownSeconds)}</span>
+                          {rule.priority !== 0 ? <span className="cell-sub">priority {rule.priority}</span> : null}
+                        </div>
+                      </td>
                       <td><SeverityBadge severity={rule.incidentSeverity} /></td>
                       <td>
                         {rule.deletedAt ? (
@@ -529,6 +540,13 @@ export function RulesPage() {
               <Input id="rule-cooldown" type="number" min={0} max={604800} value={form.cooldownSeconds} onChange={(event) => setForm({ ...form, cooldownSeconds: event.target.value })} />
             </Field>
           </div>
+          <Field
+            label="Priority"
+            hint="Higher-priority rules fire first. During the suppression window, an active higher-priority incident for the same service/environment suppresses this rule."
+            htmlFor="rule-priority"
+          >
+            <Input id="rule-priority" type="number" min={-100} max={100} value={form.priority} onChange={(event) => setForm({ ...form, priority: event.target.value })} />
+          </Field>
           <Field
             label="Reopen window · seconds (optional)"
             hint="Overrides the global reopen window for this rule. 0 disables automatic reopening for this rule; blank uses the global setting."

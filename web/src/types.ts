@@ -72,6 +72,7 @@ export interface AlertRule {
   windowSeconds: number;
   cooldownSeconds: number;
   reopenWindowSeconds: number | null;
+  priority: number;
   incidentSeverity: Severity;
   enabled: boolean;
   createdBy: string | null;
@@ -140,6 +141,8 @@ export interface Settings {
   organizationName: string;
   webhookUrl: string;
   maxReopens: number;
+  suppressionWindowSeconds: number;
+  pagingProvider: 'webhook' | 'pagerduty' | 'slack';
   sessionTtlHours: number;
   updatedAt: string | null;
 }

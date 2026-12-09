@@ -15,6 +15,7 @@ interface RuleRow {
   window_seconds: number;
   cooldown_seconds: number;
   reopen_window_seconds: number | null;
+  priority: number;
   incident_severity: Severity;
   enabled: number;
   created_by: string | null;
@@ -39,6 +40,7 @@ function mapRule(row: RuleRow): AlertRule {
     windowSeconds: row.window_seconds,
     cooldownSeconds: row.cooldown_seconds,
     reopenWindowSeconds: row.reopen_window_seconds,
+    priority: row.priority,
     incidentSeverity: row.incident_severity,
     enabled: row.enabled === 1,
     createdBy: row.created_by,
@@ -68,6 +70,7 @@ export interface RuleWriteInput {
   windowSeconds: number;
   cooldownSeconds: number;
   reopenWindowSeconds: number | null;
+  priority: number;
   incidentSeverity: Severity;
   enabled: boolean;
 }
@@ -136,8 +139,8 @@ export class RuleRepository {
       .prepare(
         `INSERT INTO alert_rules
           (id, name, description, service_pattern, severities, event_types, environments,
-           threshold, window_seconds, cooldown_seconds, reopen_window_seconds, incident_severity, enabled, created_by, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           threshold, window_seconds, cooldown_seconds, reopen_window_seconds, priority, incident_severity, enabled, created_by, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .run(
         input.id,
@@ -151,6 +154,7 @@ export class RuleRepository {
         input.windowSeconds,
         input.cooldownSeconds,
         input.reopenWindowSeconds,
+        input.priority,
         input.incidentSeverity,
         input.enabled ? 1 : 0,
         input.createdBy,
@@ -166,7 +170,7 @@ export class RuleRepository {
         `UPDATE alert_rules SET
           name = ?, description = ?, service_pattern = ?, severities = ?, event_types = ?,
           environments = ?, threshold = ?, window_seconds = ?, cooldown_seconds = ?,
-          reopen_window_seconds = ?, incident_severity = ?, enabled = ?, updated_at = ?
+          reopen_window_seconds = ?, priority = ?, incident_severity = ?, enabled = ?, updated_at = ?
          WHERE id = ? AND deleted_at IS NULL`,
       )
       .run(
@@ -180,6 +184,7 @@ export class RuleRepository {
         input.windowSeconds,
         input.cooldownSeconds,
         input.reopenWindowSeconds,
+        input.priority,
         input.incidentSeverity,
         input.enabled ? 1 : 0,
         now,

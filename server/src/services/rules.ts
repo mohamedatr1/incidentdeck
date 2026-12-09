@@ -85,6 +85,7 @@ export class RuleService {
       cooldownSeconds: patch.cooldownSeconds ?? current.cooldownSeconds,
       reopenWindowSeconds:
         patch.reopenWindowSeconds === undefined ? current.reopenWindowSeconds : patch.reopenWindowSeconds,
+      priority: patch.priority ?? current.priority,
       incidentSeverity: patch.incidentSeverity ?? current.incidentSeverity,
       enabled: patch.enabled ?? current.enabled,
     };
@@ -183,6 +184,7 @@ export class RuleService {
       windowSeconds: input.windowSeconds,
       cooldownSeconds: input.cooldownSeconds,
       reopenWindowSeconds: input.reopenWindowSeconds ?? null,
+      priority: input.priority ?? 0,
       incidentSeverity: input.incidentSeverity,
       enabled: input.enabled,
     };

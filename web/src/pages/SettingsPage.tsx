@@ -72,6 +72,8 @@ export function SettingsPage() {
   const [orgName, setOrgName] = useState('');
   const [webhookUrl, setWebhookUrl] = useState('');
   const [maxReopens, setMaxReopens] = useState('0');
+  const [suppressionMinutes, setSuppressionMinutes] = useState('0');
+  const [pagingProvider, setPagingProvider] = useState<'webhook' | 'pagerduty' | 'slack'>('webhook');
   const [backupCodes, setBackupCodes] = useState<string[]>([]);
   const [reopenMinutes, setReopenMinutes] = useState('30');
   const [settingsError, setSettingsError] = useState<string | null>(null);
@@ -102,6 +104,8 @@ export function SettingsPage() {
     setOrgName(settingsQuery.data.settings.organizationName);
     setWebhookUrl(settingsQuery.data.settings.webhookUrl ?? '');
     setMaxReopens(String(settingsQuery.data.settings.maxReopens ?? 0));
+    setSuppressionMinutes(String(Math.round((settingsQuery.data.settings.suppressionWindowSeconds ?? 0) / 60)));
+    setPagingProvider(settingsQuery.data.settings.pagingProvider ?? 'webhook');
     setReopenMinutes(String(Math.round(settingsQuery.data.settings.reopenWindowSeconds / 60)));
   }, [settingsQuery.data]);
 
@@ -112,6 +116,8 @@ export function SettingsPage() {
         reopenWindowSeconds: Math.round(Number(reopenMinutes) * 60),
         webhookUrl: webhookUrl.trim(),
         maxReopens: Number(maxReopens) || 0,
+        suppressionWindowSeconds: Math.round(Number(suppressionMinutes) * 60) || 0,
+        pagingProvider,
       }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['settings'] });
@@ -369,6 +375,28 @@ export function SettingsPage() {
                     onChange={(event) => setMaxReopens(event.target.value)}
                     disabled={!isAdmin}
                   />
+                </Field>
+                <Field
+                  label="Suppression window · minutes"
+                  hint="While a higher-priority incident is active for a service/environment, lower-priority rules are suppressed for this long. 0 disables suppression."
+                  htmlFor="suppression-window"
+                >
+                  <Input
+                    id="suppression-window"
+                    type="number"
+                    min={0}
+                    max={10080}
+                    value={suppressionMinutes}
+                    onChange={(event) => setSuppressionMinutes(event.target.value)}
+                    disabled={!isAdmin}
+                  />
+                </Field>
+                <Field label="Notification format" hint="PagerDuty uses PAGERDUTY_ROUTING_KEY on the server and expects the Events API v2 URL as the webhook URL. Slack expects an incoming-webhook URL." htmlFor="paging-provider">
+                  <Select id="paging-provider" value={pagingProvider} disabled={!isAdmin} onChange={(event) => setPagingProvider(event.target.value as 'webhook' | 'pagerduty' | 'slack')}>
+                    <option value="webhook">Generic webhook (JSON)</option>
+                    <option value="pagerduty">PagerDuty Events API v2</option>
+                    <option value="slack">Slack incoming webhook</option>
+                  </Select>
                 </Field>
                 <div className="settings-readout">
                   <div><span className="fact-label">Session lifetime</span><strong>{settings.sessionTtlHours} hours</strong></div>

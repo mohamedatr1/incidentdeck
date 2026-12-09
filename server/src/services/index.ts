@@ -52,7 +52,14 @@ export function createServices(
       },
     });
   }, config.metadataEncryptionKey);
-  const notify = new NotificationService(() => settings.getWebhookUrl(), config.webhookSecret, logger);
+  const notify = new NotificationService(
+    () => settings.getWebhookUrl(),
+    config.webhookSecret,
+    logger,
+    fetch,
+    () => settings.getPagingProvider(),
+    config.pagerDutyRoutingKey,
+  );
   const incidents = new IncidentService(db, clock, audit, (event) => {
     void notify.notify(event);
     realtime.publish({
@@ -78,6 +85,7 @@ export function createServices(
     () => settings.getReopenWindowSeconds(),
     config.metadataEncryptionKey,
     config.ruleLinkLimit,
+    () => settings.getSuppressionWindowSeconds(),
   );
   const overview = new OverviewService(db, clock, () => settings.get().organizationName);
   return { audit, auth, settings, directory, events, incidents, rules, ruleEngine, overview, realtime };

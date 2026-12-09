@@ -145,6 +145,23 @@ export class IncidentRepository {
     return row ? mapIncident(row) : undefined;
   }
 
+  findRecentActiveByServiceEnvironment(
+    service: string,
+    environment: string,
+    since: string,
+  ): IncidentRecord[] {
+    const rows = this.db
+      .prepare(
+        `SELECT i.*, u.name AS assigned_name FROM incidents i
+         LEFT JOIN users u ON u.id = i.assigned_to
+         WHERE i.service = ? AND i.environment = ?
+           AND i.status IN ('open', 'acknowledged') AND i.created_at >= ?
+         ORDER BY i.created_at DESC LIMIT 20`,
+      )
+      .all(service, environment, since) as IncidentRow[];
+    return rows.map(mapIncident);
+  }
+
   findLatestResolvedByFingerprint(fingerprint: string): IncidentRecord | undefined {
     const row = this.db
       .prepare(
