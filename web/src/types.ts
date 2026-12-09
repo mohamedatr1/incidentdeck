@@ -142,7 +142,7 @@ export interface Settings {
   webhookUrl: string;
   maxReopens: number;
   suppressionWindowSeconds: number;
-  pagingProvider: 'webhook' | 'pagerduty' | 'slack';
+  pagingProvider: 'webhook' | 'pagerduty' | 'slack' | 'opsgenie';
   sessionTtlHours: number;
   updatedAt: string | null;
 }

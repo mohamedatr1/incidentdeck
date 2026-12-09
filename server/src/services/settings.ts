@@ -10,7 +10,7 @@ export interface SettingsView {
   webhookUrl: string;
   maxReopens: number;
   suppressionWindowSeconds: number;
-  pagingProvider: 'webhook' | 'pagerduty' | 'slack';
+  pagingProvider: 'webhook' | 'pagerduty' | 'slack' | 'opsgenie';
   sessionTtlHours: number;
   updatedAt: string | null;
 }
@@ -34,9 +34,9 @@ export class SettingsService {
     return Math.floor(value);
   }
 
-  getPagingProvider(): 'webhook' | 'pagerduty' | 'slack' {
+  getPagingProvider(): 'webhook' | 'pagerduty' | 'slack' | 'opsgenie' {
     const raw = this.repository.get('notifications.provider');
-    return raw === 'pagerduty' || raw === 'slack' ? raw : 'webhook';
+    return raw === 'pagerduty' || raw === 'slack' || raw === 'opsgenie' ? raw : 'webhook';
   }
 
   getMaxReopens(): number {
@@ -79,7 +79,7 @@ export class SettingsService {
       webhookUrl?: string;
       maxReopens?: number;
       suppressionWindowSeconds?: number;
-      pagingProvider?: 'webhook' | 'pagerduty' | 'slack';
+      pagingProvider?: 'webhook' | 'pagerduty' | 'slack' | 'opsgenie';
     },
   ): SettingsView {
     const now = this.clock.now().toISOString();

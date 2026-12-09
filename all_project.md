@@ -1,6 +1,6 @@
 # IncidentDeck — complete project bundle
 
-Generated: **2026-12-09T23:34:58.827Z**  
+Generated: **2026-12-09T23:45:01.981Z**  
 Root: `F:\incidentdeck-ocx`  
 Included files: **136**  
 Included size: **1.02 MiB**  
@@ -212,7 +212,7 @@ Screenshots are regenerated against a seeded temporary database by `npm run test
 - **Operations UI** — warm "signal paper" workspace with an ink navigation rail and burnt-amber accent: overview, incident queue, incident detail, event explorer, rules, services, audit history and settings. Inter/JetBrains Mono bundled locally, tabular figures, flat hairline surfaces, and full keyboard/focus support. Real API data, pagination, search, filters, loading/error/empty states, confirmations and responsive layouts.
 - **Security** — Argon2id passwords, optional TOTP MFA with single-use backup codes (secrets encrypted at rest with `MFA_ENCRYPTION_KEY`), optional generic OIDC SSO, hashed opaque sessions, HTTP-only/SameSite cookies, CSRF tokens, origin checks, RBAC, database-backed rate limits, scoped/quota'd API keys, parameterized SQL, Helmet headers and safe error envelopes.
 - **Operations** — health endpoint, public status page (`/status`, names/counts only), checksummed migrations, graceful shutdown, structured logs, startup configuration validation, atomic demo seeding, event simulator, integrity-checked backup, guarded restore, and retention pruning of unlinked events (`npm run prune`).
-- **Verification** — 108 automated tests across domain, services, HTTP, security, concurrency, persistence and the scale/security tranche; a reproducible 18-assertion API end-to-end scenario that restarts the server and tests reopening; a 38-assertion browser E2E (with `--visual`) driving the real UI including Settings administration and MFA; and local load smokes (burst + sustained). CI (`.github/workflows/ci.yml`) runs the same gates.
+- **Verification** — 109 automated tests across domain, services, HTTP, security, concurrency, persistence and the scale/security tranche; a reproducible 18-assertion API end-to-end scenario that restarts the server and tests reopening; a 38-assertion browser E2E (with `--visual`) driving the real UI including Settings administration and MFA; and local load smokes (burst + sustained). CI (`.github/workflows/ci.yml`) runs the same gates.
 
 ## Quick start
 
@@ -378,7 +378,7 @@ Final verification on Windows, Node 24.14.1:
 
 ```
 npm run typecheck   → passed (server + web)
-npm test            → 12 files, 108 tests passed
+npm test            → 12 files, 109 tests passed
 npm run test:e2e    → E2E PASS — 18 assertions passed (API lifecycle, restart, reopen)
 npm run build       → server compile + Vite production build passed
 npm run test:ui -- --visual
@@ -6331,7 +6331,7 @@ The database is not encrypted at rest. Protect the data directory with OS permis
 
 ## 13. `docs/engineering-report.md`
 
-*13.9 KiB · 186 lines · markdown*
+*14.1 KiB · 186 lines · markdown*
 
 ````markdown
 # Engineering report — IncidentDeck
@@ -6459,15 +6459,15 @@ Closed since the original build: demo seeding is atomic (savepoint-nested transa
 
 Remaining:
 
-1. **Windows external `SIGTERM` does not run the graceful handler (empirically verified).** A spawned server killed with `process.kill(pid, 'SIGTERM')` on Windows terminated with no shutdown log (exit code 1); Node/emulated signals under `TerminateProcess` bypass JS handlers. Persistence is proven through WAL recovery in the restart E2E. Interactive Ctrl+C in a console is the remaining unverified path.
+1. **Windows external signals do not run the graceful handler (empirically verified).** Spawned servers killed with `process.kill(pid, 'SIGTERM')` and `'SIGINT'` on Windows both terminated with no shutdown log (exit code 1); Node/emulated signals under `TerminateProcess` bypass JS handlers. Persistence is proven through WAL recovery in the restart E2E. Interactive Ctrl+C delivered by a real console (CTRL_C_EVENT) is the remaining unverified path.
 2. **Visual regression is smoke-level.** `npm run test:ui -- --visual` compares four screens against committed baselines with a 2% differing-pixel budget (absorbs clock text); it catches theme/layout breakage, not subtle glyph drift. Baselines are regenerated manually via `--update-visual`.
 3. **Multi-host scaling does not exist.** Multiple processes on one host share rate limits and elect one worker leader through SQLite, and host-based multi-tenancy (database per tenant, routed by Host header via `TENANTS`) is supported, but there is no cross-host coordination and SQLite remains a single writer per tenant.
-4. **Database encryption key management is operator-owned.** The live database can be SQLCipher-encrypted (`DATABASE_ENCRYPTION_KEY`, converted with `scripts/rekey-db.ts`); losing the key loses the data, and key rotation is a manual rekey cycle.
+4. **Database encryption key custody is operator-owned.** The live database can be SQLCipher-encrypted (`DATABASE_ENCRYPTION_KEY`); `scripts/rekey-db.ts` converts plain↔encrypted and rotates keys in one step (`--to=rotated` with `NEW_DATABASE_ENCRYPTION_KEY`, smoke-verified: new key reads, old key rejected). Losing the key loses the data.
 5. **CI (`.github/workflows/ci.yml`) mirrors every local gate** (typecheck, audit, tests, build, API E2E, load smoke, browser E2E without visual baselines, which are machine-specific). It was executed successfully on GitHub against the public repository: https://github.com/mohamedatr1/incidentdeck/actions/runs/48431513421 (conclusion: success).
 
 ## 8. Remaining limitations
 
-- No shared-schema multi-tenancy (database-per-tenant by Host header exists). Paging formats cover generic webhooks, PagerDuty, and Slack; alert rules have priority + suppression. TLS can be terminated by the app or a reverse proxy.
+- No shared-schema multi-tenancy (database-per-tenant by Host header exists). Paging formats cover generic webhooks, PagerDuty, Slack, and Opsgenie; alert rules have priority + suppression. TLS can be terminated by the app or a reverse proxy.
 - SQLite single writer bounds throughput across hosts; same-host processes share DB-backed rate limits and a leader-elected worker, but there is no cross-host scaling.
 - Database encryption at rest is opt-in SQLCipher (`DATABASE_ENCRYPTION_KEY`); without it the database file is plaintext. Backups can also be encrypted with `--encrypt`.
 - No automatic retention for events/incidents/audit; data grows until manually maintained.
@@ -6703,7 +6703,7 @@ npm run test:ui -- --visual
 npm run test:load
 ```
 
-Encryption/tenancy coverage (`server/tests/tenancy.test.ts`): SQLCipher file at rest rejects wrong keys and reads back with the right key, plain databases stay plain without a key, Host-header tenant routing falls back correctly, and `TENANTS` parsing validates duplicates/shape. The `rekey-db` conversion was smoke-verified plaintext→encrypted→plaintext with row counts preserved. Live header/cookie smoke (built server): CSP, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, and `HttpOnly; SameSite=Strict` session cookie observed. Windows `SIGTERM` to a spawned server was empirically checked: the process terminates without running the JS graceful handler (no shutdown log), so restart safety relies on WAL recovery as the E2E proves. This is a self-assessment, not a formal penetration test; no third-party pentest has been performed.
+Encryption/tenancy coverage (`server/tests/tenancy.test.ts`): SQLCipher file at rest rejects wrong keys and reads back with the right key, plain databases stay plain without a key, Host-header tenant routing falls back correctly, and `TENANTS` parsing validates duplicates/shape. The `rekey-db` conversion was smoke-verified plaintext→encrypted→plaintext with row counts preserved. Live header/cookie smoke (built server): CSP, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, and `HttpOnly; SameSite=Strict` session cookie observed. Windows `SIGTERM` and `SIGINT` to spawned servers were empirically checked: both terminate the process without running the JS graceful handler (no shutdown log), so restart safety relies on WAL recovery as the E2E proves. This is a self-assessment, not a formal penetration test; no third-party pentest has been performed.
 
 `npm test` and `npm run test:e2e` create and remove their own temporary databases; they do not modify `./data/incidentdeck.db`.
 ````
@@ -8051,7 +8051,7 @@ main().catch((error) => {
 
 ## 23. `scripts/rekey-db.ts`
 
-*4.8 KiB · 125 lines · typescript*
+*5.4 KiB · 131 lines · typescript*
 
 ```typescript
 import 'dotenv/config';
@@ -8068,8 +8068,10 @@ import { applyEncryptionKey, type Db } from '../server/src/db/index';
  *
  *   npm run rekey-db -- --to=encrypted <plain.db> <encrypted.db>
  *   npm run rekey-db -- --to=plain <encrypted.db> <plain.db>
+ *   npm run rekey-db -- --to=rotated <encrypted-old.db> <encrypted-new.db>
  *
- * Requires DATABASE_ENCRYPTION_KEY. Stop the server first.
+ * Requires DATABASE_ENCRYPTION_KEY (source key); --to=rotated additionally
+ * requires NEW_DATABASE_ENCRYPTION_KEY. Stop the server first.
  */
 function isShadowOrInternal(name: string): boolean {
   return name.startsWith('sqlite_') || (name.startsWith('events_fts_') && name !== 'events_fts');
@@ -8134,13 +8136,17 @@ function copyDatabase(source: Db, dest: Db): void {
 async function main(): Promise<void> {
   const mode = process.argv.find((arg) => arg.startsWith('--to='))?.split('=')[1];
   const [sourceArg, destArg] = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
-  if ((mode !== 'encrypted' && mode !== 'plain') || !sourceArg || !destArg) {
-    console.error('Usage: npm run rekey-db -- --to=<encrypted|plain> <source.db> <dest.db>');
+  if ((mode !== 'encrypted' && mode !== 'plain' && mode !== 'rotated') || !sourceArg || !destArg) {
+    console.error('Usage: npm run rekey-db -- --to=<encrypted|plain|rotated> <source.db> <dest.db>');
     process.exit(1);
   }
   const config = loadConfig();
   const key = config.databaseEncryptionKey;
   if (!key) throw new Error('DATABASE_ENCRYPTION_KEY is required');
+  const destKey = mode === 'rotated' ? process.env.NEW_DATABASE_ENCRYPTION_KEY ?? null : key;
+  if (mode === 'rotated' && !destKey) {
+    throw new Error('--to=rotated requires NEW_DATABASE_ENCRYPTION_KEY');
+  }
   const sourcePath = path.resolve(sourceArg);
   const destPath = path.resolve(destArg);
   if (!fs.existsSync(sourcePath)) throw new Error(`Source database does not exist: ${sourcePath}`);
@@ -8149,9 +8155,9 @@ async function main(): Promise<void> {
   if (fs.existsSync(destPath)) fs.rmSync(destPath);
 
   const src = new Database(sourcePath, { readonly: true });
-  if (mode === 'plain') applyEncryptionKey(src, key);
+  if (mode === 'plain' || mode === 'rotated') applyEncryptionKey(src, key);
   const dst = new Database(destPath);
-  if (mode === 'encrypted') applyEncryptionKey(dst, key);
+  if (mode === 'encrypted' || mode === 'rotated') applyEncryptionKey(dst, destKey);
   try {
     copyDatabase(src, dst);
   } finally {
@@ -8160,7 +8166,7 @@ async function main(): Promise<void> {
   }
 
   const check = new Database(destPath, { readonly: true });
-  if (mode === 'encrypted') applyEncryptionKey(check, key);
+  if (mode === 'encrypted' || mode === 'rotated') applyEncryptionKey(check, destKey);
   try {
     const integrity = check.pragma('integrity_check', { simple: true });
     if (integrity !== 'ok') throw new Error(`Converted database failed integrity check: ${String(integrity)}`);
@@ -16103,7 +16109,7 @@ export function createServices(
 
 ## 78. `server/src/services/notify.ts`
 
-*4.0 KiB · 108 lines · typescript*
+*4.7 KiB · 126 lines · typescript*
 
 ```typescript
 import crypto from 'node:crypto';
@@ -16125,7 +16131,7 @@ export class NotificationService {
     private readonly secret: string | null,
     private readonly logger: Logger,
     private readonly fetchImpl: typeof fetch = fetch,
-    private readonly getProvider: () => 'webhook' | 'pagerduty' | 'slack' = () => 'webhook',
+    private readonly getProvider: () => 'webhook' | 'pagerduty' | 'slack' | 'opsgenie' = () => 'webhook',
     private readonly pagerDutyRoutingKey: string | null = null,
   ) {}
 
@@ -16152,6 +16158,21 @@ export class NotificationService {
           group: incident.environment,
           custom_details: { id: incident.id, status: incident.status },
         },
+      });
+    } else if (provider === 'opsgenie') {
+      const priorityBySeverity: Record<string, string> = {
+        critical: 'P1',
+        error: 'P2',
+        warning: 'P3',
+        info: 'P4',
+      };
+      body = JSON.stringify({
+        message: `[${incident.severity}] ${incident.title}`,
+        alias: incident.id,
+        source: 'IncidentDeck',
+        priority: priorityBySeverity[incident.severity] ?? 'P3',
+        tags: [incident.service, incident.environment, incident.severity],
+        details: { id: incident.id, status: incident.status },
       });
     } else if (provider === 'slack') {
       body = JSON.stringify({
@@ -16185,6 +16206,9 @@ export class NotificationService {
       });
     }
     const headers: Record<string, string> = { 'content-type': 'application/json' };
+    if (this.secret && provider === 'opsgenie') {
+      headers.authorization = `GeniKey ${this.secret}`;
+    }
     if (this.secret && provider === 'webhook') {
       headers['x-incidentdeck-signature'] = crypto
         .createHmac('sha256', this.secret)
@@ -16951,7 +16975,7 @@ export class ServiceDirectoryService {
 
 ## 85. `server/src/services/settings.ts`
 
-*4.1 KiB · 121 lines · typescript*
+*4.2 KiB · 121 lines · typescript*
 
 ```typescript
 import type { Db } from '../db';
@@ -16966,7 +16990,7 @@ export interface SettingsView {
   webhookUrl: string;
   maxReopens: number;
   suppressionWindowSeconds: number;
-  pagingProvider: 'webhook' | 'pagerduty' | 'slack';
+  pagingProvider: 'webhook' | 'pagerduty' | 'slack' | 'opsgenie';
   sessionTtlHours: number;
   updatedAt: string | null;
 }
@@ -16990,9 +17014,9 @@ export class SettingsService {
     return Math.floor(value);
   }
 
-  getPagingProvider(): 'webhook' | 'pagerduty' | 'slack' {
+  getPagingProvider(): 'webhook' | 'pagerduty' | 'slack' | 'opsgenie' {
     const raw = this.repository.get('notifications.provider');
-    return raw === 'pagerduty' || raw === 'slack' ? raw : 'webhook';
+    return raw === 'pagerduty' || raw === 'slack' || raw === 'opsgenie' ? raw : 'webhook';
   }
 
   getMaxReopens(): number {
@@ -17035,7 +17059,7 @@ export class SettingsService {
       webhookUrl?: string;
       maxReopens?: number;
       suppressionWindowSeconds?: number;
-      pagingProvider?: 'webhook' | 'pagerduty' | 'slack';
+      pagingProvider?: 'webhook' | 'pagerduty' | 'slack' | 'opsgenie';
     },
   ): SettingsView {
     const now = this.clock.now().toISOString();
@@ -17683,7 +17707,7 @@ export const settingsUpdateSchema = z
     organizationName: z.string().trim().min(1).max(80).optional(),
     maxReopens: z.coerce.number().int().min(0).max(100).optional(),
     suppressionWindowSeconds: z.coerce.number().int().min(0).max(604_800).optional(),
-    pagingProvider: z.enum(['webhook', 'pagerduty', 'slack']).optional(),
+    pagingProvider: z.enum(['webhook', 'pagerduty', 'slack', 'opsgenie']).optional(),
     webhookUrl: z
       .string()
       .trim()
@@ -20601,7 +20625,7 @@ describe('remaining-work tranche', () => {
 
 ## 103. `server/tests/scale3.test.ts`
 
-*5.0 KiB · 137 lines · typescript*
+*6.0 KiB · 160 lines · typescript*
 
 ```typescript
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -20694,6 +20718,29 @@ describe('paging providers and priority suppression', () => {
     );
     await unconfigured.notify({ type: 'created', incident: stubIncident });
     expect(noneCalls).toHaveLength(0);
+  });
+
+  it('formats Opsgenie payloads with GeniKey authorization', async () => {
+    const calls: Array<{ body: string; authorization: string | undefined }> = [];
+    const fakeFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+      const headers = (init?.headers ?? {}) as Record<string, string>;
+      calls.push({ body: String(init?.body ?? ''), authorization: headers.authorization });
+      return new Response('{}', { status: 202 });
+    }) as typeof fetch;
+    const ops = new NotificationService(
+      () => 'https://api.opsgenie.com/v2/alerts',
+      'geni-key-123',
+      logger,
+      fakeFetch,
+      () => 'opsgenie',
+    );
+    await ops.notify({ type: 'created', incident: stubIncident });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.authorization).toBe('GeniKey geni-key-123');
+    const body = JSON.parse(calls[0]!.body);
+    expect(body.alias).toBe('inc_stub1');
+    expect(body.priority).toBe('P1');
+    expect(body.message).toContain('Checkout is down');
   });
 
   it('suppresses lower-priority firings while a higher-priority incident is active', async () => {
@@ -26039,7 +26086,7 @@ export function ServicesPage() {
 
 ## 130. `web/src/pages/SettingsPage.tsx`
 
-*39.5 KiB · 824 lines · tsx*
+*39.7 KiB · 825 lines · tsx*
 
 ```tsx
 import { useEffect, useState, type FormEvent } from 'react';
@@ -26117,7 +26164,7 @@ export function SettingsPage() {
   const [webhookUrl, setWebhookUrl] = useState('');
   const [maxReopens, setMaxReopens] = useState('0');
   const [suppressionMinutes, setSuppressionMinutes] = useState('0');
-  const [pagingProvider, setPagingProvider] = useState<'webhook' | 'pagerduty' | 'slack'>('webhook');
+  const [pagingProvider, setPagingProvider] = useState<'webhook' | 'pagerduty' | 'slack' | 'opsgenie'>('webhook');
   const [backupCodes, setBackupCodes] = useState<string[]>([]);
   const [reopenMinutes, setReopenMinutes] = useState('30');
   const [settingsError, setSettingsError] = useState<string | null>(null);
@@ -26435,11 +26482,12 @@ export function SettingsPage() {
                     disabled={!isAdmin}
                   />
                 </Field>
-                <Field label="Notification format" hint="PagerDuty uses PAGERDUTY_ROUTING_KEY on the server and expects the Events API v2 URL as the webhook URL. Slack expects an incoming-webhook URL." htmlFor="paging-provider">
-                  <Select id="paging-provider" value={pagingProvider} disabled={!isAdmin} onChange={(event) => setPagingProvider(event.target.value as 'webhook' | 'pagerduty' | 'slack')}>
+                <Field label="Notification format" hint="PagerDuty uses PAGERDUTY_ROUTING_KEY on the server and expects the Events API v2 URL as the webhook URL. Slack expects an incoming-webhook URL. Opsgenie uses NOTIFICATION_WEBHOOK_SECRET as its GeniKey." htmlFor="paging-provider">
+                  <Select id="paging-provider" value={pagingProvider} disabled={!isAdmin} onChange={(event) => setPagingProvider(event.target.value as 'webhook' | 'pagerduty' | 'slack' | 'opsgenie')}>
                     <option value="webhook">Generic webhook (JSON)</option>
                     <option value="pagerduty">PagerDuty Events API v2</option>
                     <option value="slack">Slack incoming webhook</option>
+                    <option value="opsgenie">Opsgenie (secret used as GeniKey)</option>
                   </Select>
                 </Field>
                 <div className="settings-readout">
@@ -29525,7 +29573,7 @@ export interface Settings {
   webhookUrl: string;
   maxReopens: number;
   suppressionWindowSeconds: number;
-  pagingProvider: 'webhook' | 'pagerduty' | 'slack';
+  pagingProvider: 'webhook' | 'pagerduty' | 'slack' | 'opsgenie';
   sessionTtlHours: number;
   updatedAt: string | null;
 }

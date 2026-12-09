@@ -29,7 +29,7 @@ Screenshots are regenerated against a seeded temporary database by `npm run test
 - **Operations UI** — warm "signal paper" workspace with an ink navigation rail and burnt-amber accent: overview, incident queue, incident detail, event explorer, rules, services, audit history and settings. Inter/JetBrains Mono bundled locally, tabular figures, flat hairline surfaces, and full keyboard/focus support. Real API data, pagination, search, filters, loading/error/empty states, confirmations and responsive layouts.
 - **Security** — Argon2id passwords, optional TOTP MFA with single-use backup codes (secrets encrypted at rest with `MFA_ENCRYPTION_KEY`), optional generic OIDC SSO, hashed opaque sessions, HTTP-only/SameSite cookies, CSRF tokens, origin checks, RBAC, database-backed rate limits, scoped/quota'd API keys, parameterized SQL, Helmet headers and safe error envelopes.
 - **Operations** — health endpoint, public status page (`/status`, names/counts only), checksummed migrations, graceful shutdown, structured logs, startup configuration validation, atomic demo seeding, event simulator, integrity-checked backup, guarded restore, and retention pruning of unlinked events (`npm run prune`).
-- **Verification** — 108 automated tests across domain, services, HTTP, security, concurrency, persistence and the scale/security tranche; a reproducible 18-assertion API end-to-end scenario that restarts the server and tests reopening; a 38-assertion browser E2E (with `--visual`) driving the real UI including Settings administration and MFA; and local load smokes (burst + sustained). CI (`.github/workflows/ci.yml`) runs the same gates.
+- **Verification** — 109 automated tests across domain, services, HTTP, security, concurrency, persistence and the scale/security tranche; a reproducible 18-assertion API end-to-end scenario that restarts the server and tests reopening; a 38-assertion browser E2E (with `--visual`) driving the real UI including Settings administration and MFA; and local load smokes (burst + sustained). CI (`.github/workflows/ci.yml`) runs the same gates.
 
 ## Quick start
 
@@ -195,7 +195,7 @@ Final verification on Windows, Node 24.14.1:
 
 ```
 npm run typecheck   → passed (server + web)
-npm test            → 12 files, 108 tests passed
+npm test            → 12 files, 109 tests passed
 npm run test:e2e    → E2E PASS — 18 assertions passed (API lifecycle, restart, reopen)
 npm run build       → server compile + Vite production build passed
 npm run test:ui -- --visual

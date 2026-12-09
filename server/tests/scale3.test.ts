@@ -90,6 +90,29 @@ describe('paging providers and priority suppression', () => {
     expect(noneCalls).toHaveLength(0);
   });
 
+  it('formats Opsgenie payloads with GeniKey authorization', async () => {
+    const calls: Array<{ body: string; authorization: string | undefined }> = [];
+    const fakeFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+      const headers = (init?.headers ?? {}) as Record<string, string>;
+      calls.push({ body: String(init?.body ?? ''), authorization: headers.authorization });
+      return new Response('{}', { status: 202 });
+    }) as typeof fetch;
+    const ops = new NotificationService(
+      () => 'https://api.opsgenie.com/v2/alerts',
+      'geni-key-123',
+      logger,
+      fakeFetch,
+      () => 'opsgenie',
+    );
+    await ops.notify({ type: 'created', incident: stubIncident });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.authorization).toBe('GeniKey geni-key-123');
+    const body = JSON.parse(calls[0]!.body);
+    expect(body.alias).toBe('inc_stub1');
+    expect(body.priority).toBe('P1');
+    expect(body.message).toContain('Checkout is down');
+  });
+
   it('suppresses lower-priority firings while a higher-priority incident is active', async () => {
     const admin = await loginAgent(ctx.app, ADMIN_EMAIL);
     ctx.services.settings.update(ctx.users.admin, { suppressionWindowSeconds: 3600 });

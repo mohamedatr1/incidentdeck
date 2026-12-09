@@ -289,7 +289,7 @@ export const settingsUpdateSchema = z
     organizationName: z.string().trim().min(1).max(80).optional(),
     maxReopens: z.coerce.number().int().min(0).max(100).optional(),
     suppressionWindowSeconds: z.coerce.number().int().min(0).max(604_800).optional(),
-    pagingProvider: z.enum(['webhook', 'pagerduty', 'slack']).optional(),
+    pagingProvider: z.enum(['webhook', 'pagerduty', 'slack', 'opsgenie']).optional(),
     webhookUrl: z
       .string()
       .trim()

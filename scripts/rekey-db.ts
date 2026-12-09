@@ -12,8 +12,10 @@ import { applyEncryptionKey, type Db } from '../server/src/db/index';
  *
  *   npm run rekey-db -- --to=encrypted <plain.db> <encrypted.db>
  *   npm run rekey-db -- --to=plain <encrypted.db> <plain.db>
+ *   npm run rekey-db -- --to=rotated <encrypted-old.db> <encrypted-new.db>
  *
- * Requires DATABASE_ENCRYPTION_KEY. Stop the server first.
+ * Requires DATABASE_ENCRYPTION_KEY (source key); --to=rotated additionally
+ * requires NEW_DATABASE_ENCRYPTION_KEY. Stop the server first.
  */
 function isShadowOrInternal(name: string): boolean {
   return name.startsWith('sqlite_') || (name.startsWith('events_fts_') && name !== 'events_fts');
@@ -78,13 +80,17 @@ function copyDatabase(source: Db, dest: Db): void {
 async function main(): Promise<void> {
   const mode = process.argv.find((arg) => arg.startsWith('--to='))?.split('=')[1];
   const [sourceArg, destArg] = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
-  if ((mode !== 'encrypted' && mode !== 'plain') || !sourceArg || !destArg) {
-    console.error('Usage: npm run rekey-db -- --to=<encrypted|plain> <source.db> <dest.db>');
+  if ((mode !== 'encrypted' && mode !== 'plain' && mode !== 'rotated') || !sourceArg || !destArg) {
+    console.error('Usage: npm run rekey-db -- --to=<encrypted|plain|rotated> <source.db> <dest.db>');
     process.exit(1);
   }
   const config = loadConfig();
   const key = config.databaseEncryptionKey;
   if (!key) throw new Error('DATABASE_ENCRYPTION_KEY is required');
+  const destKey = mode === 'rotated' ? process.env.NEW_DATABASE_ENCRYPTION_KEY ?? null : key;
+  if (mode === 'rotated' && !destKey) {
+    throw new Error('--to=rotated requires NEW_DATABASE_ENCRYPTION_KEY');
+  }
   const sourcePath = path.resolve(sourceArg);
   const destPath = path.resolve(destArg);
   if (!fs.existsSync(sourcePath)) throw new Error(`Source database does not exist: ${sourcePath}`);
@@ -93,9 +99,9 @@ async function main(): Promise<void> {
   if (fs.existsSync(destPath)) fs.rmSync(destPath);
 
   const src = new Database(sourcePath, { readonly: true });
-  if (mode === 'plain') applyEncryptionKey(src, key);
+  if (mode === 'plain' || mode === 'rotated') applyEncryptionKey(src, key);
   const dst = new Database(destPath);
-  if (mode === 'encrypted') applyEncryptionKey(dst, key);
+  if (mode === 'encrypted' || mode === 'rotated') applyEncryptionKey(dst, destKey);
   try {
     copyDatabase(src, dst);
   } finally {
@@ -104,7 +110,7 @@ async function main(): Promise<void> {
   }
 
   const check = new Database(destPath, { readonly: true });
-  if (mode === 'encrypted') applyEncryptionKey(check, key);
+  if (mode === 'encrypted' || mode === 'rotated') applyEncryptionKey(check, destKey);
   try {
     const integrity = check.pragma('integrity_check', { simple: true });
     if (integrity !== 'ok') throw new Error(`Converted database failed integrity check: ${String(integrity)}`);

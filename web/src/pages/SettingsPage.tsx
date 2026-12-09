@@ -73,7 +73,7 @@ export function SettingsPage() {
   const [webhookUrl, setWebhookUrl] = useState('');
   const [maxReopens, setMaxReopens] = useState('0');
   const [suppressionMinutes, setSuppressionMinutes] = useState('0');
-  const [pagingProvider, setPagingProvider] = useState<'webhook' | 'pagerduty' | 'slack'>('webhook');
+  const [pagingProvider, setPagingProvider] = useState<'webhook' | 'pagerduty' | 'slack' | 'opsgenie'>('webhook');
   const [backupCodes, setBackupCodes] = useState<string[]>([]);
   const [reopenMinutes, setReopenMinutes] = useState('30');
   const [settingsError, setSettingsError] = useState<string | null>(null);
@@ -391,11 +391,12 @@ export function SettingsPage() {
                     disabled={!isAdmin}
                   />
                 </Field>
-                <Field label="Notification format" hint="PagerDuty uses PAGERDUTY_ROUTING_KEY on the server and expects the Events API v2 URL as the webhook URL. Slack expects an incoming-webhook URL." htmlFor="paging-provider">
-                  <Select id="paging-provider" value={pagingProvider} disabled={!isAdmin} onChange={(event) => setPagingProvider(event.target.value as 'webhook' | 'pagerduty' | 'slack')}>
+                <Field label="Notification format" hint="PagerDuty uses PAGERDUTY_ROUTING_KEY on the server and expects the Events API v2 URL as the webhook URL. Slack expects an incoming-webhook URL. Opsgenie uses NOTIFICATION_WEBHOOK_SECRET as its GeniKey." htmlFor="paging-provider">
+                  <Select id="paging-provider" value={pagingProvider} disabled={!isAdmin} onChange={(event) => setPagingProvider(event.target.value as 'webhook' | 'pagerduty' | 'slack' | 'opsgenie')}>
                     <option value="webhook">Generic webhook (JSON)</option>
                     <option value="pagerduty">PagerDuty Events API v2</option>
                     <option value="slack">Slack incoming webhook</option>
+                    <option value="opsgenie">Opsgenie (secret used as GeniKey)</option>
                   </Select>
                 </Field>
                 <div className="settings-readout">

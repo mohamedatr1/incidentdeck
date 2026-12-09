@@ -17,7 +17,7 @@ export class NotificationService {
     private readonly secret: string | null,
     private readonly logger: Logger,
     private readonly fetchImpl: typeof fetch = fetch,
-    private readonly getProvider: () => 'webhook' | 'pagerduty' | 'slack' = () => 'webhook',
+    private readonly getProvider: () => 'webhook' | 'pagerduty' | 'slack' | 'opsgenie' = () => 'webhook',
     private readonly pagerDutyRoutingKey: string | null = null,
   ) {}
 
@@ -44,6 +44,21 @@ export class NotificationService {
           group: incident.environment,
           custom_details: { id: incident.id, status: incident.status },
         },
+      });
+    } else if (provider === 'opsgenie') {
+      const priorityBySeverity: Record<string, string> = {
+        critical: 'P1',
+        error: 'P2',
+        warning: 'P3',
+        info: 'P4',
+      };
+      body = JSON.stringify({
+        message: `[${incident.severity}] ${incident.title}`,
+        alias: incident.id,
+        source: 'IncidentDeck',
+        priority: priorityBySeverity[incident.severity] ?? 'P3',
+        tags: [incident.service, incident.environment, incident.severity],
+        details: { id: incident.id, status: incident.status },
       });
     } else if (provider === 'slack') {
       body = JSON.stringify({
@@ -77,6 +92,9 @@ export class NotificationService {
       });
     }
     const headers: Record<string, string> = { 'content-type': 'application/json' };
+    if (this.secret && provider === 'opsgenie') {
+      headers.authorization = `GeniKey ${this.secret}`;
+    }
     if (this.secret && provider === 'webhook') {
       headers['x-incidentdeck-signature'] = crypto
         .createHmac('sha256', this.secret)

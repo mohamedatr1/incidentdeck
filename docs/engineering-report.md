@@ -123,15 +123,15 @@ Closed since the original build: demo seeding is atomic (savepoint-nested transa
 
 Remaining:
 
-1. **Windows external `SIGTERM` does not run the graceful handler (empirically verified).** A spawned server killed with `process.kill(pid, 'SIGTERM')` on Windows terminated with no shutdown log (exit code 1); Node/emulated signals under `TerminateProcess` bypass JS handlers. Persistence is proven through WAL recovery in the restart E2E. Interactive Ctrl+C in a console is the remaining unverified path.
+1. **Windows external signals do not run the graceful handler (empirically verified).** Spawned servers killed with `process.kill(pid, 'SIGTERM')` and `'SIGINT'` on Windows both terminated with no shutdown log (exit code 1); Node/emulated signals under `TerminateProcess` bypass JS handlers. Persistence is proven through WAL recovery in the restart E2E. Interactive Ctrl+C delivered by a real console (CTRL_C_EVENT) is the remaining unverified path.
 2. **Visual regression is smoke-level.** `npm run test:ui -- --visual` compares four screens against committed baselines with a 2% differing-pixel budget (absorbs clock text); it catches theme/layout breakage, not subtle glyph drift. Baselines are regenerated manually via `--update-visual`.
 3. **Multi-host scaling does not exist.** Multiple processes on one host share rate limits and elect one worker leader through SQLite, and host-based multi-tenancy (database per tenant, routed by Host header via `TENANTS`) is supported, but there is no cross-host coordination and SQLite remains a single writer per tenant.
-4. **Database encryption key management is operator-owned.** The live database can be SQLCipher-encrypted (`DATABASE_ENCRYPTION_KEY`, converted with `scripts/rekey-db.ts`); losing the key loses the data, and key rotation is a manual rekey cycle.
+4. **Database encryption key custody is operator-owned.** The live database can be SQLCipher-encrypted (`DATABASE_ENCRYPTION_KEY`); `scripts/rekey-db.ts` converts plain↔encrypted and rotates keys in one step (`--to=rotated` with `NEW_DATABASE_ENCRYPTION_KEY`, smoke-verified: new key reads, old key rejected). Losing the key loses the data.
 5. **CI (`.github/workflows/ci.yml`) mirrors every local gate** (typecheck, audit, tests, build, API E2E, load smoke, browser E2E without visual baselines, which are machine-specific). It was executed successfully on GitHub against the public repository: https://github.com/mohamedatr1/incidentdeck/actions/runs/48431513421 (conclusion: success).
 
 ## 8. Remaining limitations
 
-- No shared-schema multi-tenancy (database-per-tenant by Host header exists). Paging formats cover generic webhooks, PagerDuty, and Slack; alert rules have priority + suppression. TLS can be terminated by the app or a reverse proxy.
+- No shared-schema multi-tenancy (database-per-tenant by Host header exists). Paging formats cover generic webhooks, PagerDuty, Slack, and Opsgenie; alert rules have priority + suppression. TLS can be terminated by the app or a reverse proxy.
 - SQLite single writer bounds throughput across hosts; same-host processes share DB-backed rate limits and a leader-elected worker, but there is no cross-host scaling.
 - Database encryption at rest is opt-in SQLCipher (`DATABASE_ENCRYPTION_KEY`); without it the database file is plaintext. Backups can also be encrypted with `--encrypt`.
 - No automatic retention for events/incidents/audit; data grows until manually maintained.
