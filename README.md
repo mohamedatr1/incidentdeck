@@ -2,6 +2,7 @@
 
 Local-first incident management for a small engineering team. IncidentDeck ingests operational events, evaluates threshold-based alert rules, creates and tracks incidents through an enforced response lifecycle, and preserves an append-only audit history — without any cloud dependency or paid service.
 
+![CI](https://github.com/mohamedatr1/incidentdeck/actions/workflows/ci.yml/badge.svg)
 ![Status](https://img.shields.io/badge/status-local%20production--minded-1f6f4a)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522-3c873a)
 ![Storage](https://img.shields.io/badge/storage-SQLite-0f6b6b)

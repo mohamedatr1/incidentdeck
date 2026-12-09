@@ -1,6 +1,6 @@
 # IncidentDeck — complete project bundle
 
-Generated: **2026-12-09T23:30:17.849Z**  
+Generated: **2026-12-09T23:34:58.827Z**  
 Root: `F:\incidentdeck-ocx`  
 Included files: **136**  
 Included size: **1.02 MiB**  
@@ -178,13 +178,14 @@ Generated/ignored files skipped: `all_project.md`.
 
 ## 1. `README.md`
 
-*16.8 KiB · 298 lines · markdown*
+*16.8 KiB · 299 lines · markdown*
 
 ````markdown
 # IncidentDeck
 
 Local-first incident management for a small engineering team. IncidentDeck ingests operational events, evaluates threshold-based alert rules, creates and tracks incidents through an enforced response lifecycle, and preserves an append-only audit history — without any cloud dependency or paid service.
 
+![CI](https://github.com/mohamedatr1/incidentdeck/actions/workflows/ci.yml/badge.svg)
 ![Status](https://img.shields.io/badge/status-local%20production--minded-1f6f4a)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522-3c873a)
 ![Storage](https://img.shields.io/badge/storage-SQLite-0f6b6b)
@@ -6462,7 +6463,7 @@ Remaining:
 2. **Visual regression is smoke-level.** `npm run test:ui -- --visual` compares four screens against committed baselines with a 2% differing-pixel budget (absorbs clock text); it catches theme/layout breakage, not subtle glyph drift. Baselines are regenerated manually via `--update-visual`.
 3. **Multi-host scaling does not exist.** Multiple processes on one host share rate limits and elect one worker leader through SQLite, and host-based multi-tenancy (database per tenant, routed by Host header via `TENANTS`) is supported, but there is no cross-host coordination and SQLite remains a single writer per tenant.
 4. **Database encryption key management is operator-owned.** The live database can be SQLCipher-encrypted (`DATABASE_ENCRYPTION_KEY`, converted with `scripts/rekey-db.ts`); losing the key loses the data, and key rotation is a manual rekey cycle.
-5. **CI (`.github/workflows/ci.yml`) mirrors every local gate** (typecheck, audit, tests, build, API E2E, load smoke, browser E2E without visual baselines, which are machine-specific). Execution on GitHub depends on the repository being pushed with credentials available to the operator. Publishing requires `gh auth login`, then `gh repo create incidentdeck --public --source=. --push`.
+5. **CI (`.github/workflows/ci.yml`) mirrors every local gate** (typecheck, audit, tests, build, API E2E, load smoke, browser E2E without visual baselines, which are machine-specific). It was executed successfully on GitHub against the public repository: https://github.com/mohamedatr1/incidentdeck/actions/runs/48431513421 (conclusion: success).
 
 ## 8. Remaining limitations
 
