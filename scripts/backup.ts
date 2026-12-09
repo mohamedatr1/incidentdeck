@@ -1,8 +1,9 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
-import Database from 'better-sqlite3';
+import Database from 'better-sqlite3-multiple-ciphers';
 import { loadConfig } from '../server/src/config';
+import { applyEncryptionKey } from '../server/src/db/index';
 import { decryptBuffer, encryptBuffer, parseEncryptionKey } from '../server/src/services/cryptoKey';
 
 function timestamp(): string {
@@ -28,6 +29,7 @@ async function main(): Promise<void> {
   fs.mkdirSync(path.dirname(destination), { recursive: true });
 
   const db = new Database(source, { readonly: true });
+  applyEncryptionKey(db, config.databaseEncryptionKey);
   try {
     await db.backup(destination);
   } finally {

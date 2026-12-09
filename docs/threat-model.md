@@ -137,8 +137,8 @@ Untrusted event producer ── API key ──▶ ingestion route (boundary 1)
 - **No real-time streaming**; the UI polls every 30s.
 - **No automatic retention/legal hold**; data persists until an operator maintains it.
 - **API keys can be scoped** to a service pattern/environment; unscoped keys remain intentionally global, and there are no per-key quotas.
-- **No audit log signing/export**; integrity is enforced by the local SQLite triggers. Backups can be encrypted (`npm run backup -- --encrypt`); event metadata can be encrypted at rest with `METADATA_ENCRYPTION_KEY`, but the live database file itself is plaintext.
-- **Single host**: rate limits are database-backed and the rule worker is leader-elected across same-host processes, but there is no cross-host coordination and SQLite is a single writer.
+- **No audit log signing/export**; integrity is enforced by the local SQLite triggers. The live database can be SQLCipher-encrypted (`DATABASE_ENCRYPTION_KEY`), backups can be encrypted (`npm run backup -- --encrypt`), and event metadata can be encrypted with `METADATA_ENCRYPTION_KEY`; key custody/rotation is operator-owned.
+- **Single host**: rate limits are database-backed and the rule worker is leader-elected across same-host processes, but there is no cross-host coordination and SQLite is a single writer per tenant database. Host-based tenants are isolated by separate database files.
 - **Browser test is interaction-level** (`npm run test:ui`); it is not a security-focused browser audit and there are no pixel baselines (see testing docs).
 - **Windows signal semantics** can make `SIGTERM` behave as a hard termination when sent by another process; data integrity relies on SQLite WAL recovery, which the E2E restart verified. Normal Ctrl+C uses the registered handler.
 

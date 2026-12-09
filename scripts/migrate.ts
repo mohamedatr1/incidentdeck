@@ -4,7 +4,7 @@ import { closeDatabase, openDatabase } from '../server/src/db';
 import { appliedMigrations, migrate } from '../server/src/db/migrate';
 
 const config = loadConfig();
-const db = openDatabase(config.databasePath);
+const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
 try {
   const applied = migrate(db);
   if (applied.length === 0) {

@@ -125,15 +125,15 @@ Remaining:
 
 1. **Windows child-process `SIGTERM` is effectively a hard kill.** The app registers graceful handlers, but the E2E does not prove handler execution on Windows; persistence is proven through WAL recovery. Normal Ctrl+C works with the handler.
 2. **Visual regression is smoke-level.** `npm run test:ui -- --visual` compares four screens against committed baselines with a 2% differing-pixel budget (absorbs clock text); it catches theme/layout breakage, not subtle glyph drift. Baselines are regenerated manually via `--update-visual`.
-3. **Multi-host scaling does not exist.** Multiple processes on one host share rate limits and elect one worker leader through SQLite, but there is no cross-host coordination, and SQLite remains a single writer. Multi-tenancy is likewise not implemented: one deployment serves one organization's data, isolated by authentication and roles rather than tenant boundaries.
-4. **The live database file is not encrypted at rest.** Event metadata can be encrypted and backups can be encrypted, but SQLCipher-grade whole-database encryption would require replacing better-sqlite3 and a rekey migration path.
-5. **CI exists (`.github/workflows/ci.yml`) but was authored, not executed, in the build environment**; run it once on GitHub to confirm the browser step there.
+3. **Multi-host scaling does not exist.** Multiple processes on one host share rate limits and elect one worker leader through SQLite, and host-based multi-tenancy (database per tenant, routed by Host header via `TENANTS`) is supported, but there is no cross-host coordination and SQLite remains a single writer per tenant.
+4. **Database encryption key management is operator-owned.** The live database can be SQLCipher-encrypted (`DATABASE_ENCRYPTION_KEY`, converted with `scripts/rekey-db.ts`); losing the key loses the data, and key rotation is a manual rekey cycle.
+5. **CI exists (`.github/workflows/ci.yml`) but was authored, not executed, in the build environment**; run it once on GitHub to confirm the browser step there. Publishing requires `gh auth login`, then `gh repo create incidentdeck --public --source=. --push`.
 
 ## 8. Remaining limitations
 
-- No SSO beyond generic OIDC, multi-tenancy, paging providers (outbound webhooks exist), or alert priority/suppression policies. TLS can be terminated by the app or a reverse proxy.
+- No paging providers beyond outbound webhooks, alert priority/suppression policies, or shared-schema multi-tenancy (database-per-tenant by Host header exists). TLS can be terminated by the app or a reverse proxy.
 - SQLite single writer bounds throughput across hosts; same-host processes share DB-backed rate limits and a leader-elected worker, but there is no cross-host scaling.
-- No database-level encryption at rest (protect the host); backups can be encrypted at rest with `--encrypt`.
+- Database encryption at rest is opt-in SQLCipher (`DATABASE_ENCRYPTION_KEY`); without it the database file is plaintext. Backups can also be encrypted with `--encrypt`.
 - No automatic retention for events/incidents/audit; data grows until manually maintained.
 - Metadata is visible to every authenticated user and stored plaintext; do not put secrets in it.
 - The UI polls every 30s and also subscribes to the SSE realtime stream for invalidation; the stream is best-effort with polling fallback.

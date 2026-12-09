@@ -57,7 +57,7 @@ function ensureEnvFile(): Record<string, string> {
 async function main(): Promise<void> {
   const env = ensureEnvFile();
   const config = loadConfig();
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
   try {
     const result = await seedDatabase(db, config, {
       adminEmail: env.SEED_ADMIN_EMAIL || 'admin@incidentdeck.local',

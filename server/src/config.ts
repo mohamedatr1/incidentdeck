@@ -12,6 +12,8 @@ const envSchema = z.object({
   HOST: z.string().min(1).default('127.0.0.1'),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   DATABASE_PATH: z.string().min(1).default('./data/incidentdeck.db'),
+  DATABASE_ENCRYPTION_KEY: z.string().max(1024).optional(),
+  TENANTS: z.string().max(8192).optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   LOG_PRETTY: booleanString.optional(),
   RULE_EVAL_INTERVAL_MS: z.coerce.number().int().min(1000).max(300_000).default(5000),
@@ -38,11 +40,18 @@ const envSchema = z.object({
   TLS_KEY_PATH: z.string().max(1024).optional(),
 });
 
+export interface TenantConfig {
+  host: string;
+  databasePath: string;
+}
+
 export interface AppConfig {
   env: 'development' | 'test' | 'production';
   host: string;
   port: number;
   databasePath: string;
+  databaseEncryptionKey: string | null;
+  tenants: TenantConfig[];
   logLevel: string;
   logPretty: boolean;
   ruleEvaluationIntervalMs: number;
@@ -86,6 +95,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     host: value.HOST,
     port: value.PORT,
     databasePath: value.DATABASE_PATH,
+    databaseEncryptionKey: value.DATABASE_ENCRYPTION_KEY ?? null,
+    tenants: [],
     logLevel: value.LOG_LEVEL,
     logPretty: value.LOG_PRETTY ?? !isProduction,
     ruleEvaluationIntervalMs: value.RULE_EVAL_INTERVAL_MS,
@@ -142,8 +153,37 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   if (config.env === 'production' && !fs.existsSync(config.webDistPath) && config.serveStatic) {
     throw new Error(`Invalid configuration: WEB_DIST_PATH does not exist: ${config.webDistPath}`);
   }
-  if (config.databasePath !== ':memory:') {
-    const directory = path.dirname(path.resolve(config.databasePath));
+  // Host-based multi-tenancy: TENANTS=host1=path1,host2=path2 (database per tenant).
+  if (value.TENANTS && value.TENANTS.trim()) {
+    const seen = new Set<string>();
+    for (const entry of value.TENANTS.split(',')) {
+      const trimmed = entry.trim();
+      if (!trimmed) continue;
+      const separator = trimmed.lastIndexOf('=');
+      if (separator <= 0 || separator === trimmed.length - 1) {
+        throw new Error(`Invalid configuration: TENANTS entry "${trimmed}" must be host=database-path`);
+      }
+      const host = trimmed.slice(0, separator).trim().toLowerCase();
+      const tenantPath = trimmed.slice(separator + 1).trim();
+      if (seen.has(host)) {
+        throw new Error(`Invalid configuration: duplicate TENANTS host "${host}"`);
+      }
+      seen.add(host);
+      config.tenants.push({ host, databasePath: path.resolve(tenantPath) });
+    }
+    if (config.tenants.length === 0) {
+      throw new Error('Invalid configuration: TENANTS produced no tenant routes');
+    }
+  } else {
+    config.tenants = [{ host: '*', databasePath: path.resolve(config.databasePath) }];
+  }
+
+  const directories = new Set(
+    [config.databasePath, ...config.tenants.map((tenant) => tenant.databasePath)]
+      .filter((candidate) => candidate !== ':memory:')
+      .map((candidate) => path.dirname(path.resolve(candidate))),
+  );
+  for (const directory of directories) {
     try {
       fs.mkdirSync(directory, { recursive: true });
     } catch {

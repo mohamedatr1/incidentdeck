@@ -74,6 +74,7 @@ export interface TestContextOptions {
   metadataEncryptionKey?: string;
   ruleLinkLimit?: number;
   oidc?: { issuerUrl: string; clientId: string; clientSecret: string; defaultRole?: 'viewer' | 'responder' };
+  databaseEncryptionKey?: string;
   users?: Array<{ email: string; name: string; role: Role }>;
 }
 
@@ -102,9 +103,10 @@ export async function createTestContext(options: TestContextOptions = {}): Promi
     OIDC_CLIENT_ID: options.oidc?.clientId ?? '',
     OIDC_CLIENT_SECRET: options.oidc?.clientSecret ?? '',
     OIDC_DEFAULT_ROLE: options.oidc?.defaultRole ?? 'viewer',
+    DATABASE_ENCRYPTION_KEY: options.databaseEncryptionKey ?? '',
     SHUTDOWN_TIMEOUT_MS: '10000',
   });
-  const db = openDatabase(databasePath);
+  const db = openDatabase(databasePath, options.databaseEncryptionKey ?? null);
   migrate(db);
   const logger = createLogger({ ...config, logLevel: 'silent', logPretty: false });
   const clock = options.clock ?? new TestClock();

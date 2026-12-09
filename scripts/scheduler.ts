@@ -1,9 +1,9 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
-import Database from 'better-sqlite3';
+import Database from 'better-sqlite3-multiple-ciphers';
 import { loadConfig } from '../server/src/config';
-import { closeDatabase, openDatabase } from '../server/src/db';
+import { applyEncryptionKey, closeDatabase, openDatabase } from '../server/src/db';
 import { pruneUnlinkedEvents } from '../server/src/services/retention';
 
 /**
@@ -35,6 +35,7 @@ async function runCycle(): Promise<void> {
   const destination = path.resolve('backups', `incidentdeck-${timestamp()}.db`);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   const db = new Database(source, { readonly: true });
+  applyEncryptionKey(db, config.databaseEncryptionKey);
   try {
     await db.backup(destination);
   } finally {
@@ -65,7 +66,7 @@ async function runCycle(): Promise<void> {
   }
 
   const cutoff = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1000).toISOString();
-  const live = openDatabase(config.databasePath);
+  const live = openDatabase(config.databasePath, config.databaseEncryptionKey);
   try {
     const result = pruneUnlinkedEvents(live, cutoff, true);
     console.log(`[scheduler] pruned ${result.deleted} unlinked event(s) older than ${retentionDays} day(s)`);

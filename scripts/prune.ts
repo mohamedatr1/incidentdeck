@@ -24,7 +24,7 @@ async function main(): Promise<void> {
   }
   const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
   const config = loadConfig();
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
   try {
     const result = pruneUnlinkedEvents(db, cutoff.toISOString(), apply);
     console.log(

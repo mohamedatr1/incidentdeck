@@ -1,9 +1,9 @@
 # IncidentDeck — complete project bundle
 
-Generated: **2026-12-09T23:09:46.594Z**  
+Generated: **2026-12-09T23:23:30.471Z**  
 Root: `F:\incidentdeck-ocx`  
-Included files: **131**  
-Included size: **1019.7 KiB**  
+Included files: **134**  
+Included size: **1.00 MiB**  
 Output: `all_project.md`
 
 This file contains the source, tests, configuration and documentation for IncidentDeck.
@@ -39,121 +39,124 @@ Dependency caches, build outputs, databases, logs, backups and local secrets are
 - [`scripts/load-smoke.ts`](#file-020)
 - [`scripts/migrate.ts`](#file-021)
 - [`scripts/prune.ts`](#file-022)
-- [`scripts/restore.ts`](#file-023)
-- [`scripts/scheduler.ts`](#file-024)
-- [`scripts/seed.ts`](#file-025)
-- [`scripts/setup.ts`](#file-026)
-- [`scripts/simulate.ts`](#file-027)
-- [`scripts/ui-e2e.ts`](#file-028)
+- [`scripts/rekey-db.ts`](#file-023)
+- [`scripts/restore.ts`](#file-024)
+- [`scripts/scheduler.ts`](#file-025)
+- [`scripts/seed.ts`](#file-026)
+- [`scripts/setup.ts`](#file-027)
+- [`scripts/simulate.ts`](#file-028)
+- [`scripts/ui-e2e.ts`](#file-029)
 
 ### server/
-- [`server/src/app.ts`](#file-029)
-- [`server/src/config.ts`](#file-030)
-- [`server/src/db/index.ts`](#file-031)
-- [`server/src/db/migrate.ts`](#file-032)
-- [`server/src/db/migrations/001_core.sql`](#file-033)
-- [`server/src/db/migrations/002_features.sql`](#file-034)
-- [`server/src/db/migrations/003_scale_security.sql`](#file-035)
-- [`server/src/db/migrations/004_mfa_backup_codes.sql`](#file-036)
-- [`server/src/db/repositories/apiKeys.ts`](#file-037)
-- [`server/src/db/repositories/audit.ts`](#file-038)
-- [`server/src/db/repositories/events.ts`](#file-039)
-- [`server/src/db/repositories/incidents.ts`](#file-040)
-- [`server/src/db/repositories/overview.ts`](#file-041)
-- [`server/src/db/repositories/rateLimits.ts`](#file-042)
-- [`server/src/db/repositories/rules.ts`](#file-043)
-- [`server/src/db/repositories/services.ts`](#file-044)
-- [`server/src/db/repositories/sessions.ts`](#file-045)
-- [`server/src/db/repositories/settings.ts`](#file-046)
-- [`server/src/db/repositories/users.ts`](#file-047)
-- [`server/src/db/seed.ts`](#file-048)
-- [`server/src/db/transaction.ts`](#file-049)
-- [`server/src/domain/incidents.ts`](#file-050)
-- [`server/src/domain/rules.ts`](#file-051)
-- [`server/src/errors.ts`](#file-052)
-- [`server/src/http/express.d.ts`](#file-053)
-- [`server/src/http/middleware/auth.ts`](#file-054)
-- [`server/src/http/middleware/errors.ts`](#file-055)
-- [`server/src/http/middleware/origin.ts`](#file-056)
-- [`server/src/http/middleware/rateLimit.ts`](#file-057)
-- [`server/src/http/middleware/requestContext.ts`](#file-058)
-- [`server/src/http/params.ts`](#file-059)
-- [`server/src/http/routes/auth.ts`](#file-060)
-- [`server/src/http/routes/events.ts`](#file-061)
-- [`server/src/http/routes/health.ts`](#file-062)
-- [`server/src/http/routes/incidents.ts`](#file-063)
-- [`server/src/http/routes/misc.ts`](#file-064)
-- [`server/src/http/routes/realtime.ts`](#file-065)
-- [`server/src/http/routes/rules.ts`](#file-066)
-- [`server/src/http/routes/services.ts`](#file-067)
-- [`server/src/logger.ts`](#file-068)
-- [`server/src/server.ts`](#file-069)
-- [`server/src/services/audit.ts`](#file-070)
-- [`server/src/services/auth.ts`](#file-071)
-- [`server/src/services/cryptoKey.ts`](#file-072)
-- [`server/src/services/events.ts`](#file-073)
-- [`server/src/services/incidents.ts`](#file-074)
-- [`server/src/services/index.ts`](#file-075)
-- [`server/src/services/notify.ts`](#file-076)
-- [`server/src/services/overview.ts`](#file-077)
-- [`server/src/services/realtime.ts`](#file-078)
-- [`server/src/services/retention.ts`](#file-079)
-- [`server/src/services/ruleEngine.ts`](#file-080)
-- [`server/src/services/rules.ts`](#file-081)
-- [`server/src/services/services.ts`](#file-082)
-- [`server/src/services/settings.ts`](#file-083)
-- [`server/src/services/totp.ts`](#file-084)
-- [`server/src/services/workerLock.ts`](#file-085)
-- [`server/src/types.ts`](#file-086)
-- [`server/src/validation/schemas.ts`](#file-087)
-- [`server/src/worker.ts`](#file-088)
-- [`server/tests/api.test.ts`](#file-089)
-- [`server/tests/auth-security.test.ts`](#file-090)
-- [`server/tests/domain.test.ts`](#file-091)
-- [`server/tests/events.test.ts`](#file-092)
-- [`server/tests/features.test.ts`](#file-093)
-- [`server/tests/helpers.ts`](#file-094)
-- [`server/tests/incidents.test.ts`](#file-095)
-- [`server/tests/persistence.test.ts`](#file-096)
-- [`server/tests/rules-engine.test.ts`](#file-097)
-- [`server/tests/scale.test.ts`](#file-098)
-- [`server/tests/scale2.test.ts`](#file-099)
+- [`server/src/app.ts`](#file-030)
+- [`server/src/config.ts`](#file-031)
+- [`server/src/db/index.ts`](#file-032)
+- [`server/src/db/migrate.ts`](#file-033)
+- [`server/src/db/migrations/001_core.sql`](#file-034)
+- [`server/src/db/migrations/002_features.sql`](#file-035)
+- [`server/src/db/migrations/003_scale_security.sql`](#file-036)
+- [`server/src/db/migrations/004_mfa_backup_codes.sql`](#file-037)
+- [`server/src/db/repositories/apiKeys.ts`](#file-038)
+- [`server/src/db/repositories/audit.ts`](#file-039)
+- [`server/src/db/repositories/events.ts`](#file-040)
+- [`server/src/db/repositories/incidents.ts`](#file-041)
+- [`server/src/db/repositories/overview.ts`](#file-042)
+- [`server/src/db/repositories/rateLimits.ts`](#file-043)
+- [`server/src/db/repositories/rules.ts`](#file-044)
+- [`server/src/db/repositories/services.ts`](#file-045)
+- [`server/src/db/repositories/sessions.ts`](#file-046)
+- [`server/src/db/repositories/settings.ts`](#file-047)
+- [`server/src/db/repositories/users.ts`](#file-048)
+- [`server/src/db/seed.ts`](#file-049)
+- [`server/src/db/transaction.ts`](#file-050)
+- [`server/src/domain/incidents.ts`](#file-051)
+- [`server/src/domain/rules.ts`](#file-052)
+- [`server/src/errors.ts`](#file-053)
+- [`server/src/http/express.d.ts`](#file-054)
+- [`server/src/http/middleware/auth.ts`](#file-055)
+- [`server/src/http/middleware/errors.ts`](#file-056)
+- [`server/src/http/middleware/origin.ts`](#file-057)
+- [`server/src/http/middleware/rateLimit.ts`](#file-058)
+- [`server/src/http/middleware/requestContext.ts`](#file-059)
+- [`server/src/http/params.ts`](#file-060)
+- [`server/src/http/routes/auth.ts`](#file-061)
+- [`server/src/http/routes/events.ts`](#file-062)
+- [`server/src/http/routes/health.ts`](#file-063)
+- [`server/src/http/routes/incidents.ts`](#file-064)
+- [`server/src/http/routes/misc.ts`](#file-065)
+- [`server/src/http/routes/realtime.ts`](#file-066)
+- [`server/src/http/routes/rules.ts`](#file-067)
+- [`server/src/http/routes/services.ts`](#file-068)
+- [`server/src/logger.ts`](#file-069)
+- [`server/src/server.ts`](#file-070)
+- [`server/src/services/audit.ts`](#file-071)
+- [`server/src/services/auth.ts`](#file-072)
+- [`server/src/services/cryptoKey.ts`](#file-073)
+- [`server/src/services/events.ts`](#file-074)
+- [`server/src/services/incidents.ts`](#file-075)
+- [`server/src/services/index.ts`](#file-076)
+- [`server/src/services/notify.ts`](#file-077)
+- [`server/src/services/overview.ts`](#file-078)
+- [`server/src/services/realtime.ts`](#file-079)
+- [`server/src/services/retention.ts`](#file-080)
+- [`server/src/services/ruleEngine.ts`](#file-081)
+- [`server/src/services/rules.ts`](#file-082)
+- [`server/src/services/services.ts`](#file-083)
+- [`server/src/services/settings.ts`](#file-084)
+- [`server/src/services/totp.ts`](#file-085)
+- [`server/src/services/workerLock.ts`](#file-086)
+- [`server/src/tenantDispatcher.ts`](#file-087)
+- [`server/src/types.ts`](#file-088)
+- [`server/src/validation/schemas.ts`](#file-089)
+- [`server/src/worker.ts`](#file-090)
+- [`server/tests/api.test.ts`](#file-091)
+- [`server/tests/auth-security.test.ts`](#file-092)
+- [`server/tests/domain.test.ts`](#file-093)
+- [`server/tests/events.test.ts`](#file-094)
+- [`server/tests/features.test.ts`](#file-095)
+- [`server/tests/helpers.ts`](#file-096)
+- [`server/tests/incidents.test.ts`](#file-097)
+- [`server/tests/persistence.test.ts`](#file-098)
+- [`server/tests/rules-engine.test.ts`](#file-099)
+- [`server/tests/scale.test.ts`](#file-100)
+- [`server/tests/scale2.test.ts`](#file-101)
+- [`server/tests/tenancy.test.ts`](#file-102)
 
 ### web/
-- [`web/index.html`](#file-100)
-- [`web/public/favicon.svg`](#file-101)
-- [`web/src/App.tsx`](#file-102)
-- [`web/src/components/EventDrawer.tsx`](#file-103)
-- [`web/src/components/EventVolumeChart.tsx`](#file-104)
-- [`web/src/components/Guards.tsx`](#file-105)
-- [`web/src/components/Icon.tsx`](#file-106)
-- [`web/src/components/IncidentRow.tsx`](#file-107)
-- [`web/src/components/Layout.tsx`](#file-108)
-- [`web/src/components/Modal.tsx`](#file-109)
-- [`web/src/components/ui.tsx`](#file-110)
-- [`web/src/context/AuthContext.tsx`](#file-111)
-- [`web/src/context/ToastContext.tsx`](#file-112)
-- [`web/src/lib/api.ts`](#file-113)
-- [`web/src/lib/format.ts`](#file-114)
-- [`web/src/lib/hooks.ts`](#file-115)
-- [`web/src/main.tsx`](#file-116)
-- [`web/src/pages/AuditPage.tsx`](#file-117)
-- [`web/src/pages/EventsPage.tsx`](#file-118)
-- [`web/src/pages/IncidentDetailPage.tsx`](#file-119)
-- [`web/src/pages/IncidentsPage.tsx`](#file-120)
-- [`web/src/pages/LoginPage.tsx`](#file-121)
-- [`web/src/pages/OverviewPage.tsx`](#file-122)
-- [`web/src/pages/RulesPage.tsx`](#file-123)
-- [`web/src/pages/ServicesPage.tsx`](#file-124)
-- [`web/src/pages/SettingsPage.tsx`](#file-125)
-- [`web/src/pages/StatusPage.tsx`](#file-126)
-- [`web/src/styles.css`](#file-127)
-- [`web/src/types.ts`](#file-128)
-- [`web/tsconfig.json`](#file-129)
-- [`web/vite.config.mts`](#file-130)
+- [`web/index.html`](#file-103)
+- [`web/public/favicon.svg`](#file-104)
+- [`web/src/App.tsx`](#file-105)
+- [`web/src/components/EventDrawer.tsx`](#file-106)
+- [`web/src/components/EventVolumeChart.tsx`](#file-107)
+- [`web/src/components/Guards.tsx`](#file-108)
+- [`web/src/components/Icon.tsx`](#file-109)
+- [`web/src/components/IncidentRow.tsx`](#file-110)
+- [`web/src/components/Layout.tsx`](#file-111)
+- [`web/src/components/Modal.tsx`](#file-112)
+- [`web/src/components/ui.tsx`](#file-113)
+- [`web/src/context/AuthContext.tsx`](#file-114)
+- [`web/src/context/ToastContext.tsx`](#file-115)
+- [`web/src/lib/api.ts`](#file-116)
+- [`web/src/lib/format.ts`](#file-117)
+- [`web/src/lib/hooks.ts`](#file-118)
+- [`web/src/main.tsx`](#file-119)
+- [`web/src/pages/AuditPage.tsx`](#file-120)
+- [`web/src/pages/EventsPage.tsx`](#file-121)
+- [`web/src/pages/IncidentDetailPage.tsx`](#file-122)
+- [`web/src/pages/IncidentsPage.tsx`](#file-123)
+- [`web/src/pages/LoginPage.tsx`](#file-124)
+- [`web/src/pages/OverviewPage.tsx`](#file-125)
+- [`web/src/pages/RulesPage.tsx`](#file-126)
+- [`web/src/pages/ServicesPage.tsx`](#file-127)
+- [`web/src/pages/SettingsPage.tsx`](#file-128)
+- [`web/src/pages/StatusPage.tsx`](#file-129)
+- [`web/src/styles.css`](#file-130)
+- [`web/src/types.ts`](#file-131)
+- [`web/tsconfig.json`](#file-132)
+- [`web/vite.config.mts`](#file-133)
 
 ### .github/
-- [`.github/workflows/ci.yml`](#file-131)
+- [`.github/workflows/ci.yml`](#file-134)
 
 ## Exclusions
 
@@ -173,7 +176,7 @@ Generated/ignored files skipped: `all_project.md`.
 
 ## 1. `README.md`
 
-*16.4 KiB · 297 lines · markdown*
+*16.7 KiB · 298 lines · markdown*
 
 ````markdown
 # IncidentDeck
@@ -206,7 +209,7 @@ Screenshots are regenerated against a seeded temporary database by `npm run test
 - **Operations UI** — warm "signal paper" workspace with an ink navigation rail and burnt-amber accent: overview, incident queue, incident detail, event explorer, rules, services, audit history and settings. Inter/JetBrains Mono bundled locally, tabular figures, flat hairline surfaces, and full keyboard/focus support. Real API data, pagination, search, filters, loading/error/empty states, confirmations and responsive layouts.
 - **Security** — Argon2id passwords, optional TOTP MFA with single-use backup codes (secrets encrypted at rest with `MFA_ENCRYPTION_KEY`), optional generic OIDC SSO, hashed opaque sessions, HTTP-only/SameSite cookies, CSRF tokens, origin checks, RBAC, database-backed rate limits, scoped/quota'd API keys, parameterized SQL, Helmet headers and safe error envelopes.
 - **Operations** — health endpoint, public status page (`/status`, names/counts only), checksummed migrations, graceful shutdown, structured logs, startup configuration validation, atomic demo seeding, event simulator, integrity-checked backup, guarded restore, and retention pruning of unlinked events (`npm run prune`).
-- **Verification** — 102 automated tests across domain, services, HTTP, security, concurrency, persistence and the scale/security tranche; a reproducible 18-assertion API end-to-end scenario that restarts the server and tests reopening; a 38-assertion browser E2E (with `--visual`) driving the real UI including Settings administration and MFA; and local load smokes (burst + sustained). CI (`.github/workflows/ci.yml`) runs the same gates.
+- **Verification** — 106 automated tests across domain, services, HTTP, security, concurrency, persistence and the scale/security tranche; a reproducible 18-assertion API end-to-end scenario that restarts the server and tests reopening; a 38-assertion browser E2E (with `--visual`) driving the real UI including Settings administration and MFA; and local load smokes (burst + sustained). CI (`.github/workflows/ci.yml`) runs the same gates.
 
 ## Quick start
 
@@ -275,6 +278,7 @@ This is acceptable for a trusted local machine but is not a substitute for TLS o
 | `npm run prune -- --days=90 [--apply]` | Retention: report/delete unlinked events older than N days (dry run without `--apply`) |
 | `npm run backup -- --encrypt` | AES-256-GCM encrypted backup (needs `BACKUP_ENCRYPTION_KEY`); restore auto-decrypts `.enc` files |
 | `npm run scheduler [-- --once]` | Periodic backup + prune cycle with backup rotation (`BACKUP_INTERVAL_HOURS`, `BACKUP_RETENTION_COUNT`, `RETENTION_DAYS`) |
+| `npm run rekey-db -- --to=<encrypted\|plain> <src> <dst>` | Convert a database to/from SQLCipher encryption (`DATABASE_ENCRYPTION_KEY` required) |
 | `npm run restore -- <file> --yes` | Stop-the-world restore with automatic safety backup |
 | `npm test` | Vitest suite (76 tests) |
 | `npm run test:e2e` | Real server E2E including restart and reopen |
@@ -371,7 +375,7 @@ Final verification on Windows, Node 24.14.1:
 
 ```
 npm run typecheck   → passed (server + web)
-npm test            → 10 files, 102 tests passed
+npm test            → 11 files, 106 tests passed
 npm run test:e2e    → E2E PASS — 18 assertions passed (API lifecycle, restart, reopen)
 npm run build       → server compile + Vite production build passed
 npm run test:ui -- --visual
@@ -467,7 +471,7 @@ See [`docs/threat-model.md`](docs/threat-model.md) for what is **not** covered.
 
 ## Known limitations (summary)
 
-Single-host only (multiple processes sharing one SQLite file are supported: DB-backed rate limits and a leader-elected worker); no SSO (TOTP MFA exists), paging/on-call rotations beyond per-service responder rotation, multi-tenancy, or database-level encryption at rest (encrypted backups exist). TLS can be terminated by the app (`TLS_CERT_PATH`/`TLS_KEY_PATH`) or, preferably, a reverse proxy. Background evaluation is eventually consistent (~5s) though ingestion evaluates synchronously. Event search uses an FTS5 trigram index; cursor pagination is available opt-in on list endpoints alongside offset pagination. Details are documented in the report and threat model.
+Single-host only (multiple processes sharing one SQLite file are supported: DB-backed rate limits and a leader-elected worker). Host-based multi-tenancy is available via `TENANTS=host=path,...` (database per tenant, routed by Host header). The live database can be encrypted at rest with SQLCipher (`DATABASE_ENCRYPTION_KEY`, convert with `npm run rekey-db`); event metadata can also be encrypted. No SSO beyond generic OIDC, paging providers beyond webhooks, or cross-host scaling. TLS can be terminated by the app (`TLS_CERT_PATH`/`TLS_KEY_PATH`) or, preferably, a reverse proxy. Background evaluation is eventually consistent (~5s) though ingestion evaluates synchronously. Event search uses an FTS5 trigram index; cursor pagination is available opt-in on list endpoints alongside offset pagination. Details are documented in the report and threat model.
 
 ## License
 
@@ -913,13 +917,17 @@ SOFTWARE.
 
 ## 4. `.env.example`
 
-*1.3 KiB · 42 lines · dotenv*
+*1.5 KiB · 46 lines · dotenv*
 
 ```dotenv
 NODE_ENV=development
 HOST=127.0.0.1
 PORT=4000
 DATABASE_PATH=./data/incidentdeck.db
+# Optional SQLCipher key for the live database file (passphrase or 64-char hex raw key).
+DATABASE_ENCRYPTION_KEY=
+# Optional host-based multi-tenancy (database per tenant): TENANTS=acme.local=./data/acme.db,globex.local=./data/globex.db
+TENANTS=
 LOG_LEVEL=info
 LOG_PRETTY=true
 RULE_EVAL_INTERVAL_MS=5000
@@ -963,7 +971,7 @@ SEED_DEMO_DATA=true
 
 ## 5. `package.json`
 
-*2.4 KiB · 73 lines · json*
+*2.5 KiB · 80 lines · json*
 
 ```json
 {
@@ -991,6 +999,7 @@ SEED_DEMO_DATA=true
     "backup": "tsx scripts/backup.ts",
     "prune": "tsx scripts/prune.ts",
     "scheduler": "tsx scripts/scheduler.ts",
+    "rekey-db": "tsx scripts/rekey-db.ts",
     "restore": "tsx scripts/restore.ts",
     "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p web/tsconfig.json --noEmit",
     "test": "vitest run",
@@ -1004,7 +1013,7 @@ SEED_DEMO_DATA=true
     "@fontsource-variable/inter": "5.3.1",
     "@fontsource-variable/jetbrains-mono": "5.3.1",
     "argon2": "0.45.2",
-    "better-sqlite3": "12.11.1",
+    "better-sqlite3-multiple-ciphers": "13.2.0",
     "cookie-parser": "1.4.7",
     "dotenv": "18.0.10",
     "express": "5.3.0",
@@ -1036,7 +1045,13 @@ SEED_DEMO_DATA=true
     "typescript": "5.9.3",
     "vite": "7.3.8",
     "vitest": "4.1.12"
-  }
+  },
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "keywords": [],
+  "author": ""
 }
 ```
 
@@ -1044,7 +1059,7 @@ SEED_DEMO_DATA=true
 
 ## 6. `package-lock.json`
 
-*163.2 KiB · 4820 lines · json*
+*153.8 KiB · 4429 lines · json*
 
 ```json
 {
@@ -1061,7 +1076,7 @@ SEED_DEMO_DATA=true
         "@fontsource-variable/inter": "5.3.1",
         "@fontsource-variable/jetbrains-mono": "5.3.1",
         "argon2": "0.45.2",
-        "better-sqlite3": "12.11.1",
+        "better-sqlite3-multiple-ciphers": "13.2.0",
         "cookie-parser": "1.4.7",
         "dotenv": "18.0.10",
         "express": "5.3.0",
@@ -2853,26 +2868,6 @@ SEED_DEMO_DATA=true
         "node": ">=8.0.0"
       }
     },
-    "node_modules/base64-js": {
-      "version": "1.5.1",
-      "resolved": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz",
-      "integrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==",
-      "funding": [
-        {
-          "type": "github",
-          "url": "https://github.com/sponsors/feross"
-        },
-        {
-          "type": "patreon",
-          "url": "https://www.patreon.com/feross"
-        },
-        {
-          "type": "consulting",
-          "url": "https://feross.org/support"
-        }
-      ],
-      "license": "MIT"
-    },
     "node_modules/baseline-browser-mapping": {
       "version": "2.11.41",
       "resolved": "https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.11.41.tgz",
@@ -2886,38 +2881,16 @@ SEED_DEMO_DATA=true
         "node": ">=6.0.0"
       }
     },
-    "node_modules/better-sqlite3": {
-      "version": "12.11.1",
-      "resolved": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-12.11.1.tgz",
-      "integrity": "sha512-dq9AtApgg5PGFtBzPFSBl3HZQjHok5gaQCM6zh2Yk0aSmDCs1CbnVI8/HgASQkNKsWFpseIO9beg5xxpYhbIfA==",
-      "hasInstallScript": true,
+    "node_modules/better-sqlite3-multiple-ciphers": {
+      "version": "13.2.0",
+      "resolved": "https://registry.npmjs.org/better-sqlite3-multiple-ciphers/-/better-sqlite3-multiple-ciphers-13.2.0.tgz",
+      "integrity": "sha512-e85mBgBIA79uJqct6E/QwqPEVVLihiEpV2dEH5J9b1L1hyZQOegR1XBfa68l0fbvqk2oCpmPQOz6R44x+BOOLg==",
       "license": "MIT",
       "dependencies": {
-        "bindings": "^1.5.0",
-        "prebuild-install": "^7.1.1"
+        "node-addon-api": "^8.0.0"
       },
       "engines": {
-        "node": "20.x || 22.x || 23.x || 24.x || 25.x || 26.x"
-      }
-    },
-    "node_modules/bindings": {
-      "version": "1.5.0",
-      "resolved": "https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz",
-      "integrity": "sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ==",
-      "license": "MIT",
-      "dependencies": {
-        "file-uri-to-path": "1.0.0"
-      }
-    },
-    "node_modules/bl": {
-      "version": "4.1.0",
-      "resolved": "https://registry.npmjs.org/bl/-/bl-4.1.0.tgz",
-      "integrity": "sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==",
-      "license": "MIT",
-      "dependencies": {
-        "buffer": "^5.5.0",
-        "inherits": "^2.0.4",
-        "readable-stream": "^3.4.0"
+        "node": ">=22"
       }
     },
     "node_modules/body-parser": {
@@ -2976,30 +2949,6 @@ SEED_DEMO_DATA=true
       },
       "engines": {
         "node": "^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7"
-      }
-    },
-    "node_modules/buffer": {
-      "version": "5.7.1",
-      "resolved": "https://registry.npmjs.org/buffer/-/buffer-5.7.1.tgz",
-      "integrity": "sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ==",
-      "funding": [
-        {
-          "type": "github",
-          "url": "https://github.com/sponsors/feross"
-        },
-        {
-          "type": "patreon",
-          "url": "https://www.patreon.com/feross"
-        },
-        {
-          "type": "consulting",
-          "url": "https://feross.org/support"
-        }
-      ],
-      "license": "MIT",
-      "dependencies": {
-        "base64-js": "^1.3.1",
-        "ieee754": "^1.1.13"
       }
     },
     "node_modules/bytes": {
@@ -3083,12 +3032,6 @@ SEED_DEMO_DATA=true
       "funding": {
         "url": "https://github.com/chalk/chalk?sponsor=1"
       }
-    },
-    "node_modules/chownr": {
-      "version": "1.1.4",
-      "resolved": "https://registry.npmjs.org/chownr/-/chownr-1.1.4.tgz",
-      "integrity": "sha512-jJ0bqzaylmJtVnNgzTeSOs8DPavpbYgEr/b0YL8/2GO3xJEhInFmhKMUnEJQjZumK7KXGFhUy89PrsJWlakBVg==",
-      "license": "ISC"
     },
     "node_modules/cliui": {
       "version": "9.0.1",
@@ -3291,30 +3234,6 @@ SEED_DEMO_DATA=true
         }
       }
     },
-    "node_modules/decompress-response": {
-      "version": "6.0.0",
-      "resolved": "https://registry.npmjs.org/decompress-response/-/decompress-response-6.0.0.tgz",
-      "integrity": "sha512-aW35yZM6Bb/4oJlZncMH2LCoZtJXTRxES17vE3hoRiowU2kWHaJKFkSBDnDR+cm9J+9QhXmREyIfv0pji9ejCQ==",
-      "license": "MIT",
-      "dependencies": {
-        "mimic-response": "^3.1.0"
-      },
-      "engines": {
-        "node": ">=10"
-      },
-      "funding": {
-        "url": "https://github.com/sponsors/sindresorhus"
-      }
-    },
-    "node_modules/deep-extend": {
-      "version": "0.6.0",
-      "resolved": "https://registry.npmjs.org/deep-extend/-/deep-extend-0.6.0.tgz",
-      "integrity": "sha512-LOHxIOaPYdHlJRtCQfDIVZtfw/ufM8+rVj649RIHzcm/vGwQRXFt6OPqIFWsm2XEMrNIEtWR64sY1LEKD2vAOA==",
-      "license": "MIT",
-      "engines": {
-        "node": ">=4.0.0"
-      }
-    },
     "node_modules/delayed-stream": {
       "version": "1.0.0",
       "resolved": "https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz",
@@ -3332,15 +3251,6 @@ SEED_DEMO_DATA=true
       "license": "MIT",
       "engines": {
         "node": ">= 0.8"
-      }
-    },
-    "node_modules/detect-libc": {
-      "version": "2.1.2",
-      "resolved": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
-      "integrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
-      "license": "Apache-2.0",
-      "engines": {
-        "node": ">=8"
       }
     },
     "node_modules/dezalgo": {
@@ -3555,15 +3465,6 @@ SEED_DEMO_DATA=true
         "node": ">= 0.6"
       }
     },
-    "node_modules/expand-template": {
-      "version": "2.0.3",
-      "resolved": "https://registry.npmjs.org/expand-template/-/expand-template-2.0.3.tgz",
-      "integrity": "sha512-XYfuKMvj4O35f/pOXLObndIRvyQ+/+6AhODh+OKWj9S9498pHHn/IMszH+gt0fBCRWMNfk1ZSp5x3AifmnI2vg==",
-      "license": "(MIT OR WTFPL)",
-      "engines": {
-        "node": ">=6"
-      }
-    },
     "node_modules/expect-type": {
       "version": "1.4.0",
       "resolved": "https://registry.npmjs.org/expect-type/-/expect-type-1.4.0.tgz",
@@ -3675,12 +3576,6 @@ SEED_DEMO_DATA=true
         }
       }
     },
-    "node_modules/file-uri-to-path": {
-      "version": "1.0.0",
-      "resolved": "https://registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz",
-      "integrity": "sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw==",
-      "license": "MIT"
-    },
     "node_modules/finalhandler": {
       "version": "2.1.1",
       "resolved": "https://registry.npmjs.org/finalhandler/-/finalhandler-2.1.1.tgz",
@@ -3778,12 +3673,6 @@ SEED_DEMO_DATA=true
         "node": ">= 0.8"
       }
     },
-    "node_modules/fs-constants": {
-      "version": "1.0.0",
-      "resolved": "https://registry.npmjs.org/fs-constants/-/fs-constants-1.0.0.tgz",
-      "integrity": "sha512-y6OAwoSIf7FyjMIv94u+b5rdheZEjzR63GTyZJm5qh4Bi+2YgwLCcI/fPFZkL5PSixOt6ZNKm+w+Hfp/Bciwow==",
-      "license": "MIT"
-    },
     "node_modules/fsevents": {
       "version": "2.3.3",
       "resolved": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
@@ -3877,12 +3766,6 @@ SEED_DEMO_DATA=true
       "engines": {
         "node": ">= 0.4"
       }
-    },
-    "node_modules/github-from-package": {
-      "version": "0.0.0",
-      "resolved": "https://registry.npmjs.org/github-from-package/-/github-from-package-0.0.0.tgz",
-      "integrity": "sha512-SyHy3T1v2NUXn29OsWdxmK6RwHD+vkj3v8en8AOBZ1wBQ/hCAQ5bAQTD02kW4W9tUp/3Qh6J8r9EvntiyCmOOw==",
-      "license": "MIT"
     },
     "node_modules/gopd": {
       "version": "1.2.0",
@@ -3990,36 +3873,10 @@ SEED_DEMO_DATA=true
         "url": "https://opencollective.com/express"
       }
     },
-    "node_modules/ieee754": {
-      "version": "1.2.1",
-      "resolved": "https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz",
-      "integrity": "sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==",
-      "funding": [
-        {
-          "type": "github",
-          "url": "https://github.com/sponsors/feross"
-        },
-        {
-          "type": "patreon",
-          "url": "https://www.patreon.com/feross"
-        },
-        {
-          "type": "consulting",
-          "url": "https://feross.org/support"
-        }
-      ],
-      "license": "BSD-3-Clause"
-    },
     "node_modules/inherits": {
       "version": "2.0.4",
       "resolved": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
       "integrity": "sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==",
-      "license": "ISC"
-    },
-    "node_modules/ini": {
-      "version": "1.3.8",
-      "resolved": "https://registry.npmjs.org/ini/-/ini-1.3.8.tgz",
-      "integrity": "sha512-JV/yugV2uzW5iMRSiZAyDtQd+nxtUnjeLt0acNdw98kKLrvuRVyB80tsREOE7yvGVgalhZ6RNXCmEHkUKBKxew==",
       "license": "ISC"
     },
     "node_modules/ip-address": {
@@ -4196,18 +4053,6 @@ SEED_DEMO_DATA=true
         "url": "https://opencollective.com/express"
       }
     },
-    "node_modules/mimic-response": {
-      "version": "3.1.0",
-      "resolved": "https://registry.npmjs.org/mimic-response/-/mimic-response-3.1.0.tgz",
-      "integrity": "sha512-z0yWI+4FDrrweS8Zmt4Ej5HdJmky15+L2e6Wgn3+iK5fWzb6T3fhNFq2+MeTRb064c6Wr4N/wv0DzQTjNzHNGQ==",
-      "license": "MIT",
-      "engines": {
-        "node": ">=10"
-      },
-      "funding": {
-        "url": "https://github.com/sponsors/sindresorhus"
-      }
-    },
     "node_modules/minimist": {
       "version": "1.2.8",
       "resolved": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz",
@@ -4216,12 +4061,6 @@ SEED_DEMO_DATA=true
       "funding": {
         "url": "https://github.com/sponsors/ljharb"
       }
-    },
-    "node_modules/mkdirp-classic": {
-      "version": "0.5.3",
-      "resolved": "https://registry.npmjs.org/mkdirp-classic/-/mkdirp-classic-0.5.3.tgz",
-      "integrity": "sha512-gKLcREMhtuZRwRAfqP3RFW+TK4JqApVBtOIftVgjuABpAtpxhPGaDcfvbhNvD0B8iD1oUr/txX35NjcaY6Ns/A==",
-      "license": "MIT"
     },
     "node_modules/ms": {
       "version": "2.1.3",
@@ -4248,12 +4087,6 @@ SEED_DEMO_DATA=true
         "node": "^10 || ^12 || ^13.7 || ^14 || >=15.0.1"
       }
     },
-    "node_modules/napi-build-utils": {
-      "version": "2.0.0",
-      "resolved": "https://registry.npmjs.org/napi-build-utils/-/napi-build-utils-2.0.0.tgz",
-      "integrity": "sha512-GEbrYkbfF7MoNaoh2iGG84Mnf/WZfB0GdGEsM8wz7Expx/LlWf5U8t9nvJKXSp3qr5IsEbK04cBGhol/KwOsWA==",
-      "license": "MIT"
-    },
     "node_modules/negotiator": {
       "version": "1.1.0",
       "resolved": "https://registry.npmjs.org/negotiator/-/negotiator-1.1.0.tgz",
@@ -4268,30 +4101,6 @@ SEED_DEMO_DATA=true
       "funding": {
         "type": "opencollective",
         "url": "https://opencollective.com/express"
-      }
-    },
-    "node_modules/node-abi": {
-      "version": "3.104.0",
-      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.104.0.tgz",
-      "integrity": "sha512-J2lVAHTQ8v1J7hl2k1eX70d/Fm+HE1EyUes2dOew59JgBlAW6NB7DABI8kdrgRPehhepJd18p1ivekA8BF7AOg==",
-      "license": "MIT",
-      "dependencies": {
-        "semver": "^7.3.5"
-      },
-      "engines": {
-        "node": ">=10"
-      }
-    },
-    "node_modules/node-abi/node_modules/semver": {
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-      "license": "ISC",
-      "bin": {
-        "semver": "bin/semver.js"
-      },
-      "engines": {
-        "node": ">=10"
       }
     },
     "node_modules/node-addon-api": {
@@ -4574,33 +4383,6 @@ SEED_DEMO_DATA=true
         "node": "^10 || ^12 || >=14"
       }
     },
-    "node_modules/prebuild-install": {
-      "version": "7.1.3",
-      "resolved": "https://registry.npmjs.org/prebuild-install/-/prebuild-install-7.1.3.tgz",
-      "integrity": "sha512-8Mf2cbV7x1cXPUILADGI3wuhfqWvtiLA1iclTDbFRZkgRQS0NqsPZphna9V+HyTEadheuPmjaJMsbzKQFOzLug==",
-      "deprecated": "No longer maintained. Please contact the author of the relevant native addon; alternatives are available.",
-      "license": "MIT",
-      "dependencies": {
-        "detect-libc": "^2.0.0",
-        "expand-template": "^2.0.3",
-        "github-from-package": "0.0.0",
-        "minimist": "^1.2.3",
-        "mkdirp-classic": "^0.5.3",
-        "napi-build-utils": "^2.0.0",
-        "node-abi": "^3.3.0",
-        "pump": "^3.0.0",
-        "rc": "^1.2.7",
-        "simple-get": "^4.0.0",
-        "tar-fs": "^2.0.0",
-        "tunnel-agent": "^0.6.0"
-      },
-      "bin": {
-        "prebuild-install": "bin.js"
-      },
-      "engines": {
-        "node": ">=10"
-      }
-    },
     "node_modules/process-warning": {
       "version": "5.1.1",
       "resolved": "https://registry.npmjs.org/process-warning/-/process-warning-5.1.1.tgz",
@@ -4694,30 +4476,6 @@ SEED_DEMO_DATA=true
         "node": ">= 0.10"
       }
     },
-    "node_modules/rc": {
-      "version": "1.2.8",
-      "resolved": "https://registry.npmjs.org/rc/-/rc-1.2.8.tgz",
-      "integrity": "sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==",
-      "license": "(BSD-2-Clause OR MIT OR Apache-2.0)",
-      "dependencies": {
-        "deep-extend": "^0.6.0",
-        "ini": "~1.3.0",
-        "minimist": "^1.2.0",
-        "strip-json-comments": "~2.0.1"
-      },
-      "bin": {
-        "rc": "cli.js"
-      }
-    },
-    "node_modules/rc/node_modules/strip-json-comments": {
-      "version": "2.0.1",
-      "resolved": "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-2.0.1.tgz",
-      "integrity": "sha512-4gB8na07fecVVkOI6Rs4e7T6NOTki5EmL7TUduTs6bu3EdnSycntVJ4re8kgZA+wx9IueI2Y11bfbgwtzuE0KQ==",
-      "license": "MIT",
-      "engines": {
-        "node": ">=0.10.0"
-      }
-    },
     "node_modules/react": {
       "version": "19.3.1",
       "resolved": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
@@ -4809,20 +4567,6 @@ SEED_DEMO_DATA=true
         "url": "https://opencollective.com/express"
       }
     },
-    "node_modules/readable-stream": {
-      "version": "3.6.2",
-      "resolved": "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz",
-      "integrity": "sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==",
-      "license": "MIT",
-      "dependencies": {
-        "inherits": "^2.0.3",
-        "string_decoder": "^1.1.1",
-        "util-deprecate": "^1.0.1"
-      },
-      "engines": {
-        "node": ">= 6"
-      }
-    },
     "node_modules/real-require": {
       "version": "1.0.0",
       "resolved": "https://registry.npmjs.org/real-require/-/real-require-1.0.0.tgz",
@@ -4904,26 +4648,6 @@ SEED_DEMO_DATA=true
       "dependencies": {
         "tslib": "^2.1.0"
       }
-    },
-    "node_modules/safe-buffer": {
-      "version": "5.2.1",
-      "resolved": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz",
-      "integrity": "sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==",
-      "funding": [
-        {
-          "type": "github",
-          "url": "https://github.com/sponsors/feross"
-        },
-        {
-          "type": "patreon",
-          "url": "https://www.patreon.com/feross"
-        },
-        {
-          "type": "consulting",
-          "url": "https://feross.org/support"
-        }
-      ],
-      "license": "MIT"
     },
     "node_modules/safe-stable-stringify": {
       "version": "2.5.0",
@@ -5144,51 +4868,6 @@ SEED_DEMO_DATA=true
       "dev": true,
       "license": "ISC"
     },
-    "node_modules/simple-concat": {
-      "version": "1.0.1",
-      "resolved": "https://registry.npmjs.org/simple-concat/-/simple-concat-1.0.1.tgz",
-      "integrity": "sha512-cSFtAPtRhljv69IK0hTVZQ+OfE9nePi/rtJmw5UjHeVyVroEqJXP1sFztKUy1qU+xvz3u/sfYJLa947b7nAN2Q==",
-      "funding": [
-        {
-          "type": "github",
-          "url": "https://github.com/sponsors/feross"
-        },
-        {
-          "type": "patreon",
-          "url": "https://www.patreon.com/feross"
-        },
-        {
-          "type": "consulting",
-          "url": "https://feross.org/support"
-        }
-      ],
-      "license": "MIT"
-    },
-    "node_modules/simple-get": {
-      "version": "4.0.1",
-      "resolved": "https://registry.npmjs.org/simple-get/-/simple-get-4.0.1.tgz",
-      "integrity": "sha512-brv7p5WgH0jmQJr1ZDDfKDOSeWWg+OVypG99A/5vYGPqJ6pxiaHLy8nxtFjBA7oMa01ebA9gfh1uMCFqOuXxvA==",
-      "funding": [
-        {
-          "type": "github",
-          "url": "https://github.com/sponsors/feross"
-        },
-        {
-          "type": "patreon",
-          "url": "https://www.patreon.com/feross"
-        },
-        {
-          "type": "consulting",
-          "url": "https://feross.org/support"
-        }
-      ],
-      "license": "MIT",
-      "dependencies": {
-        "decompress-response": "^6.0.0",
-        "once": "^1.3.1",
-        "simple-concat": "^1.0.0"
-      }
-    },
     "node_modules/sonic-boom": {
       "version": "4.2.1",
       "resolved": "https://registry.npmjs.org/sonic-boom/-/sonic-boom-4.2.1.tgz",
@@ -5239,15 +4918,6 @@ SEED_DEMO_DATA=true
       "integrity": "sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==",
       "dev": true,
       "license": "MIT"
-    },
-    "node_modules/string_decoder": {
-      "version": "1.4.0",
-      "resolved": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.4.0.tgz",
-      "integrity": "sha512-r8azg21Y67ckRmeG0hHol5CeDXMs4ZFkFT6eXMO39hX7khvJcopBcYTCeWZ0rQXkMoPh8lVdbjmsOMGL8krxRQ==",
-      "license": "MIT",
-      "dependencies": {
-        "safe-buffer": "~5.2.0"
-      }
     },
     "node_modules/string-width": {
       "version": "7.2.0",
@@ -5354,34 +5024,6 @@ SEED_DEMO_DATA=true
         "url": "https://github.com/chalk/supports-color?sponsor=1"
       }
     },
-    "node_modules/tar-fs": {
-      "version": "2.1.6",
-      "resolved": "https://registry.npmjs.org/tar-fs/-/tar-fs-2.1.6.tgz",
-      "integrity": "sha512-vsdruOmnweDIXJXWpfc5aszWMVOj6qFI+dXxNuprh6Kt+WrGJh1MQL/2xYUEzI3EX86o9b2Rop8ziIF5Ol/UoQ==",
-      "license": "MIT",
-      "dependencies": {
-        "chownr": "^1.1.1",
-        "mkdirp-classic": "^0.5.2",
-        "pump": "^3.0.0",
-        "tar-stream": "^2.1.4"
-      }
-    },
-    "node_modules/tar-stream": {
-      "version": "2.2.0",
-      "resolved": "https://registry.npmjs.org/tar-stream/-/tar-stream-2.2.0.tgz",
-      "integrity": "sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==",
-      "license": "MIT",
-      "dependencies": {
-        "bl": "^4.0.3",
-        "end-of-stream": "^1.4.1",
-        "fs-constants": "^1.0.0",
-        "inherits": "^2.0.3",
-        "readable-stream": "^3.1.1"
-      },
-      "engines": {
-        "node": ">=6"
-      }
-    },
     "node_modules/thread-stream": {
       "version": "4.2.1",
       "resolved": "https://registry.npmjs.org/thread-stream/-/thread-stream-4.2.1.tgz",
@@ -5483,18 +5125,6 @@ SEED_DEMO_DATA=true
         "fsevents": "~2.3.3"
       }
     },
-    "node_modules/tunnel-agent": {
-      "version": "0.6.0",
-      "resolved": "https://registry.npmjs.org/tunnel-agent/-/tunnel-agent-0.6.0.tgz",
-      "integrity": "sha512-McnNiV1l8RYeY8tBgEpuodCC1mLUdbSN+CYBL7kJsJNInOP8UjDDEwdk6Mw60vdLLrr5NHKZhMAOSrR2NZuQ+w==",
-      "license": "Apache-2.0",
-      "dependencies": {
-        "safe-buffer": "^5.0.1"
-      },
-      "engines": {
-        "node": "*"
-      }
-    },
     "node_modules/type-is": {
       "version": "2.1.0",
       "resolved": "https://registry.npmjs.org/type-is/-/type-is-2.1.0.tgz",
@@ -5573,12 +5203,6 @@ SEED_DEMO_DATA=true
       "peerDependencies": {
         "browserslist": ">= 4.21.0"
       }
-    },
-    "node_modules/util-deprecate": {
-      "version": "1.0.2",
-      "resolved": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz",
-      "integrity": "sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==",
-      "license": "MIT"
     },
     "node_modules/vary": {
       "version": "1.1.2",
@@ -6702,7 +6326,7 @@ The database is not encrypted at rest. Protect the data directory with OS permis
 
 ## 13. `docs/engineering-report.md`
 
-*13.5 KiB · 186 lines · markdown*
+*13.6 KiB · 186 lines · markdown*
 
 ````markdown
 # Engineering report — IncidentDeck
@@ -6832,15 +6456,15 @@ Remaining:
 
 1. **Windows child-process `SIGTERM` is effectively a hard kill.** The app registers graceful handlers, but the E2E does not prove handler execution on Windows; persistence is proven through WAL recovery. Normal Ctrl+C works with the handler.
 2. **Visual regression is smoke-level.** `npm run test:ui -- --visual` compares four screens against committed baselines with a 2% differing-pixel budget (absorbs clock text); it catches theme/layout breakage, not subtle glyph drift. Baselines are regenerated manually via `--update-visual`.
-3. **Multi-host scaling does not exist.** Multiple processes on one host share rate limits and elect one worker leader through SQLite, but there is no cross-host coordination, and SQLite remains a single writer. Multi-tenancy is likewise not implemented: one deployment serves one organization's data, isolated by authentication and roles rather than tenant boundaries.
-4. **The live database file is not encrypted at rest.** Event metadata can be encrypted and backups can be encrypted, but SQLCipher-grade whole-database encryption would require replacing better-sqlite3 and a rekey migration path.
-5. **CI exists (`.github/workflows/ci.yml`) but was authored, not executed, in the build environment**; run it once on GitHub to confirm the browser step there.
+3. **Multi-host scaling does not exist.** Multiple processes on one host share rate limits and elect one worker leader through SQLite, and host-based multi-tenancy (database per tenant, routed by Host header via `TENANTS`) is supported, but there is no cross-host coordination and SQLite remains a single writer per tenant.
+4. **Database encryption key management is operator-owned.** The live database can be SQLCipher-encrypted (`DATABASE_ENCRYPTION_KEY`, converted with `scripts/rekey-db.ts`); losing the key loses the data, and key rotation is a manual rekey cycle.
+5. **CI exists (`.github/workflows/ci.yml`) but was authored, not executed, in the build environment**; run it once on GitHub to confirm the browser step there. Publishing requires `gh auth login`, then `gh repo create incidentdeck --public --source=. --push`.
 
 ## 8. Remaining limitations
 
-- No SSO beyond generic OIDC, multi-tenancy, paging providers (outbound webhooks exist), or alert priority/suppression policies. TLS can be terminated by the app or a reverse proxy.
+- No paging providers beyond outbound webhooks, alert priority/suppression policies, or shared-schema multi-tenancy (database-per-tenant by Host header exists). TLS can be terminated by the app or a reverse proxy.
 - SQLite single writer bounds throughput across hosts; same-host processes share DB-backed rate limits and a leader-elected worker, but there is no cross-host scaling.
-- No database-level encryption at rest (protect the host); backups can be encrypted at rest with `--encrypt`.
+- Database encryption at rest is opt-in SQLCipher (`DATABASE_ENCRYPTION_KEY`); without it the database file is plaintext. Backups can also be encrypted with `--encrypt`.
 - No automatic retention for events/incidents/audit; data grows until manually maintained.
 - Metadata is visible to every authenticated user and stored plaintext; do not put secrets in it.
 - The UI polls every 30s and also subscribes to the SSE realtime stream for invalidation; the stream is best-effort with polling fallback.
@@ -6896,7 +6520,7 @@ The application is **not** claimed to be internet-hardened production infrastruc
 
 ## 14. `docs/testing.md`
 
-*11.7 KiB · 177 lines · markdown*
+*12.1 KiB · 179 lines · markdown*
 
 ````markdown
 # Testing and verification
@@ -7074,6 +6698,8 @@ npm run test:ui -- --visual
 npm run test:load
 ```
 
+Encryption/tenancy coverage (`server/tests/tenancy.test.ts`): SQLCipher file at rest rejects wrong keys and reads back with the right key, plain databases stay plain without a key, Host-header tenant routing falls back correctly, and `TENANTS` parsing validates duplicates/shape. The `rekey-db` conversion was smoke-verified plaintext→encrypted→plaintext with row counts preserved. This is a self-assessment, not a formal penetration test; no third-party pentest has been performed.
+
 `npm test` and `npm run test:e2e` create and remove their own temporary databases; they do not modify `./data/incidentdeck.db`.
 ````
 
@@ -7081,7 +6707,7 @@ npm run test:load
 
 ## 15. `docs/threat-model.md`
 
-*12.0 KiB · 148 lines · markdown*
+*12.1 KiB · 148 lines · markdown*
 
 ````markdown
 # Threat model
@@ -7223,8 +6849,8 @@ Untrusted event producer ── API key ──▶ ingestion route (boundary 1)
 - **No real-time streaming**; the UI polls every 30s.
 - **No automatic retention/legal hold**; data persists until an operator maintains it.
 - **API keys can be scoped** to a service pattern/environment; unscoped keys remain intentionally global, and there are no per-key quotas.
-- **No audit log signing/export**; integrity is enforced by the local SQLite triggers. Backups can be encrypted (`npm run backup -- --encrypt`); event metadata can be encrypted at rest with `METADATA_ENCRYPTION_KEY`, but the live database file itself is plaintext.
-- **Single host**: rate limits are database-backed and the rule worker is leader-elected across same-host processes, but there is no cross-host coordination and SQLite is a single writer.
+- **No audit log signing/export**; integrity is enforced by the local SQLite triggers. The live database can be SQLCipher-encrypted (`DATABASE_ENCRYPTION_KEY`), backups can be encrypted (`npm run backup -- --encrypt`), and event metadata can be encrypted with `METADATA_ENCRYPTION_KEY`; key custody/rotation is operator-owned.
+- **Single host**: rate limits are database-backed and the rule worker is leader-elected across same-host processes, but there is no cross-host coordination and SQLite is a single writer per tenant database. Host-based tenants are isolated by separate database files.
 - **Browser test is interaction-level** (`npm run test:ui`); it is not a security-focused browser audit and there are no pixel baselines (see testing docs).
 - **Windows signal semantics** can make `SIGTERM` behave as a hard termination when sent by another process; data integrity relies on SQLite WAL recovery, which the E2E restart verified. Normal Ctrl+C uses the registered handler.
 
@@ -7237,14 +6863,15 @@ Automated tests cover login success/failure, cookie attributes, session expiry, 
 
 ## 16. `scripts/backup.ts`
 
-*2.2 KiB · 61 lines · typescript*
+*2.4 KiB · 63 lines · typescript*
 
 ```typescript
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
-import Database from 'better-sqlite3';
+import Database from 'better-sqlite3-multiple-ciphers';
 import { loadConfig } from '../server/src/config';
+import { applyEncryptionKey } from '../server/src/db/index';
 import { decryptBuffer, encryptBuffer, parseEncryptionKey } from '../server/src/services/cryptoKey';
 
 function timestamp(): string {
@@ -7270,6 +6897,7 @@ async function main(): Promise<void> {
   fs.mkdirSync(path.dirname(destination), { recursive: true });
 
   const db = new Database(source, { readonly: true });
+  applyEncryptionKey(db, config.databaseEncryptionKey);
   try {
     await db.backup(destination);
   } finally {
@@ -7640,7 +7268,7 @@ console.log(`Copied migrations to ${target}`);
 
 ## 19. `scripts/e2e.ts`
 
-*16.0 KiB · 433 lines · typescript*
+*16.4 KiB · 433 lines · typescript*
 
 ```typescript
 /**
@@ -7833,7 +7461,7 @@ async function main(): Promise<void> {
 
   console.log(`IncidentDeck E2E · database=${databasePath} port=${port}`);
   const config = loadConfig(env);
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
   await seedDatabase(db, config, {
     adminEmail: ADMIN_EMAIL,
     adminPassword: ADMIN_PASSWORD,
@@ -8081,7 +7709,7 @@ void main();
 
 ## 20. `scripts/load-smoke.ts`
 
-*9.6 KiB · 248 lines · typescript*
+*9.7 KiB · 248 lines · typescript*
 
 ```typescript
 /**
@@ -8215,7 +7843,7 @@ async function main(): Promise<void> {
     `IncidentDeck load smoke · ${DURATION_MS ? `sustained ${DURATION_MS / 1000}s` : `${EVENT_COUNT} events`}, concurrency ${CONCURRENCY}`,
   );
   const config = loadConfig(env);
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
   await seedDatabase(db, config, {
     adminEmail: ADMIN_EMAIL,
     adminPassword: ADMIN_PASSWORD,
@@ -8337,7 +7965,7 @@ void main();
 
 ## 21. `scripts/migrate.ts`
 
-*693 B · 21 lines · typescript*
+*743 B · 21 lines · typescript*
 
 ```typescript
 import 'dotenv/config';
@@ -8346,7 +7974,7 @@ import { closeDatabase, openDatabase } from '../server/src/db';
 import { appliedMigrations, migrate } from '../server/src/db/migrate';
 
 const config = loadConfig();
-const db = openDatabase(config.databasePath);
+const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
 try {
   const applied = migrate(db);
   if (applied.length === 0) {
@@ -8366,7 +7994,7 @@ try {
 
 ## 22. `scripts/prune.ts`
 
-*1.7 KiB · 44 lines · typescript*
+*1.8 KiB · 44 lines · typescript*
 
 ```typescript
 import 'dotenv/config';
@@ -8395,7 +8023,7 @@ async function main(): Promise<void> {
   }
   const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
   const config = loadConfig();
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
   try {
     const result = pruneUnlinkedEvents(db, cutoff.toISOString(), apply);
     console.log(
@@ -8416,16 +8044,150 @@ main().catch((error) => {
 
 <a id="file-023"></a>
 
-## 23. `scripts/restore.ts`
+## 23. `scripts/rekey-db.ts`
 
-*3.6 KiB · 94 lines · typescript*
+*4.8 KiB · 125 lines · typescript*
 
 ```typescript
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
-import Database from 'better-sqlite3';
+import Database from 'better-sqlite3-multiple-ciphers';
 import { loadConfig } from '../server/src/config';
+import { applyEncryptionKey, type Db } from '../server/src/db/index';
+
+/**
+ * Converts a database between plain SQLite and SQLCipher-encrypted form
+ * by copying schema + rows through a connection keyed for the target
+ * format (the FTS index is rebuilt from the events content table).
+ *
+ *   npm run rekey-db -- --to=encrypted <plain.db> <encrypted.db>
+ *   npm run rekey-db -- --to=plain <encrypted.db> <plain.db>
+ *
+ * Requires DATABASE_ENCRYPTION_KEY. Stop the server first.
+ */
+function isShadowOrInternal(name: string): boolean {
+  return name.startsWith('sqlite_') || (name.startsWith('events_fts_') && name !== 'events_fts');
+}
+
+function copyDatabase(source: Db, dest: Db): void {
+  const objects = source
+    .prepare(
+      `SELECT name, type, sql FROM sqlite_master
+       WHERE sql IS NOT NULL ORDER BY rowid ASC`,
+    )
+    .all() as Array<{ name: string; type: string; sql: string }>;
+  const statements = objects
+    .filter((object) => !isShadowOrInternal(object.name))
+    .map((object) => object.sql);
+  for (const statement of statements) dest.exec(statement);
+
+  const tables = source
+    .prepare(
+      `SELECT name FROM sqlite_master
+       WHERE type = 'table' AND sql NOT LIKE 'CREATE VIRTUAL%' ORDER BY rowid ASC`,
+    )
+    .all() as Array<{ name: string }>;
+
+  dest.exec('BEGIN');
+  try {
+    for (const { name } of tables) {
+      if (isShadowOrInternal(name)) continue;
+      const columns = dest.prepare(`PRAGMA table_info("${name}")`).all() as Array<{ name: string }>;
+      const columnNames = columns.map((column) => column.name);
+      const rows = source.prepare(`SELECT * FROM "${name}"`).all() as Array<Record<string, unknown>>;
+      if (rows.length === 0) continue;
+      const placeholders = columnNames.map(() => '?').join(', ');
+      const insert = dest.prepare(
+        `INSERT INTO "${name}" (${columnNames.map((column) => `"${column}"`).join(', ')}) VALUES (${placeholders})`,
+      );
+      const insertAll = dest.transaction((batch: Array<Record<string, unknown>>) => {
+        for (const row of batch) insert.run(columnNames.map((column) => row[column] ?? null));
+      });
+      for (let offset = 0; offset < rows.length; offset += 500) {
+        insertAll(rows.slice(offset, offset + 500));
+      }
+    }
+    dest.exec('COMMIT');
+  } catch (error) {
+    try {
+      dest.exec('ROLLBACK');
+    } catch {
+      // preserve original
+    }
+    throw error;
+  }
+
+  // Rebuild the external-content FTS index from the copied events rows.
+  try {
+    dest.exec(`INSERT INTO events_fts(events_fts) VALUES('rebuild')`);
+  } catch {
+    // FTS table absent in very old databases; nothing to rebuild.
+  }
+}
+
+async function main(): Promise<void> {
+  const mode = process.argv.find((arg) => arg.startsWith('--to='))?.split('=')[1];
+  const [sourceArg, destArg] = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
+  if ((mode !== 'encrypted' && mode !== 'plain') || !sourceArg || !destArg) {
+    console.error('Usage: npm run rekey-db -- --to=<encrypted|plain> <source.db> <dest.db>');
+    process.exit(1);
+  }
+  const config = loadConfig();
+  const key = config.databaseEncryptionKey;
+  if (!key) throw new Error('DATABASE_ENCRYPTION_KEY is required');
+  const sourcePath = path.resolve(sourceArg);
+  const destPath = path.resolve(destArg);
+  if (!fs.existsSync(sourcePath)) throw new Error(`Source database does not exist: ${sourcePath}`);
+  if (sourcePath === destPath) throw new Error('Source and destination must differ');
+  fs.mkdirSync(path.dirname(destPath), { recursive: true });
+  if (fs.existsSync(destPath)) fs.rmSync(destPath);
+
+  const src = new Database(sourcePath, { readonly: true });
+  if (mode === 'plain') applyEncryptionKey(src, key);
+  const dst = new Database(destPath);
+  if (mode === 'encrypted') applyEncryptionKey(dst, key);
+  try {
+    copyDatabase(src, dst);
+  } finally {
+    src.close();
+    dst.close();
+  }
+
+  const check = new Database(destPath, { readonly: true });
+  if (mode === 'encrypted') applyEncryptionKey(check, key);
+  try {
+    const integrity = check.pragma('integrity_check', { simple: true });
+    if (integrity !== 'ok') throw new Error(`Converted database failed integrity check: ${String(integrity)}`);
+    const users = check.prepare('SELECT COUNT(*) AS count FROM users').get() as { count: number };
+    const events = check.prepare('SELECT COUNT(*) AS count FROM events').get() as { count: number };
+    console.log(
+      `Converted ${sourcePath} -> ${destPath} (${mode}); integrity ok, ${users.count} user(s), ${events.count} event(s)`,
+    );
+  } finally {
+    check.close();
+  }
+}
+
+main().catch((error) => {
+  console.error('Rekey failed:', error instanceof Error ? error.message : error);
+  process.exit(1);
+});
+```
+
+<a id="file-024"></a>
+
+## 24. `scripts/restore.ts`
+
+*4.2 KiB · 107 lines · typescript*
+
+```typescript
+import 'dotenv/config';
+import fs from 'node:fs';
+import path from 'node:path';
+import Database from 'better-sqlite3-multiple-ciphers';
+import { loadConfig } from '../server/src/config';
+import { applyEncryptionKey } from '../server/src/db/index';
 import { decryptBuffer, parseEncryptionKey } from '../server/src/services/cryptoKey';
 
 let decryptedTemp: string | null = null;
@@ -8462,13 +8224,23 @@ async function main(): Promise<void> {
   console.error('WARNING: restoring replaces the current IncidentDeck database.');
   console.error('Ensure the IncidentDeck server is stopped before continuing.');
 
-  const verify = new Database(source, { readonly: true });
+  const verifyIntegrity = (file: string, key: string | null): string => {
+    const conn = new Database(file, { readonly: true });
+    try {
+      applyEncryptionKey(conn, key);
+      return String(conn.pragma('integrity_check', { simple: true }));
+    } finally {
+      conn.close();
+    }
+  };
+  let sourceIntegrity = '';
   try {
-    const integrity = verify.pragma('integrity_check', { simple: true });
-    if (integrity !== 'ok') throw new Error(`Backup failed integrity check: ${String(integrity)}`);
-  } finally {
-    verify.close();
+    sourceIntegrity = verifyIntegrity(source, null);
+  } catch {
+    if (!config.databaseEncryptionKey) throw new Error('Backup failed integrity check: file is not a readable database');
+    sourceIntegrity = verifyIntegrity(source, config.databaseEncryptionKey);
   }
+  if (sourceIntegrity !== 'ok') throw new Error(`Backup failed integrity check: ${sourceIntegrity}`);
 
   fs.mkdirSync(path.dirname(target), { recursive: true });
   if (fs.existsSync(target)) {
@@ -8477,6 +8249,7 @@ async function main(): Promise<void> {
     // Use SQLite's backup API rather than a plain file copy so committed frames
     // still present in the WAL are included in the safety snapshot.
     const safeDb = new Database(target);
+    applyEncryptionKey(safeDb, config.databaseEncryptionKey);
     try {
       await safeDb.backup(safety);
     } finally {
@@ -8494,6 +8267,7 @@ async function main(): Promise<void> {
   fs.renameSync(temp, target);
 
   const check = new Database(target, { readonly: true });
+  applyEncryptionKey(check, config.databaseEncryptionKey);
   try {
     const integrity = check.pragma('integrity_check', { simple: true });
     if (integrity !== 'ok') throw new Error(`Restored database failed integrity check: ${String(integrity)}`);
@@ -8516,19 +8290,19 @@ main().catch((error) => {
 });
 ```
 
-<a id="file-024"></a>
+<a id="file-025"></a>
 
-## 24. `scripts/scheduler.ts`
+## 25. `scripts/scheduler.ts`
 
-*4.2 KiB · 107 lines · typescript*
+*4.4 KiB · 108 lines · typescript*
 
 ```typescript
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
-import Database from 'better-sqlite3';
+import Database from 'better-sqlite3-multiple-ciphers';
 import { loadConfig } from '../server/src/config';
-import { closeDatabase, openDatabase } from '../server/src/db';
+import { applyEncryptionKey, closeDatabase, openDatabase } from '../server/src/db';
 import { pruneUnlinkedEvents } from '../server/src/services/retention';
 
 /**
@@ -8560,6 +8334,7 @@ async function runCycle(): Promise<void> {
   const destination = path.resolve('backups', `incidentdeck-${timestamp()}.db`);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   const db = new Database(source, { readonly: true });
+  applyEncryptionKey(db, config.databaseEncryptionKey);
   try {
     await db.backup(destination);
   } finally {
@@ -8590,7 +8365,7 @@ async function runCycle(): Promise<void> {
   }
 
   const cutoff = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1000).toISOString();
-  const live = openDatabase(config.databasePath);
+  const live = openDatabase(config.databasePath, config.databaseEncryptionKey);
   try {
     const result = pruneUnlinkedEvents(live, cutoff, true);
     console.log(`[scheduler] pruned ${result.deleted} unlinked event(s) older than ${retentionDays} day(s)`);
@@ -8631,11 +8406,11 @@ main().catch((error) => {
 });
 ```
 
-<a id="file-025"></a>
+<a id="file-026"></a>
 
-## 25. `scripts/seed.ts`
+## 26. `scripts/seed.ts`
 
-*2.0 KiB · 50 lines · typescript*
+*2.1 KiB · 50 lines · typescript*
 
 ```typescript
 import 'dotenv/config';
@@ -8651,7 +8426,7 @@ async function main(): Promise<void> {
   const responderPassword =
     process.env.SEED_RESPONDER_PASSWORD || crypto.randomBytes(18).toString('base64url');
   const apiKey = process.env.SEED_API_KEY || `idk_${crypto.randomBytes(24).toString('base64url')}`;
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
   try {
     const result = await seedDatabase(db, config, {
       adminEmail: process.env.SEED_ADMIN_EMAIL || 'admin@incidentdeck.local',
@@ -8689,11 +8464,11 @@ main().catch((error) => {
 });
 ```
 
-<a id="file-026"></a>
+<a id="file-027"></a>
 
-## 26. `scripts/setup.ts`
+## 27. `scripts/setup.ts`
 
-*3.4 KiB · 95 lines · typescript*
+*3.5 KiB · 95 lines · typescript*
 
 ```typescript
 import 'dotenv/config';
@@ -8755,7 +8530,7 @@ function ensureEnvFile(): Record<string, string> {
 async function main(): Promise<void> {
   const env = ensureEnvFile();
   const config = loadConfig();
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
   try {
     const result = await seedDatabase(db, config, {
       adminEmail: env.SEED_ADMIN_EMAIL || 'admin@incidentdeck.local',
@@ -8792,9 +8567,9 @@ main().catch((error) => {
 });
 ```
 
-<a id="file-027"></a>
+<a id="file-028"></a>
 
-## 27. `scripts/simulate.ts`
+## 28. `scripts/simulate.ts`
 
 *7.0 KiB · 224 lines · typescript*
 
@@ -9024,11 +8799,11 @@ async function main(): Promise<void> {
 void main();
 ```
 
-<a id="file-028"></a>
+<a id="file-029"></a>
 
-## 28. `scripts/ui-e2e.ts`
+## 29. `scripts/ui-e2e.ts`
 
-*27.8 KiB · 589 lines · typescript*
+*28.4 KiB · 589 lines · typescript*
 
 ```typescript
 /**
@@ -9281,7 +9056,7 @@ async function main(): Promise<void> {
 
   console.log(`IncidentDeck UI E2E · port=${port}`);
   const config = loadConfig(env);
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
   const seeded = await seedDatabase(db, config, {
     adminEmail: ADMIN_EMAIL,
     adminPassword: ADMIN_PASSWORD,
@@ -9621,9 +9396,9 @@ async function main(): Promise<void> {
 void main();
 ```
 
-<a id="file-029"></a>
+<a id="file-030"></a>
 
-## 29. `server/src/app.ts`
+## 30. `server/src/app.ts`
 
 *4.5 KiB · 137 lines · typescript*
 
@@ -9766,11 +9541,11 @@ export function createApp(deps: AppDependencies): IncidentDeckApp {
 }
 ```
 
-<a id="file-030"></a>
+<a id="file-031"></a>
 
-## 30. `server/src/config.ts`
+## 31. `server/src/config.ts`
 
-*6.7 KiB · 160 lines · typescript*
+*8.3 KiB · 200 lines · typescript*
 
 ```typescript
 import fs from 'node:fs';
@@ -9787,6 +9562,8 @@ const envSchema = z.object({
   HOST: z.string().min(1).default('127.0.0.1'),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   DATABASE_PATH: z.string().min(1).default('./data/incidentdeck.db'),
+  DATABASE_ENCRYPTION_KEY: z.string().max(1024).optional(),
+  TENANTS: z.string().max(8192).optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   LOG_PRETTY: booleanString.optional(),
   RULE_EVAL_INTERVAL_MS: z.coerce.number().int().min(1000).max(300_000).default(5000),
@@ -9813,11 +9590,18 @@ const envSchema = z.object({
   TLS_KEY_PATH: z.string().max(1024).optional(),
 });
 
+export interface TenantConfig {
+  host: string;
+  databasePath: string;
+}
+
 export interface AppConfig {
   env: 'development' | 'test' | 'production';
   host: string;
   port: number;
   databasePath: string;
+  databaseEncryptionKey: string | null;
+  tenants: TenantConfig[];
   logLevel: string;
   logPretty: boolean;
   ruleEvaluationIntervalMs: number;
@@ -9861,6 +9645,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     host: value.HOST,
     port: value.PORT,
     databasePath: value.DATABASE_PATH,
+    databaseEncryptionKey: value.DATABASE_ENCRYPTION_KEY ?? null,
+    tenants: [],
     logLevel: value.LOG_LEVEL,
     logPretty: value.LOG_PRETTY ?? !isProduction,
     ruleEvaluationIntervalMs: value.RULE_EVAL_INTERVAL_MS,
@@ -9917,8 +9703,37 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   if (config.env === 'production' && !fs.existsSync(config.webDistPath) && config.serveStatic) {
     throw new Error(`Invalid configuration: WEB_DIST_PATH does not exist: ${config.webDistPath}`);
   }
-  if (config.databasePath !== ':memory:') {
-    const directory = path.dirname(path.resolve(config.databasePath));
+  // Host-based multi-tenancy: TENANTS=host1=path1,host2=path2 (database per tenant).
+  if (value.TENANTS && value.TENANTS.trim()) {
+    const seen = new Set<string>();
+    for (const entry of value.TENANTS.split(',')) {
+      const trimmed = entry.trim();
+      if (!trimmed) continue;
+      const separator = trimmed.lastIndexOf('=');
+      if (separator <= 0 || separator === trimmed.length - 1) {
+        throw new Error(`Invalid configuration: TENANTS entry "${trimmed}" must be host=database-path`);
+      }
+      const host = trimmed.slice(0, separator).trim().toLowerCase();
+      const tenantPath = trimmed.slice(separator + 1).trim();
+      if (seen.has(host)) {
+        throw new Error(`Invalid configuration: duplicate TENANTS host "${host}"`);
+      }
+      seen.add(host);
+      config.tenants.push({ host, databasePath: path.resolve(tenantPath) });
+    }
+    if (config.tenants.length === 0) {
+      throw new Error('Invalid configuration: TENANTS produced no tenant routes');
+    }
+  } else {
+    config.tenants = [{ host: '*', databasePath: path.resolve(config.databasePath) }];
+  }
+
+  const directories = new Set(
+    [config.databasePath, ...config.tenants.map((tenant) => tenant.databasePath)]
+      .filter((candidate) => candidate !== ':memory:')
+      .map((candidate) => path.dirname(path.resolve(candidate))),
+  );
+  for (const directory of directories) {
     try {
       fs.mkdirSync(directory, { recursive: true });
     } catch {
@@ -9934,34 +9749,61 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
 }
 ```
 
-<a id="file-031"></a>
+<a id="file-032"></a>
 
-## 31. `server/src/db/index.ts`
+## 32. `server/src/db/index.ts`
 
-*806 B · 28 lines · typescript*
+*1.8 KiB · 55 lines · typescript*
 
 ```typescript
 import fs from 'node:fs';
 import path from 'node:path';
-import Database from 'better-sqlite3';
+import Database from 'better-sqlite3-multiple-ciphers';
 
-export type Db = Database.Database;
+export type Db = InstanceType<typeof Database>;
+
+/**
+ * Applies the SQLCipher key to an open connection. A 64-char hex value is
+ * used as a raw key (`x'...'`); anything else is a passphrase. Must run
+ * before any read/write on an encrypted database. No-op without a key,
+ * in which case the file is a plain SQLite database.
+ */
+export function applyEncryptionKey(db: Db, key: string | null | undefined): void {
+  if (!key) return;
+  if (/^[0-9a-fA-F]{64}$/.test(key)) {
+    db.pragma(`key = "x'${key}'"`);
+  } else {
+    db.pragma(`key = '${key.replace(/'/g, "''")}'`);
+  }
+}
 
 /**
  * Opens a SQLite database with the durability and safety pragmas used by the
  * application. WAL mode allows concurrent readers while the background rule
- * evaluator writes.
+ * evaluator writes. When an encryption key is configured the file is a
+ * SQLCipher database; without one it is plain SQLite at rest.
  */
-export function openDatabase(databasePath: string): Db {
+export function openDatabase(databasePath: string, encryptionKey?: string | null): Db {
   if (databasePath !== ':memory:') {
     fs.mkdirSync(path.dirname(path.resolve(databasePath)), { recursive: true });
   }
+  const key = encryptionKey !== undefined ? encryptionKey : process.env.DATABASE_ENCRYPTION_KEY || null;
   const db = new Database(databasePath);
-  db.pragma('journal_mode = WAL');
-  db.pragma('synchronous = NORMAL');
-  db.pragma('foreign_keys = ON');
-  db.pragma('busy_timeout = 5000');
-  db.pragma('temp_store = MEMORY');
+  try {
+    applyEncryptionKey(db, key);
+    db.pragma('journal_mode = WAL');
+    db.pragma('synchronous = NORMAL');
+    db.pragma('foreign_keys = ON');
+    db.pragma('busy_timeout = 5000');
+    db.pragma('temp_store = MEMORY');
+  } catch (error) {
+    try {
+      db.close();
+    } catch {
+      // Preserve the original failure.
+    }
+    throw error;
+  }
   return db;
 }
 
@@ -9970,9 +9812,9 @@ export function closeDatabase(db: Db): void {
 }
 ```
 
-<a id="file-032"></a>
+<a id="file-033"></a>
 
-## 32. `server/src/db/migrate.ts`
+## 33. `server/src/db/migrate.ts`
 
 *3.7 KiB · 109 lines · typescript*
 
@@ -10087,9 +9929,9 @@ export function appliedMigrations(db: Db): AppliedMigration[] {
 }
 ```
 
-<a id="file-033"></a>
+<a id="file-034"></a>
 
-## 33. `server/src/db/migrations/001_core.sql`
+## 34. `server/src/db/migrations/001_core.sql`
 
 *7.8 KiB · 206 lines · sql*
 
@@ -10301,9 +10143,9 @@ INSERT INTO settings (key, value, updated_at) VALUES
   ('organization.name', 'Local Operations', strftime('%Y-%m-%dT%H:%M:%fZ', 'now'));
 ```
 
-<a id="file-034"></a>
+<a id="file-035"></a>
 
-## 34. `server/src/db/migrations/002_features.sql`
+## 35. `server/src/db/migrations/002_features.sql`
 
 *642 B · 13 lines · sql*
 
@@ -10322,9 +10164,9 @@ ALTER TABLE services ADD COLUMN on_call_user_id TEXT REFERENCES users(id) ON DEL
 CREATE INDEX idx_services_on_call ON services(on_call_user_id);
 ```
 
-<a id="file-035"></a>
+<a id="file-036"></a>
 
-## 35. `server/src/db/migrations/003_scale_security.sql`
+## 36. `server/src/db/migrations/003_scale_security.sql`
 
 *2.5 KiB · 55 lines · sql*
 
@@ -10385,9 +10227,9 @@ CREATE TABLE on_call_rotations (
 );
 ```
 
-<a id="file-036"></a>
+<a id="file-037"></a>
 
-## 36. `server/src/db/migrations/004_mfa_backup_codes.sql`
+## 37. `server/src/db/migrations/004_mfa_backup_codes.sql`
 
 *129 B · 3 lines · sql*
 
@@ -10396,9 +10238,9 @@ CREATE TABLE on_call_rotations (
 ALTER TABLE users ADD COLUMN mfa_backup_codes TEXT;
 ```
 
-<a id="file-037"></a>
+<a id="file-038"></a>
 
-## 37. `server/src/db/repositories/apiKeys.ts`
+## 38. `server/src/db/repositories/apiKeys.ts`
 
 *2.6 KiB · 97 lines · typescript*
 
@@ -10501,9 +10343,9 @@ export class ApiKeyRepository {
 }
 ```
 
-<a id="file-038"></a>
+<a id="file-039"></a>
 
-## 38. `server/src/db/repositories/audit.ts`
+## 39. `server/src/db/repositories/audit.ts`
 
 *5.1 KiB · 168 lines · typescript*
 
@@ -10677,9 +10519,9 @@ export class AuditRepository {
 }
 ```
 
-<a id="file-039"></a>
+<a id="file-040"></a>
 
-## 39. `server/src/db/repositories/events.ts`
+## 40. `server/src/db/repositories/events.ts`
 
 *11.7 KiB · 349 lines · typescript*
 
@@ -11034,9 +10876,9 @@ export class EventRepository {
 }
 ```
 
-<a id="file-040"></a>
+<a id="file-041"></a>
 
-## 40. `server/src/db/repositories/incidents.ts`
+## 41. `server/src/db/repositories/incidents.ts`
 
 *14.0 KiB · 436 lines · typescript*
 
@@ -11478,9 +11320,9 @@ export class IncidentRepository {
 }
 ```
 
-<a id="file-041"></a>
+<a id="file-042"></a>
 
-## 41. `server/src/db/repositories/overview.ts`
+## 42. `server/src/db/repositories/overview.ts`
 
 *2.6 KiB · 83 lines · typescript*
 
@@ -11569,9 +11411,9 @@ export class OverviewRepository {
 }
 ```
 
-<a id="file-042"></a>
+<a id="file-043"></a>
 
-## 42. `server/src/db/repositories/rateLimits.ts`
+## 43. `server/src/db/repositories/rateLimits.ts`
 
 *1.7 KiB · 48 lines · typescript*
 
@@ -11625,9 +11467,9 @@ export class RateLimitRepository {
 }
 ```
 
-<a id="file-043"></a>
+<a id="file-044"></a>
 
-## 43. `server/src/db/repositories/rules.ts`
+## 44. `server/src/db/repositories/rules.ts`
 
 *8.4 KiB · 271 lines · typescript*
 
@@ -11904,9 +11746,9 @@ export class RuleRepository {
 }
 ```
 
-<a id="file-044"></a>
+<a id="file-045"></a>
 
-## 44. `server/src/db/repositories/services.ts`
+## 45. `server/src/db/repositories/services.ts`
 
 *6.9 KiB · 211 lines · typescript*
 
@@ -12123,9 +11965,9 @@ export class ServiceRepository {
 }
 ```
 
-<a id="file-045"></a>
+<a id="file-046"></a>
 
-## 45. `server/src/db/repositories/sessions.ts`
+## 46. `server/src/db/repositories/sessions.ts`
 
 *2.2 KiB · 81 lines · typescript*
 
@@ -12212,9 +12054,9 @@ export class SessionRepository {
 }
 ```
 
-<a id="file-046"></a>
+<a id="file-047"></a>
 
-## 46. `server/src/db/repositories/settings.ts`
+## 47. `server/src/db/repositories/settings.ts`
 
 *1.1 KiB · 37 lines · typescript*
 
@@ -12257,9 +12099,9 @@ export class SettingsRepository {
 }
 ```
 
-<a id="file-047"></a>
+<a id="file-048"></a>
 
-## 47. `server/src/db/repositories/users.ts`
+## 48. `server/src/db/repositories/users.ts`
 
 *2.9 KiB · 103 lines · typescript*
 
@@ -12368,9 +12210,9 @@ export class UserRepository {
 }
 ```
 
-<a id="file-048"></a>
+<a id="file-049"></a>
 
-## 48. `server/src/db/seed.ts`
+## 49. `server/src/db/seed.ts`
 
 *13.8 KiB · 415 lines · typescript*
 
@@ -12791,9 +12633,9 @@ export function ensureSchema(db: Db): void {
 }
 ```
 
-<a id="file-049"></a>
+<a id="file-050"></a>
 
-## 49. `server/src/db/transaction.ts`
+## 50. `server/src/db/transaction.ts`
 
 *1.7 KiB · 64 lines · typescript*
 
@@ -12863,9 +12705,9 @@ export function deferredTransaction<T>(db: Db, fn: () => T): T {
 }
 ```
 
-<a id="file-050"></a>
+<a id="file-051"></a>
 
-## 50. `server/src/domain/incidents.ts`
+## 51. `server/src/domain/incidents.ts`
 
 *1.9 KiB · 66 lines · typescript*
 
@@ -12937,9 +12779,9 @@ export function severityRank(severity: string): number {
 }
 ```
 
-<a id="file-051"></a>
+<a id="file-052"></a>
 
-## 51. `server/src/domain/rules.ts`
+## 52. `server/src/domain/rules.ts`
 
 *3.5 KiB · 109 lines · typescript*
 
@@ -13054,9 +12896,9 @@ export function isSeverity(value: string): value is Severity {
 }
 ```
 
-<a id="file-052"></a>
+<a id="file-053"></a>
 
-## 52. `server/src/errors.ts`
+## 53. `server/src/errors.ts`
 
 *1.5 KiB · 48 lines · typescript*
 
@@ -13110,9 +12952,9 @@ export function isSqliteConstraint(error: unknown): error is Error & { code: str
 }
 ```
 
-<a id="file-053"></a>
+<a id="file-054"></a>
 
-## 53. `server/src/http/express.d.ts`
+## 54. `server/src/http/express.d.ts`
 
 *242 B · 14 lines · typescript*
 
@@ -13132,9 +12974,9 @@ declare global {
 export {};
 ```
 
-<a id="file-054"></a>
+<a id="file-055"></a>
 
-## 54. `server/src/http/middleware/auth.ts`
+## 55. `server/src/http/middleware/auth.ts`
 
 *3.1 KiB · 96 lines · typescript*
 
@@ -13236,9 +13078,9 @@ export function requireCsrfIfSession(req: Request): void {
 }
 ```
 
-<a id="file-055"></a>
+<a id="file-056"></a>
 
-## 55. `server/src/http/middleware/errors.ts`
+## 56. `server/src/http/middleware/errors.ts`
 
 *2.0 KiB · 71 lines · typescript*
 
@@ -13315,9 +13157,9 @@ export function errorHandler(logger: Logger) {
 }
 ```
 
-<a id="file-056"></a>
+<a id="file-057"></a>
 
-## 56. `server/src/http/middleware/origin.ts`
+## 57. `server/src/http/middleware/origin.ts`
 
 *1.1 KiB · 39 lines · typescript*
 
@@ -13362,9 +13204,9 @@ export function originGuard(req: Request, _res: Response, next: NextFunction): v
 }
 ```
 
-<a id="file-057"></a>
+<a id="file-058"></a>
 
-## 57. `server/src/http/middleware/rateLimit.ts`
+## 58. `server/src/http/middleware/rateLimit.ts`
 
 *1.9 KiB · 63 lines · typescript*
 
@@ -13433,9 +13275,9 @@ export function createRateLimiters(config: AppConfig, db: Db): RateLimiters {
 }
 ```
 
-<a id="file-058"></a>
+<a id="file-059"></a>
 
-## 58. `server/src/http/middleware/requestContext.ts`
+## 59. `server/src/http/middleware/requestContext.ts`
 
 *1.0 KiB · 30 lines · typescript*
 
@@ -13471,9 +13313,9 @@ export function requestContext(logger: Logger) {
 }
 ```
 
-<a id="file-059"></a>
+<a id="file-060"></a>
 
-## 59. `server/src/http/params.ts`
+## 60. `server/src/http/params.ts`
 
 *435 B · 12 lines · typescript*
 
@@ -13491,9 +13333,9 @@ export function routeParam(req: Request, name: string): string {
 }
 ```
 
-<a id="file-060"></a>
+<a id="file-061"></a>
 
-## 60. `server/src/http/routes/auth.ts`
+## 61. `server/src/http/routes/auth.ts`
 
 *6.9 KiB · 211 lines · typescript*
 
@@ -13710,9 +13552,9 @@ export function authRoutes(
 }
 ```
 
-<a id="file-061"></a>
+<a id="file-062"></a>
 
-## 61. `server/src/http/routes/events.ts`
+## 62. `server/src/http/routes/events.ts`
 
 *2.8 KiB · 79 lines · typescript*
 
@@ -13797,9 +13639,9 @@ export function eventRoutes(services: ServiceContainer, logger: Logger): Router 
 }
 ```
 
-<a id="file-062"></a>
+<a id="file-063"></a>
 
-## 62. `server/src/http/routes/health.ts`
+## 63. `server/src/http/routes/health.ts`
 
 *767 B · 29 lines · typescript*
 
@@ -13834,9 +13676,9 @@ export function healthRoutes(db: Db): Router {
 }
 ```
 
-<a id="file-063"></a>
+<a id="file-064"></a>
 
-## 63. `server/src/http/routes/incidents.ts`
+## 64. `server/src/http/routes/incidents.ts`
 
 *3.6 KiB · 112 lines · typescript*
 
@@ -13954,9 +13796,9 @@ export function incidentRoutes(services: ServiceContainer): Router {
 }
 ```
 
-<a id="file-064"></a>
+<a id="file-065"></a>
 
-## 64. `server/src/http/routes/misc.ts`
+## 65. `server/src/http/routes/misc.ts`
 
 *1.5 KiB · 58 lines · typescript*
 
@@ -14020,9 +13862,9 @@ export function settingsRoutes(services: ServiceContainer): Router {
 }
 ```
 
-<a id="file-065"></a>
+<a id="file-066"></a>
 
-## 65. `server/src/http/routes/realtime.ts`
+## 66. `server/src/http/routes/realtime.ts`
 
 *1.0 KiB · 36 lines · typescript*
 
@@ -14064,9 +13906,9 @@ export function realtimeRoutes(services: ServiceContainer): Router {
 }
 ```
 
-<a id="file-066"></a>
+<a id="file-067"></a>
 
-## 66. `server/src/http/routes/rules.ts`
+## 67. `server/src/http/routes/rules.ts`
 
 *2.3 KiB · 70 lines · typescript*
 
@@ -14142,9 +13984,9 @@ export function ruleRoutes(services: ServiceContainer): Router {
 }
 ```
 
-<a id="file-067"></a>
+<a id="file-068"></a>
 
-## 67. `server/src/http/routes/services.ts`
+## 68. `server/src/http/routes/services.ts`
 
 *1.7 KiB · 51 lines · typescript*
 
@@ -14201,9 +14043,9 @@ export function serviceRoutes(services: ServiceContainer): Router {
 }
 ```
 
-<a id="file-068"></a>
+<a id="file-069"></a>
 
-## 68. `server/src/logger.ts`
+## 69. `server/src/logger.ts`
 
 *838 B · 34 lines · typescript*
 
@@ -14243,11 +14085,11 @@ export function createLogger(config: AppConfig): Logger {
 }
 ```
 
-<a id="file-069"></a>
+<a id="file-070"></a>
 
-## 69. `server/src/server.ts`
+## 70. `server/src/server.ts`
 
-*4.0 KiB · 126 lines · typescript*
+*5.2 KiB · 157 lines · typescript*
 
 ```typescript
 import 'dotenv/config';
@@ -14255,45 +14097,40 @@ import fs from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
 import { createApp } from './app';
-import { loadConfig } from './config';
-import { closeDatabase, openDatabase } from './db';
+import { loadConfig, type AppConfig, type TenantConfig } from './config';
+import { closeDatabase, openDatabase, type Db } from './db';
 import { appliedMigrations, migrate } from './db/migrate';
 import { createLogger } from './logger';
 import { WorkerLock } from './services/workerLock';
-import { startRuleWorker } from './worker';
+import { tenantDispatcher } from './tenantDispatcher';
+import { startRuleWorker, type RuleWorker } from './worker';
 
-async function main(): Promise<void> {
-  const config = loadConfig();
+interface TenantRuntime {
+  tenant: TenantConfig;
+  db: Db;
+  app: ReturnType<typeof createApp>['app'];
+  worker: RuleWorker;
+  sessionCleanup: NodeJS.Timeout;
+}
+
+function startTenant(tenant: TenantConfig, baseConfig: AppConfig): TenantRuntime {
+  const config: AppConfig = { ...baseConfig, databasePath: tenant.databasePath, tenants: [tenant] };
   const logger = createLogger(config);
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(tenant.databasePath, config.databaseEncryptionKey);
 
   if (config.autoMigrate) {
     const applied = migrate(db);
     if (applied.length > 0) {
-      logger.info({ migrations: applied.map((item) => item.name) }, 'Applied database migrations');
+      logger.info(
+        { tenant: tenant.host, migrations: applied.map((item) => item.name) },
+        'Applied database migrations',
+      );
     }
-  } else {
-    const applied = appliedMigrations(db);
-    if (applied.length === 0) {
-      throw new Error('Database is not migrated and AUTO_MIGRATE is false. Run npm run migrate.');
-    }
+  } else if (appliedMigrations(db).length === 0) {
+    throw new Error('Database is not migrated and AUTO_MIGRATE is false. Run npm run migrate.');
   }
 
   const { app, services } = createApp({ db, config, logger });
-  const useTls = Boolean(config.tlsCertPath && config.tlsKeyPath);
-  const server = useTls
-    ? https.createServer(
-        {
-          cert: fs.readFileSync(config.tlsCertPath!),
-          key: fs.readFileSync(config.tlsKeyPath!),
-        },
-        app,
-      )
-    : http.createServer(app);
-  server.requestTimeout = 30_000;
-  server.headersTimeout = 20_000;
-  server.keepAliveTimeout = 5000;
-
   const worker = startRuleWorker(
     services.ruleEngine,
     config.ruleEvaluationIntervalMs,
@@ -14303,11 +14140,47 @@ async function main(): Promise<void> {
   const sessionCleanup = setInterval(() => {
     try {
       const removed = services.auth.cleanupExpiredSessions();
-      if (removed > 0) logger.info({ removed }, 'Expired sessions removed');
+      if (removed > 0) logger.info({ tenant: tenant.host, removed }, 'Expired sessions removed');
     } catch (error) {
-      logger.error({ err: error }, 'Session cleanup failed');
+      logger.error({ tenant: tenant.host, err: error }, 'Session cleanup failed');
     }
   }, 10 * 60_000);
+
+  logger.info(
+    {
+      tenant: tenant.host,
+      database: tenant.databasePath,
+      migrations: appliedMigrations(db).length,
+      ruleIntervalMs: config.ruleEvaluationIntervalMs,
+    },
+    'Tenant initialized',
+  );
+  return { tenant, db, app, worker, sessionCleanup };
+}
+
+async function main(): Promise<void> {
+  const config = loadConfig();
+  const logger = createLogger(config);
+  const runtimes = config.tenants.map((tenant) => startTenant(tenant, config));
+
+  // Each tenant is served by its own app instance (own database); routing
+  // is by Host header, with the '*' tenant as fallback.
+  const tenantApps = runtimes.map((runtime) => ({ host: runtime.tenant.host, app: runtime.app }));
+
+  const useTls = Boolean(config.tlsCertPath && config.tlsKeyPath);
+  const handler = tenantDispatcher(tenantApps);
+  const server = useTls
+    ? https.createServer(
+        {
+          cert: fs.readFileSync(config.tlsCertPath!),
+          key: fs.readFileSync(config.tlsKeyPath!),
+        },
+        handler,
+      )
+    : http.createServer(handler);
+  server.requestTimeout = 30_000;
+  server.headersTimeout = 20_000;
+  server.keepAliveTimeout = 5000;
 
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject);
@@ -14317,9 +14190,7 @@ async function main(): Promise<void> {
   logger.info(
     {
       url: `${useTls ? 'https' : 'http'}://${config.host}:${config.port}`,
-      env: config.env,
-      database: config.databasePath,
-      migrations: appliedMigrations(db).length,
+      tenants: config.tenants.map((tenant) => tenant.host),
       ruleIntervalMs: config.ruleEvaluationIntervalMs,
     },
     'IncidentDeck is listening',
@@ -14330,12 +14201,14 @@ async function main(): Promise<void> {
     if (shuttingDown) return;
     shuttingDown = true;
     logger.info({ signal }, 'Graceful shutdown started');
-    worker.stop();
-    clearInterval(sessionCleanup);
+    for (const runtime of runtimes) {
+      runtime.worker.stop();
+      clearInterval(runtime.sessionCleanup);
+    }
 
     const forceTimer = setTimeout(() => {
       logger.error('Shutdown timed out; forcing exit');
-      closeDatabase(db);
+      for (const runtime of runtimes) closeDatabase(runtime.db);
       process.exit(1);
     }, config.shutdownTimeoutMs);
     forceTimer.unref();
@@ -14347,7 +14220,7 @@ async function main(): Promise<void> {
         exitCode = 1;
       }
       try {
-        closeDatabase(db);
+        for (const runtime of runtimes) closeDatabase(runtime.db);
       } catch (closeError) {
         logger.error({ err: closeError }, 'Database close failed');
         exitCode = 1;
@@ -14377,9 +14250,9 @@ main().catch((error) => {
 });
 ```
 
-<a id="file-070"></a>
+<a id="file-071"></a>
 
-## 70. `server/src/services/audit.ts`
+## 71. `server/src/services/audit.ts`
 
 *1.2 KiB · 60 lines · typescript*
 
@@ -14445,9 +14318,9 @@ export class AuditService {
 }
 ```
 
-<a id="file-071"></a>
+<a id="file-072"></a>
 
-## 71. `server/src/services/auth.ts`
+## 72. `server/src/services/auth.ts`
 
 *25.1 KiB · 705 lines · typescript*
 
@@ -15158,9 +15031,9 @@ export class AuthService {
 }
 ```
 
-<a id="file-072"></a>
+<a id="file-073"></a>
 
-## 72. `server/src/services/cryptoKey.ts`
+## 73. `server/src/services/cryptoKey.ts`
 
 *2.2 KiB · 52 lines · typescript*
 
@@ -15218,9 +15091,9 @@ export function decryptText(key: Buffer, payload: string): string {
 }
 ```
 
-<a id="file-073"></a>
+<a id="file-074"></a>
 
-## 73. `server/src/services/events.ts`
+## 74. `server/src/services/events.ts`
 
 *5.9 KiB · 177 lines · typescript*
 
@@ -15403,9 +15276,9 @@ export class EventService {
 }
 ```
 
-<a id="file-074"></a>
+<a id="file-075"></a>
 
-## 74. `server/src/services/incidents.ts`
+## 75. `server/src/services/incidents.ts`
 
 *23.4 KiB · 658 lines · typescript*
 
@@ -16069,9 +15942,9 @@ export class IncidentService {
 }
 ```
 
-<a id="file-075"></a>
+<a id="file-076"></a>
 
-## 75. `server/src/services/index.ts`
+## 76. `server/src/services/index.ts`
 
 *2.9 KiB · 85 lines · typescript*
 
@@ -16162,9 +16035,9 @@ export function createServices(
 }
 ```
 
-<a id="file-076"></a>
+<a id="file-077"></a>
 
-## 76. `server/src/services/notify.ts`
+## 77. `server/src/services/notify.ts`
 
 *2.2 KiB · 68 lines · typescript*
 
@@ -16238,9 +16111,9 @@ export class NotificationService {
 }
 ```
 
-<a id="file-077"></a>
+<a id="file-078"></a>
 
-## 77. `server/src/services/overview.ts`
+## 78. `server/src/services/overview.ts`
 
 *4.5 KiB · 110 lines · typescript*
 
@@ -16356,9 +16229,9 @@ export class OverviewService {
 }
 ```
 
-<a id="file-078"></a>
+<a id="file-079"></a>
 
-## 78. `server/src/services/realtime.ts`
+## 79. `server/src/services/realtime.ts`
 
 *731 B · 33 lines · typescript*
 
@@ -16397,9 +16270,9 @@ export class RealtimeHub {
 }
 ```
 
-<a id="file-079"></a>
+<a id="file-080"></a>
 
-## 79. `server/src/services/retention.ts`
+## 80. `server/src/services/retention.ts`
 
 *1.1 KiB · 36 lines · typescript*
 
@@ -16441,9 +16314,9 @@ export function pruneUnlinkedEvents(db: Db, olderThanIso: string, apply: boolean
 }
 ```
 
-<a id="file-080"></a>
+<a id="file-081"></a>
 
-## 80. `server/src/services/ruleEngine.ts`
+## 81. `server/src/services/ruleEngine.ts`
 
 *4.8 KiB · 161 lines · typescript*
 
@@ -16610,9 +16483,9 @@ export class RuleEngine {
 }
 ```
 
-<a id="file-081"></a>
+<a id="file-082"></a>
 
-## 81. `server/src/services/rules.ts`
+## 82. `server/src/services/rules.ts`
 
 *6.4 KiB · 191 lines · typescript*
 
@@ -16809,9 +16682,9 @@ export class RuleService {
 }
 ```
 
-<a id="file-082"></a>
+<a id="file-083"></a>
 
-## 82. `server/src/services/services.ts`
+## 83. `server/src/services/services.ts`
 
 *4.4 KiB · 132 lines · typescript*
 
@@ -16949,9 +16822,9 @@ export class ServiceDirectoryService {
 }
 ```
 
-<a id="file-083"></a>
+<a id="file-084"></a>
 
-## 83. `server/src/services/settings.ts`
+## 84. `server/src/services/settings.ts`
 
 *3.0 KiB · 97 lines · typescript*
 
@@ -17054,9 +16927,9 @@ export class SettingsService {
 }
 ```
 
-<a id="file-084"></a>
+<a id="file-085"></a>
 
-## 84. `server/src/services/totp.ts`
+## 85. `server/src/services/totp.ts`
 
 *2.5 KiB · 79 lines · typescript*
 
@@ -17141,9 +17014,9 @@ export function otpauthUri(secretBase32: string, accountEmail: string): string {
 }
 ```
 
-<a id="file-085"></a>
+<a id="file-086"></a>
 
-## 85. `server/src/services/workerLock.ts`
+## 86. `server/src/services/workerLock.ts`
 
 *1.7 KiB · 51 lines · typescript*
 
@@ -17200,9 +17073,50 @@ export class WorkerLock {
 }
 ```
 
-<a id="file-086"></a>
+<a id="file-087"></a>
 
-## 86. `server/src/types.ts`
+## 87. `server/src/tenantDispatcher.ts`
+
+*1.1 KiB · 33 lines · typescript*
+
+```typescript
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import type { Express, Request, Response } from 'express';
+
+export interface TenantRoute {
+  host: string;
+  app: Express;
+}
+
+/**
+ * Host-based multi-tenancy: each tenant hostname is served by its own
+ * Express app instance backed by its own SQLite database file
+ * (database-per-tenant). A tenant with host `*` is the fallback for
+ * unmatched hosts (single-tenant deployments and local development).
+ */
+export function tenantDispatcher(routes: TenantRoute[]) {
+  const fallback = routes.find((route) => route.host === '*');
+  return (req: IncomingMessage, res: ServerResponse): void => {
+    const host = (req.headers.host ?? '').split(':')[0]!.toLowerCase();
+    const route = routes.find((candidate) => candidate.host.toLowerCase() === host) ?? fallback;
+    if (!route) {
+      res.statusCode = 404;
+      res.setHeader('content-type', 'application/json');
+      res.end(
+        JSON.stringify({
+          error: { code: 'tenant_not_found', message: 'Unknown tenant host', requestId: null },
+        }),
+      );
+      return;
+    }
+    route.app(req as Request, res as Response);
+  };
+}
+```
+
+<a id="file-088"></a>
+
+## 88. `server/src/types.ts`
 
 *2.9 KiB · 113 lines · typescript*
 
@@ -17321,9 +17235,9 @@ export function parseJsonArray(value: string | null): string[] | null {
 }
 ```
 
-<a id="file-087"></a>
+<a id="file-089"></a>
 
-## 87. `server/src/validation/schemas.ts`
+## 89. `server/src/validation/schemas.ts`
 
 *11.7 KiB · 365 lines · typescript*
 
@@ -17694,9 +17608,9 @@ export function pageResult<T>(items: T[], total: number, page: number, pageSize:
 }
 ```
 
-<a id="file-088"></a>
+<a id="file-090"></a>
 
-## 88. `server/src/worker.ts`
+## 90. `server/src/worker.ts`
 
 *1.0 KiB · 46 lines · typescript*
 
@@ -17748,9 +17662,9 @@ export function startRuleWorker(
 }
 ```
 
-<a id="file-089"></a>
+<a id="file-091"></a>
 
-## 89. `server/tests/api.test.ts`
+## 91. `server/tests/api.test.ts`
 
 *15.7 KiB · 396 lines · typescript*
 
@@ -18152,9 +18066,9 @@ describe('concurrent operations', () => {
 });
 ```
 
-<a id="file-090"></a>
+<a id="file-092"></a>
 
-## 90. `server/tests/auth-security.test.ts`
+## 92. `server/tests/auth-security.test.ts`
 
 *11.7 KiB · 322 lines · typescript*
 
@@ -18482,9 +18396,9 @@ describe('rate limiting', () => {
 });
 ```
 
-<a id="file-091"></a>
+<a id="file-093"></a>
 
-## 91. `server/tests/domain.test.ts`
+## 93. `server/tests/domain.test.ts`
 
 *6.7 KiB · 192 lines · typescript*
 
@@ -18682,9 +18596,9 @@ describe('fingerprints and severity ordering', () => {
 });
 ```
 
-<a id="file-092"></a>
+<a id="file-094"></a>
 
-## 92. `server/tests/events.test.ts`
+## 94. `server/tests/events.test.ts`
 
 *7.0 KiB · 182 lines · typescript*
 
@@ -18872,9 +18786,9 @@ describe('EventService', () => {
 });
 ```
 
-<a id="file-093"></a>
+<a id="file-095"></a>
 
-## 93. `server/tests/features.test.ts`
+## 95. `server/tests/features.test.ts`
 
 *12.6 KiB · 281 lines · typescript*
 
@@ -19161,11 +19075,11 @@ describe('feature tranche', () => {
 });
 ```
 
-<a id="file-094"></a>
+<a id="file-096"></a>
 
-## 94. `server/tests/helpers.ts`
+## 96. `server/tests/helpers.ts`
 
-*7.3 KiB · 233 lines · typescript*
+*7.5 KiB · 235 lines · typescript*
 
 ```typescript
 import crypto from 'node:crypto';
@@ -19244,6 +19158,7 @@ export interface TestContextOptions {
   metadataEncryptionKey?: string;
   ruleLinkLimit?: number;
   oidc?: { issuerUrl: string; clientId: string; clientSecret: string; defaultRole?: 'viewer' | 'responder' };
+  databaseEncryptionKey?: string;
   users?: Array<{ email: string; name: string; role: Role }>;
 }
 
@@ -19272,9 +19187,10 @@ export async function createTestContext(options: TestContextOptions = {}): Promi
     OIDC_CLIENT_ID: options.oidc?.clientId ?? '',
     OIDC_CLIENT_SECRET: options.oidc?.clientSecret ?? '',
     OIDC_DEFAULT_ROLE: options.oidc?.defaultRole ?? 'viewer',
+    DATABASE_ENCRYPTION_KEY: options.databaseEncryptionKey ?? '',
     SHUTDOWN_TIMEOUT_MS: '10000',
   });
-  const db = openDatabase(databasePath);
+  const db = openDatabase(databasePath, options.databaseEncryptionKey ?? null);
   migrate(db);
   const logger = createLogger({ ...config, logLevel: 'silent', logPretty: false });
   const clock = options.clock ?? new TestClock();
@@ -19402,9 +19318,9 @@ export async function requestAsAdmin(
 }
 ```
 
-<a id="file-095"></a>
+<a id="file-097"></a>
 
-## 95. `server/tests/incidents.test.ts`
+## 97. `server/tests/incidents.test.ts`
 
 *8.6 KiB · 229 lines · typescript*
 
@@ -19639,9 +19555,9 @@ describe('IncidentService lifecycle', () => {
 });
 ```
 
-<a id="file-096"></a>
+<a id="file-098"></a>
 
-## 96. `server/tests/persistence.test.ts`
+## 98. `server/tests/persistence.test.ts`
 
 *5.2 KiB · 144 lines · typescript*
 
@@ -19791,9 +19707,9 @@ describe('database migrations and persistence', () => {
 });
 ```
 
-<a id="file-097"></a>
+<a id="file-099"></a>
 
-## 97. `server/tests/rules-engine.test.ts`
+## 99. `server/tests/rules-engine.test.ts`
 
 *10.3 KiB · 237 lines · typescript*
 
@@ -20036,9 +19952,9 @@ describe('alert rules and rule engine', () => {
 });
 ```
 
-<a id="file-098"></a>
+<a id="file-100"></a>
 
-## 98. `server/tests/scale.test.ts`
+## 100. `server/tests/scale.test.ts`
 
 *10.7 KiB · 246 lines · typescript*
 
@@ -20290,9 +20206,9 @@ describe('scale and security tranche', () => {
 });
 ```
 
-<a id="file-099"></a>
+<a id="file-101"></a>
 
-## 99. `server/tests/scale2.test.ts`
+## 101. `server/tests/scale2.test.ts`
 
 *9.7 KiB · 230 lines · typescript*
 
@@ -20528,9 +20444,148 @@ describe('remaining-work tranche', () => {
 });
 ```
 
-<a id="file-100"></a>
+<a id="file-102"></a>
 
-## 100. `web/index.html`
+## 102. `server/tests/tenancy.test.ts`
+
+*4.6 KiB · 131 lines · typescript*
+
+```typescript
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import type { AddressInfo } from 'node:net';
+import express from 'express';
+import { afterEach, describe, expect, it } from 'vitest';
+import { loadConfig } from '../src/config';
+import { closeDatabase, openDatabase } from '../src/db';
+import { migrate } from '../src/db/migrate';
+import { tenantDispatcher } from '../src/tenantDispatcher';
+
+const dirs: string[] = [];
+
+afterEach(() => {
+  for (const dir of dirs.splice(0)) {
+    try {
+      fs.rmSync(dir, { recursive: true, force: true });
+    } catch {
+      // best effort
+    }
+  }
+});
+
+function tempDir(): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'incidentdeck-tenancy-'));
+  dirs.push(dir);
+  return dir;
+}
+
+function getWithHost(port: number, host: string): Promise<{ status: number; body: string }> {
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      { host: '127.0.0.1', port, path: '/', headers: { host } },
+      (res) => {
+        let body = '';
+        res.on('data', (chunk) => {
+          body += String(chunk);
+        });
+        res.on('end', () => resolve({ status: res.statusCode ?? 0, body }));
+      },
+    );
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+describe('encryption at rest and tenancy', () => {
+  it('encrypts the database file with SQLCipher when a key is configured', () => {
+    const dir = tempDir();
+    const file = path.join(dir, 'enc.db');
+    const db = openDatabase(file, 'correct horse battery staple');
+    migrate(db);
+    db.prepare("INSERT INTO settings (key, value, updated_at) VALUES ('k', 'v', '2026-06-01T00:00:00.000Z')").run();
+    closeDatabase(db);
+
+    expect(fs.readFileSync(file).subarray(0, 15).toString('utf8')).not.toBe('SQLite format 3');
+
+    const reopened = openDatabase(file, 'correct horse battery staple');
+    const row = reopened.prepare("SELECT value FROM settings WHERE key = 'k'").get() as { value: string };
+    expect(row.value).toBe('v');
+    closeDatabase(reopened);
+
+    expect(() => {
+      const bad = openDatabase(file, 'wrong passphrase');
+      try {
+        bad.prepare("SELECT value FROM settings WHERE key = 'k'").all();
+      } finally {
+        bad.close();
+      }
+    }).toThrow();
+  });
+
+  it('keeps plain databases plain without a key', () => {
+    const dir = tempDir();
+    const file = path.join(dir, 'plain.db');
+    const db = openDatabase(file, null);
+    migrate(db);
+    closeDatabase(db);
+    expect(fs.readFileSync(file).subarray(0, 15).toString('utf8')).toBe('SQLite format 3');
+  });
+
+  it('routes by Host header to per-tenant apps with a fallback', async () => {
+    const acme = express();
+    acme.get('/', (_req, res) => res.send('acme-tenant'));
+    const fallback = express();
+    fallback.get('/', (_req, res) => res.send('default-tenant'));
+    const server = http.createServer(
+      tenantDispatcher([
+        { host: 'acme.local', app: acme },
+        { host: '*', app: fallback },
+      ]),
+    );
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    try {
+      const port = (server.address() as AddressInfo).port;
+      expect((await getWithHost(port, 'acme.local:4000')).body).toBe('acme-tenant');
+      expect((await getWithHost(port, 'unknown.local')).body).toBe('default-tenant');
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+
+    const strict = http.createServer(tenantDispatcher([{ host: 'acme.local', app: acme }]));
+    await new Promise<void>((resolve) => strict.listen(0, '127.0.0.1', resolve));
+    try {
+      const port = (strict.address() as AddressInfo).port;
+      const missing = await getWithHost(port, 'other.local');
+      expect(missing.status).toBe(404);
+      expect(missing.body).toContain('tenant_not_found');
+    } finally {
+      await new Promise<void>((resolve) => strict.close(() => resolve()));
+    }
+  });
+
+  it('parses and validates TENANTS configuration', () => {
+    const config = loadConfig({
+      NODE_ENV: 'test',
+      DATABASE_PATH: ':memory:',
+      TENANTS: 'Acme.Local=./data/acme.db, globex.local=./data/globex.db',
+    });
+    expect(config.tenants.map((tenant) => tenant.host)).toEqual(['acme.local', 'globex.local']);
+    expect(config.tenants[0]!.databasePath.endsWith('acme.db')).toBe(true);
+    expect(() =>
+      loadConfig({ NODE_ENV: 'test', DATABASE_PATH: ':memory:', TENANTS: 'a.local=./x.db,a.local=./y.db' }),
+    ).toThrow(/duplicate/i);
+    expect(() =>
+      loadConfig({ NODE_ENV: 'test', DATABASE_PATH: ':memory:', TENANTS: 'no-equals-sign' }),
+    ).toThrow(/host=database-path/);
+  });
+});
+```
+
+<a id="file-103"></a>
+
+## 103. `web/index.html`
 
 *599 B · 20 lines · html*
 
@@ -20556,9 +20611,9 @@ describe('remaining-work tranche', () => {
 </html>
 ```
 
-<a id="file-101"></a>
+<a id="file-104"></a>
 
-## 101. `web/public/favicon.svg`
+## 104. `web/public/favicon.svg`
 
 *359 B · 7 lines · xml*
 
@@ -20571,9 +20626,9 @@ describe('remaining-work tranche', () => {
 </svg>
 ```
 
-<a id="file-102"></a>
+<a id="file-105"></a>
 
-## 102. `web/src/App.tsx`
+## 105. `web/src/App.tsx`
 
 *3.1 KiB · 85 lines · tsx*
 
@@ -20664,9 +20719,9 @@ export default function App() {
 }
 ```
 
-<a id="file-103"></a>
+<a id="file-106"></a>
 
-## 103. `web/src/components/EventDrawer.tsx`
+## 106. `web/src/components/EventDrawer.tsx`
 
 *4.1 KiB · 108 lines · tsx*
 
@@ -20780,9 +20835,9 @@ export function EventDrawer({ event, onClose }: { event: EventRecord; onClose():
 }
 ```
 
-<a id="file-104"></a>
+<a id="file-107"></a>
 
-## 104. `web/src/components/EventVolumeChart.tsx`
+## 107. `web/src/components/EventVolumeChart.tsx`
 
 *1.9 KiB · 59 lines · tsx*
 
@@ -20847,9 +20902,9 @@ export function EventVolumeChart({
 }
 ```
 
-<a id="file-105"></a>
+<a id="file-108"></a>
 
-## 105. `web/src/components/Guards.tsx`
+## 108. `web/src/components/Guards.tsx`
 
 *1.8 KiB · 61 lines · tsx*
 
@@ -20916,9 +20971,9 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBo
 }
 ```
 
-<a id="file-106"></a>
+<a id="file-109"></a>
 
-## 106. `web/src/components/Icon.tsx`
+## 109. `web/src/components/Icon.tsx`
 
 *4.8 KiB · 211 lines · tsx*
 
@@ -21135,9 +21190,9 @@ export function Icon({
 }
 ```
 
-<a id="file-107"></a>
+<a id="file-110"></a>
 
-## 107. `web/src/components/IncidentRow.tsx`
+## 110. `web/src/components/IncidentRow.tsx`
 
 *1.0 KiB · 27 lines · tsx*
 
@@ -21170,9 +21225,9 @@ export function IncidentRow({ incident, compact = false }: { incident: Incident;
 }
 ```
 
-<a id="file-108"></a>
+<a id="file-111"></a>
 
-## 108. `web/src/components/Layout.tsx`
+## 111. `web/src/components/Layout.tsx`
 
 *7.9 KiB · 240 lines · tsx*
 
@@ -21418,9 +21473,9 @@ export function LoginLink() {
 }
 ```
 
-<a id="file-109"></a>
+<a id="file-112"></a>
 
-## 109. `web/src/components/Modal.tsx`
+## 112. `web/src/components/Modal.tsx`
 
 *4.5 KiB · 164 lines · tsx*
 
@@ -21590,9 +21645,9 @@ export function ConfirmDialog({
 }
 ```
 
-<a id="file-110"></a>
+<a id="file-113"></a>
 
-## 110. `web/src/components/ui.tsx`
+## 113. `web/src/components/ui.tsx`
 
 *8.2 KiB · 331 lines · tsx*
 
@@ -21929,9 +21984,9 @@ export function InlineCode({ children }: { children: ReactNode }) {
 }
 ```
 
-<a id="file-111"></a>
+<a id="file-114"></a>
 
-## 111. `web/src/context/AuthContext.tsx`
+## 114. `web/src/context/AuthContext.tsx`
 
 *3.2 KiB · 122 lines · tsx*
 
@@ -22059,9 +22114,9 @@ export function useAuth(): AuthContextValue {
 }
 ```
 
-<a id="file-112"></a>
+<a id="file-115"></a>
 
-## 112. `web/src/context/ToastContext.tsx`
+## 115. `web/src/context/ToastContext.tsx`
 
 *2.2 KiB · 79 lines · tsx*
 
@@ -22146,9 +22201,9 @@ export function useToast(): ToastContextValue {
 }
 ```
 
-<a id="file-113"></a>
+<a id="file-116"></a>
 
-## 113. `web/src/lib/api.ts`
+## 116. `web/src/lib/api.ts`
 
 *2.8 KiB · 97 lines · typescript*
 
@@ -22251,9 +22306,9 @@ const remove = <T>(path: string) => request<T>(path, { method: 'DELETE' });
 export const api = { get, post, patch, delete: remove, request };
 ```
 
-<a id="file-114"></a>
+<a id="file-117"></a>
 
-## 114. `web/src/lib/format.ts`
+## 117. `web/src/lib/format.ts`
 
 *3.7 KiB · 115 lines · typescript*
 
@@ -22374,9 +22429,9 @@ export function secondsLabel(seconds: number): string {
 }
 ```
 
-<a id="file-115"></a>
+<a id="file-118"></a>
 
-## 115. `web/src/lib/hooks.ts`
+## 118. `web/src/lib/hooks.ts`
 
 *786 B · 26 lines · typescript*
 
@@ -22408,9 +22463,9 @@ export function useNow(intervalMs = 30_000): number {
 }
 ```
 
-<a id="file-116"></a>
+<a id="file-119"></a>
 
-## 116. `web/src/main.tsx`
+## 119. `web/src/main.tsx`
 
 *315 B · 13 lines · tsx*
 
@@ -22429,9 +22484,9 @@ createRoot(document.getElementById('root')!).render(
 );
 ```
 
-<a id="file-117"></a>
+<a id="file-120"></a>
 
-## 117. `web/src/pages/AuditPage.tsx`
+## 120. `web/src/pages/AuditPage.tsx`
 
 *10.8 KiB · 261 lines · tsx*
 
@@ -22698,9 +22753,9 @@ export function AuditPage() {
 }
 ```
 
-<a id="file-118"></a>
+<a id="file-121"></a>
 
-## 118. `web/src/pages/EventsPage.tsx`
+## 121. `web/src/pages/EventsPage.tsx`
 
 *11.7 KiB · 325 lines · tsx*
 
@@ -23031,9 +23086,9 @@ function toLocalInput(iso: string): string {
 }
 ```
 
-<a id="file-119"></a>
+<a id="file-122"></a>
 
-## 119. `web/src/pages/IncidentDetailPage.tsx`
+## 122. `web/src/pages/IncidentDetailPage.tsx`
 
 *32.9 KiB · 783 lines · tsx*
 
@@ -23822,9 +23877,9 @@ function DetailSkeleton() {
 }
 ```
 
-<a id="file-120"></a>
+<a id="file-123"></a>
 
-## 120. `web/src/pages/IncidentsPage.tsx`
+## 123. `web/src/pages/IncidentsPage.tsx`
 
 *10.8 KiB · 308 lines · tsx*
 
@@ -24138,9 +24193,9 @@ export function IncidentsPage() {
 }
 ```
 
-<a id="file-121"></a>
+<a id="file-124"></a>
 
-## 121. `web/src/pages/LoginPage.tsx`
+## 124. `web/src/pages/LoginPage.tsx`
 
 *8.2 KiB · 220 lines · tsx*
 
@@ -24366,9 +24421,9 @@ export function LoginPage() {
 }
 ```
 
-<a id="file-122"></a>
+<a id="file-125"></a>
 
-## 122. `web/src/pages/OverviewPage.tsx`
+## 125. `web/src/pages/OverviewPage.tsx`
 
 *11.0 KiB · 291 lines · tsx*
 
@@ -24665,9 +24720,9 @@ function OverviewSkeleton() {
 }
 ```
 
-<a id="file-123"></a>
+<a id="file-126"></a>
 
-## 123. `web/src/pages/RulesPage.tsx`
+## 126. `web/src/pages/RulesPage.tsx`
 
 *27.1 KiB · 614 lines · tsx*
 
@@ -25287,9 +25342,9 @@ function splitList(value: string): string[] | null {
 }
 ```
 
-<a id="file-124"></a>
+<a id="file-127"></a>
 
-## 124. `web/src/pages/ServicesPage.tsx`
+## 127. `web/src/pages/ServicesPage.tsx`
 
 *17.1 KiB · 369 lines · tsx*
 
@@ -25664,9 +25719,9 @@ export function ServicesPage() {
 }
 ```
 
-<a id="file-125"></a>
+<a id="file-128"></a>
 
-## 125. `web/src/pages/SettingsPage.tsx`
+## 128. `web/src/pages/SettingsPage.tsx`
 
 *37.7 KiB · 796 lines · tsx*
 
@@ -26468,9 +26523,9 @@ export function SettingsPage() {
 }
 ```
 
-<a id="file-126"></a>
+<a id="file-129"></a>
 
-## 126. `web/src/pages/StatusPage.tsx`
+## 129. `web/src/pages/StatusPage.tsx`
 
 *3.7 KiB · 87 lines · tsx*
 
@@ -26563,9 +26618,9 @@ export function StatusPage() {
 }
 ```
 
-<a id="file-127"></a>
+<a id="file-130"></a>
 
-## 127. `web/src/styles.css`
+## 130. `web/src/styles.css`
 
 *67.0 KiB · 2404 lines · css*
 
@@ -28975,9 +29030,9 @@ code, pre, kbd {
 }
 ```
 
-<a id="file-128"></a>
+<a id="file-131"></a>
 
-## 128. `web/src/types.ts`
+## 131. `web/src/types.ts`
 
 *4.1 KiB · 176 lines · typescript*
 
@@ -29159,9 +29214,9 @@ export interface MeResponse {
 }
 ```
 
-<a id="file-129"></a>
+<a id="file-132"></a>
 
-## 129. `web/tsconfig.json`
+## 132. `web/tsconfig.json`
 
 *500 B · 21 lines · json*
 
@@ -29188,9 +29243,9 @@ export interface MeResponse {
 }
 ```
 
-<a id="file-130"></a>
+<a id="file-133"></a>
 
-## 130. `web/vite.config.mts`
+## 133. `web/vite.config.mts`
 
 *529 B · 26 lines · typescript*
 
@@ -29222,9 +29277,9 @@ export default defineConfig({
 });
 ```
 
-<a id="file-131"></a>
+<a id="file-134"></a>
 
-## 131. `.github/workflows/ci.yml`
+## 134. `.github/workflows/ci.yml`
 
 *899 B · 36 lines · yaml*
 

@@ -1,8 +1,9 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
-import Database from 'better-sqlite3';
+import Database from 'better-sqlite3-multiple-ciphers';
 import { loadConfig } from '../server/src/config';
+import { applyEncryptionKey } from '../server/src/db/index';
 import { decryptBuffer, parseEncryptionKey } from '../server/src/services/cryptoKey';
 
 let decryptedTemp: string | null = null;
@@ -39,13 +40,23 @@ async function main(): Promise<void> {
   console.error('WARNING: restoring replaces the current IncidentDeck database.');
   console.error('Ensure the IncidentDeck server is stopped before continuing.');
 
-  const verify = new Database(source, { readonly: true });
+  const verifyIntegrity = (file: string, key: string | null): string => {
+    const conn = new Database(file, { readonly: true });
+    try {
+      applyEncryptionKey(conn, key);
+      return String(conn.pragma('integrity_check', { simple: true }));
+    } finally {
+      conn.close();
+    }
+  };
+  let sourceIntegrity = '';
   try {
-    const integrity = verify.pragma('integrity_check', { simple: true });
-    if (integrity !== 'ok') throw new Error(`Backup failed integrity check: ${String(integrity)}`);
-  } finally {
-    verify.close();
+    sourceIntegrity = verifyIntegrity(source, null);
+  } catch {
+    if (!config.databaseEncryptionKey) throw new Error('Backup failed integrity check: file is not a readable database');
+    sourceIntegrity = verifyIntegrity(source, config.databaseEncryptionKey);
   }
+  if (sourceIntegrity !== 'ok') throw new Error(`Backup failed integrity check: ${sourceIntegrity}`);
 
   fs.mkdirSync(path.dirname(target), { recursive: true });
   if (fs.existsSync(target)) {
@@ -54,6 +65,7 @@ async function main(): Promise<void> {
     // Use SQLite's backup API rather than a plain file copy so committed frames
     // still present in the WAL are included in the safety snapshot.
     const safeDb = new Database(target);
+    applyEncryptionKey(safeDb, config.databaseEncryptionKey);
     try {
       await safeDb.backup(safety);
     } finally {
@@ -71,6 +83,7 @@ async function main(): Promise<void> {
   fs.renameSync(temp, target);
 
   const check = new Database(target, { readonly: true });
+  applyEncryptionKey(check, config.databaseEncryptionKey);
   try {
     const integrity = check.pragma('integrity_check', { simple: true });
     if (integrity !== 'ok') throw new Error(`Restored database failed integrity check: ${String(integrity)}`);

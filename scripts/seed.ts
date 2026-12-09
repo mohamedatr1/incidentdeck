@@ -11,7 +11,7 @@ async function main(): Promise<void> {
   const responderPassword =
     process.env.SEED_RESPONDER_PASSWORD || crypto.randomBytes(18).toString('base64url');
   const apiKey = process.env.SEED_API_KEY || `idk_${crypto.randomBytes(24).toString('base64url')}`;
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
   try {
     const result = await seedDatabase(db, config, {
       adminEmail: process.env.SEED_ADMIN_EMAIL || 'admin@incidentdeck.local',

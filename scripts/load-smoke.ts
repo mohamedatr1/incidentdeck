@@ -129,7 +129,7 @@ async function main(): Promise<void> {
     `IncidentDeck load smoke · ${DURATION_MS ? `sustained ${DURATION_MS / 1000}s` : `${EVENT_COUNT} events`}, concurrency ${CONCURRENCY}`,
   );
   const config = loadConfig(env);
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
   await seedDatabase(db, config, {
     adminEmail: ADMIN_EMAIL,
     adminPassword: ADMIN_PASSWORD,

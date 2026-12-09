@@ -3,45 +3,40 @@ import fs from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
 import { createApp } from './app';
-import { loadConfig } from './config';
-import { closeDatabase, openDatabase } from './db';
+import { loadConfig, type AppConfig, type TenantConfig } from './config';
+import { closeDatabase, openDatabase, type Db } from './db';
 import { appliedMigrations, migrate } from './db/migrate';
 import { createLogger } from './logger';
 import { WorkerLock } from './services/workerLock';
-import { startRuleWorker } from './worker';
+import { tenantDispatcher } from './tenantDispatcher';
+import { startRuleWorker, type RuleWorker } from './worker';
 
-async function main(): Promise<void> {
-  const config = loadConfig();
+interface TenantRuntime {
+  tenant: TenantConfig;
+  db: Db;
+  app: ReturnType<typeof createApp>['app'];
+  worker: RuleWorker;
+  sessionCleanup: NodeJS.Timeout;
+}
+
+function startTenant(tenant: TenantConfig, baseConfig: AppConfig): TenantRuntime {
+  const config: AppConfig = { ...baseConfig, databasePath: tenant.databasePath, tenants: [tenant] };
   const logger = createLogger(config);
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(tenant.databasePath, config.databaseEncryptionKey);
 
   if (config.autoMigrate) {
     const applied = migrate(db);
     if (applied.length > 0) {
-      logger.info({ migrations: applied.map((item) => item.name) }, 'Applied database migrations');
+      logger.info(
+        { tenant: tenant.host, migrations: applied.map((item) => item.name) },
+        'Applied database migrations',
+      );
     }
-  } else {
-    const applied = appliedMigrations(db);
-    if (applied.length === 0) {
-      throw new Error('Database is not migrated and AUTO_MIGRATE is false. Run npm run migrate.');
-    }
+  } else if (appliedMigrations(db).length === 0) {
+    throw new Error('Database is not migrated and AUTO_MIGRATE is false. Run npm run migrate.');
   }
 
   const { app, services } = createApp({ db, config, logger });
-  const useTls = Boolean(config.tlsCertPath && config.tlsKeyPath);
-  const server = useTls
-    ? https.createServer(
-        {
-          cert: fs.readFileSync(config.tlsCertPath!),
-          key: fs.readFileSync(config.tlsKeyPath!),
-        },
-        app,
-      )
-    : http.createServer(app);
-  server.requestTimeout = 30_000;
-  server.headersTimeout = 20_000;
-  server.keepAliveTimeout = 5000;
-
   const worker = startRuleWorker(
     services.ruleEngine,
     config.ruleEvaluationIntervalMs,
@@ -51,11 +46,47 @@ async function main(): Promise<void> {
   const sessionCleanup = setInterval(() => {
     try {
       const removed = services.auth.cleanupExpiredSessions();
-      if (removed > 0) logger.info({ removed }, 'Expired sessions removed');
+      if (removed > 0) logger.info({ tenant: tenant.host, removed }, 'Expired sessions removed');
     } catch (error) {
-      logger.error({ err: error }, 'Session cleanup failed');
+      logger.error({ tenant: tenant.host, err: error }, 'Session cleanup failed');
     }
   }, 10 * 60_000);
+
+  logger.info(
+    {
+      tenant: tenant.host,
+      database: tenant.databasePath,
+      migrations: appliedMigrations(db).length,
+      ruleIntervalMs: config.ruleEvaluationIntervalMs,
+    },
+    'Tenant initialized',
+  );
+  return { tenant, db, app, worker, sessionCleanup };
+}
+
+async function main(): Promise<void> {
+  const config = loadConfig();
+  const logger = createLogger(config);
+  const runtimes = config.tenants.map((tenant) => startTenant(tenant, config));
+
+  // Each tenant is served by its own app instance (own database); routing
+  // is by Host header, with the '*' tenant as fallback.
+  const tenantApps = runtimes.map((runtime) => ({ host: runtime.tenant.host, app: runtime.app }));
+
+  const useTls = Boolean(config.tlsCertPath && config.tlsKeyPath);
+  const handler = tenantDispatcher(tenantApps);
+  const server = useTls
+    ? https.createServer(
+        {
+          cert: fs.readFileSync(config.tlsCertPath!),
+          key: fs.readFileSync(config.tlsKeyPath!),
+        },
+        handler,
+      )
+    : http.createServer(handler);
+  server.requestTimeout = 30_000;
+  server.headersTimeout = 20_000;
+  server.keepAliveTimeout = 5000;
 
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject);
@@ -65,9 +96,7 @@ async function main(): Promise<void> {
   logger.info(
     {
       url: `${useTls ? 'https' : 'http'}://${config.host}:${config.port}`,
-      env: config.env,
-      database: config.databasePath,
-      migrations: appliedMigrations(db).length,
+      tenants: config.tenants.map((tenant) => tenant.host),
       ruleIntervalMs: config.ruleEvaluationIntervalMs,
     },
     'IncidentDeck is listening',
@@ -78,12 +107,14 @@ async function main(): Promise<void> {
     if (shuttingDown) return;
     shuttingDown = true;
     logger.info({ signal }, 'Graceful shutdown started');
-    worker.stop();
-    clearInterval(sessionCleanup);
+    for (const runtime of runtimes) {
+      runtime.worker.stop();
+      clearInterval(runtime.sessionCleanup);
+    }
 
     const forceTimer = setTimeout(() => {
       logger.error('Shutdown timed out; forcing exit');
-      closeDatabase(db);
+      for (const runtime of runtimes) closeDatabase(runtime.db);
       process.exit(1);
     }, config.shutdownTimeoutMs);
     forceTimer.unref();
@@ -95,7 +126,7 @@ async function main(): Promise<void> {
         exitCode = 1;
       }
       try {
-        closeDatabase(db);
+        for (const runtime of runtimes) closeDatabase(runtime.db);
       } catch (closeError) {
         logger.error({ err: closeError }, 'Database close failed');
         exitCode = 1;

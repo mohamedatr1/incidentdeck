@@ -188,7 +188,7 @@ async function main(): Promise<void> {
 
   console.log(`IncidentDeck E2E · database=${databasePath} port=${port}`);
   const config = loadConfig(env);
-  const db = openDatabase(config.databasePath);
+  const db = openDatabase(config.databasePath, config.databaseEncryptionKey);
   await seedDatabase(db, config, {
     adminEmail: ADMIN_EMAIL,
     adminPassword: ADMIN_PASSWORD,
