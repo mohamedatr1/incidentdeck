@@ -39,18 +39,9 @@ export function createServices(
   const directory = new ServiceDirectoryService(db, clock, audit);
   const realtime = new RealtimeHub();
   const events = new EventService(db, clock, audit, (event) => {
-    realtime.publish({
-      type: 'event.created',
-      data: {
-        event: {
-          id: event.id,
-          service: event.service,
-          severity: event.severity,
-          eventType: event.eventType,
-          occurredAt: event.occurredAt,
-        },
-      },
-    });
+    // Full record so the dashboard can patch its caches immediately
+    // (delta application) instead of refetching aggregates per event.
+    realtime.publish({ type: 'event.created', data: { event } });
   }, config.metadataEncryptionKey);
   const notify = new NotificationService(
     () => settings.getWebhookUrl(),
@@ -64,16 +55,7 @@ export function createServices(
     void notify.notify(event);
     realtime.publish({
       type: `incident.${event.type}`,
-      data: {
-        incident: {
-          id: event.incident.id,
-          title: event.incident.title,
-          status: event.incident.status,
-          severity: event.incident.severity,
-          service: event.incident.service,
-          environment: event.incident.environment,
-        },
-      },
+      data: { incident: event.incident },
     });
   }, config.metadataEncryptionKey, () => settings.getMaxReopens());
   const rules = new RuleService(db, clock, audit, config.metadataEncryptionKey);

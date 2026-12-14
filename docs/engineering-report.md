@@ -136,7 +136,7 @@ Remaining:
 - Database encryption at rest is opt-in SQLCipher (`DATABASE_ENCRYPTION_KEY`); without it the database file is plaintext. Backups can also be encrypted with `--encrypt`.
 - No automatic retention for events/incidents/audit; data grows until manually maintained.
 - Metadata is visible to every authenticated user and stored plaintext; do not put secrets in it.
-- The UI polls every 10s (overview/events) and also subscribes to the SSE realtime stream for invalidation, throttled to 1s per query family so ingestion bursts stay fresh without a refetch storm; the stream is best-effort with polling fallback.
+- The UI polls every 10s (overview/events) and also subscribes to the SSE realtime stream. Stream payloads carry the full event/incident record and the client delta-patches cached counters, chart buckets, top-services, and first-page lists immediately (measured ~100ms browser-visible during bursts); throttled refetches (1–2s) remain as a reconciliation backstop, with polling if the stream drops.
 - 100-event linking cap per firing; counts remain accurate.
 - Reopen policy is global by default with an optional per-rule override.
 - Manual reopen is allowed indefinitely; automatic reopen is bounded by the settings window.

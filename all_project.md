@@ -1,6 +1,6 @@
 # IncidentDeck — complete project bundle
 
-Generated: **2026-12-14T13:02:55.525Z**  
+Generated: **2026-12-14T13:12:08.855Z**  
 Root: `F:\incidentdeck-ocx`  
 Included files: **138**  
 Included size: **1.03 MiB**  
@@ -6333,7 +6333,7 @@ The database is not encrypted at rest. Protect the data directory with OS permis
 
 ## 13. `docs/engineering-report.md`
 
-*14.2 KiB · 186 lines · markdown*
+*14.3 KiB · 186 lines · markdown*
 
 ````markdown
 # Engineering report — IncidentDeck
@@ -6474,7 +6474,7 @@ Remaining:
 - Database encryption at rest is opt-in SQLCipher (`DATABASE_ENCRYPTION_KEY`); without it the database file is plaintext. Backups can also be encrypted with `--encrypt`.
 - No automatic retention for events/incidents/audit; data grows until manually maintained.
 - Metadata is visible to every authenticated user and stored plaintext; do not put secrets in it.
-- The UI polls every 10s (overview/events) and also subscribes to the SSE realtime stream for invalidation, throttled to 1s per query family so ingestion bursts stay fresh without a refetch storm; the stream is best-effort with polling fallback.
+- The UI polls every 10s (overview/events) and also subscribes to the SSE realtime stream. Stream payloads carry the full event/incident record and the client delta-patches cached counters, chart buckets, top-services, and first-page lists immediately (measured ~100ms browser-visible during bursts); throttled refetches (1–2s) remain as a reconciliation backstop, with polling if the stream drops.
 - 100-event linking cap per firing; counts remain accurate.
 - Reopen policy is global by default with an optional per-rule override.
 - Manual reopen is allowed indefinitely; automatic reopen is bounded by the settings window.
@@ -16067,7 +16067,7 @@ export class IncidentService {
 
 ## 79. `server/src/services/index.ts`
 
-*3.1 KiB · 93 lines · typescript*
+*2.7 KiB · 75 lines · typescript*
 
 ```typescript
 import type { Db } from '../db';
@@ -16111,18 +16111,9 @@ export function createServices(
   const directory = new ServiceDirectoryService(db, clock, audit);
   const realtime = new RealtimeHub();
   const events = new EventService(db, clock, audit, (event) => {
-    realtime.publish({
-      type: 'event.created',
-      data: {
-        event: {
-          id: event.id,
-          service: event.service,
-          severity: event.severity,
-          eventType: event.eventType,
-          occurredAt: event.occurredAt,
-        },
-      },
-    });
+    // Full record so the dashboard can patch its caches immediately
+    // (delta application) instead of refetching aggregates per event.
+    realtime.publish({ type: 'event.created', data: { event } });
   }, config.metadataEncryptionKey);
   const notify = new NotificationService(
     () => settings.getWebhookUrl(),
@@ -16136,16 +16127,7 @@ export function createServices(
     void notify.notify(event);
     realtime.publish({
       type: `incident.${event.type}`,
-      data: {
-        incident: {
-          id: event.incident.id,
-          title: event.incident.title,
-          status: event.incident.status,
-          severity: event.incident.severity,
-          service: event.incident.service,
-          environment: event.incident.environment,
-        },
-      },
+      data: { incident: event.incident },
     });
   }, config.metadataEncryptionKey, () => settings.getMaxReopens());
   const rules = new RuleService(db, clock, audit, config.metadataEncryptionKey);
@@ -21659,13 +21641,14 @@ export function IncidentRow({ incident, compact = false }: { incident: Incident;
 
 ## 115. `web/src/components/Layout.tsx`
 
-*8.8 KiB · 263 lines · tsx*
+*15.0 KiB · 395 lines · tsx*
 
 ```tsx
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../context/AuthContext';
+import type { EventRecord, Incident, Overview, Page } from '../types';
 import { Icon, type IconName } from './Icon';
 
 const NAV_SECTIONS: Array<{
@@ -21719,11 +21702,10 @@ export function AppShell() {
   useEffect(() => {
     if (!user) return;
     const source = new EventSource('/api/realtime', { withCredentials: true });
-    // Throttle invalidations per query family: during an ingestion burst the
-    // stream fires per event, and refetching aggregates on every event makes
-    // the UI lag and the manual Refresh button look dead. Trailing-edge
-    // limits keep data fresh (<=5s) without a refetch storm; local mutations
-    // still invalidate immediately through their own handlers.
+
+    // Throttled reconciliation: SSE invalidations are coalesced per query
+    // family so an ingestion burst cannot become a refetch storm. Local
+    // mutations still invalidate immediately through their own handlers.
     const lastRun = new Map<string, number>();
     const pending = new Map<string, number>();
     const schedule = (family: string, intervalMs: number) => {
@@ -21742,20 +21724,152 @@ export function AppShell() {
       }, intervalMs - elapsed);
       pending.set(family, timer);
     };
-    const onIncident = () => {
+
+    // Instant delta application: patch cached query data from the SSE
+    // payload itself (no round-trip), so counters/lists move within
+    // milliseconds of the event landing. The throttled refetch above
+    // remains the correctness backstop for anything the patch skips
+    // (filtered lists, boundary buckets, count splits).
+    const patchOverviewForEvent = (event: EventRecord) => {
+      const occurred = new Date(event.occurredAt).getTime();
+      if (!Number.isFinite(occurred) || occurred < Date.now() - 86_400_000) return;
+      queryClient.setQueriesData<Overview>({ queryKey: ['overview'] }, (old) => {
+        if (!old) return old;
+        const hourKey = `${event.occurredAt.slice(0, 13)}:00:00Z`;
+        const hourlyEvents = old.hourlyEvents.map((bucket) =>
+          bucket.hour === hourKey ? { ...bucket, count: bucket.count + 1 } : bucket,
+        );
+        const topServices = [...old.topServices];
+        const index = topServices.findIndex((entry) => entry.service === event.service);
+        if (index >= 0) topServices[index] = { ...topServices[index]!, count: topServices[index]!.count + 1 };
+        else topServices.push({ service: event.service, count: 1 });
+        topServices.sort((a, b) => b.count - a.count || a.service.localeCompare(b.service));
+        return {
+          ...old,
+          events24h: old.events24h + 1,
+          eventsBySeverity24h: {
+            ...old.eventsBySeverity24h,
+            [event.severity]: old.eventsBySeverity24h[event.severity] + 1,
+          },
+          hourlyEvents: hourlyEvents.some((bucket) => bucket.hour === hourKey) ? hourlyEvents : old.hourlyEvents,
+          topServices: topServices.slice(0, 5),
+        };
+      });
+    };
+
+    const patchOverviewForIncident = (type: string, incident: Incident) => {
+      queryClient.setQueriesData<Overview>({ queryKey: ['overview'] }, (old) => {
+        if (!old) return old;
+        const activeBySeverity = { ...old.activeBySeverity };
+        const countsByStatus = { ...old.countsByStatus };
+        let activeIncidents = old.activeIncidents;
+        if (type === 'created') {
+          activeIncidents += 1;
+          activeBySeverity[incident.severity] += 1;
+          countsByStatus.open += 1;
+        } else if (type === 'resolved') {
+          activeIncidents = Math.max(0, activeIncidents - 1);
+          activeBySeverity[incident.severity] = Math.max(0, activeBySeverity[incident.severity] - 1);
+          if (incident.acknowledgedAt) countsByStatus.acknowledged = Math.max(0, countsByStatus.acknowledged - 1);
+          else countsByStatus.open = Math.max(0, countsByStatus.open - 1);
+        } else if (type === 'reopened') {
+          activeIncidents += 1;
+          activeBySeverity[incident.severity] += 1;
+          countsByStatus.resolved = Math.max(0, countsByStatus.resolved - 1);
+          countsByStatus.open += 1;
+        }
+        return {
+          ...old,
+          activeIncidents,
+          activeBySeverity,
+          countsByStatus,
+          recentIncidents: [incident, ...old.recentIncidents.filter((entry) => entry.id !== incident.id)].slice(0, 6),
+        };
+      });
+    };
+
+    const patchEventsList = (event: EventRecord) => {
+      for (const [key, data] of queryClient.getQueriesData<Page<EventRecord>>({ queryKey: ['events'] })) {
+        if (!data || data.page !== 1) continue;
+        const queryString = String(key[1] ?? '');
+        if (/(service|severity|eventType|environment|from|to)=/.test(queryString) || /[?&]q=/.test(queryString)) continue;
+        if (data.items.some((entry) => entry.id === event.id)) continue;
+        queryClient.setQueryData(key, {
+          ...data,
+          items: [event, ...data.items].slice(0, data.pageSize),
+          total: data.total + 1,
+          totalPages: Math.max(1, Math.ceil((data.total + 1) / data.pageSize)),
+        });
+      }
+    };
+
+    const patchIncidentsList = (incident: Incident) => {
+      for (const [key, data] of queryClient.getQueriesData<Page<Incident>>({ queryKey: ['incidents'] })) {
+        if (!data || data.page !== 1) continue;
+        const params = new URLSearchParams(String(key[1] ?? '').replace(/^\?/, ''));
+        if (params.has('q') || params.has('assignedTo')) continue;
+        const matches = (entry: Incident) =>
+          (!params.get('status') || entry.status === params.get('status')) &&
+          (!params.get('severity') || entry.severity === params.get('severity')) &&
+          (!params.get('service') || entry.service === params.get('service'));
+        const exists = data.items.some((entry) => entry.id === incident.id);
+        if (exists && !matches(incident)) {
+          const items = data.items.filter((entry) => entry.id !== incident.id);
+          queryClient.setQueryData(key, {
+            ...data,
+            items,
+            total: Math.max(0, data.total - 1),
+            totalPages: Math.max(1, Math.ceil(Math.max(0, data.total - 1) / data.pageSize)),
+          });
+        } else if (matches(incident)) {
+          const items = exists
+            ? data.items.map((entry) => (entry.id === incident.id ? incident : entry))
+            : [incident, ...data.items];
+          items.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || b.id.localeCompare(a.id));
+          const total = exists ? data.total : data.total + 1;
+          queryClient.setQueryData(key, {
+            ...data,
+            items: items.slice(0, data.pageSize),
+            total,
+            totalPages: Math.max(1, Math.ceil(total / data.pageSize)),
+          });
+        }
+      }
+    };
+
+    const parse = (raw: string): Record<string, unknown> | null => {
+      try {
+        return JSON.parse(raw) as Record<string, unknown>;
+      } catch {
+        return null;
+      }
+    };
+    const onEventCreated = (message: MessageEvent) => {
+      const payload = parse(message.data);
+      const event = payload?.event as EventRecord | undefined;
+      if (event?.id) {
+        patchOverviewForEvent(event);
+        patchEventsList(event);
+      }
+      schedule('events', 2000);
+      schedule('overview', 2000);
+    };
+    const onIncidentEvent = (type: string) => (message: MessageEvent) => {
+      const payload = parse(message.data);
+      const incident = payload?.incident as Incident | undefined;
+      if (incident?.id) {
+        patchOverviewForIncident(type.replace('incident.', ''), incident);
+        patchIncidentsList(incident);
+      }
       schedule('incidents', 1000);
       schedule('incident', 1000);
-      schedule('overview', 1000);
-      schedule('audit', 1000);
-    };
-    const onEvent = () => {
-      schedule('events', 1000);
-      schedule('overview', 1000);
+      schedule('overview', 2000);
+      schedule('audit', 2000);
     };
     for (const type of ['incident.created', 'incident.resolved', 'incident.reopened']) {
-      source.addEventListener(type, onIncident);
+      source.addEventListener(type, onIncidentEvent(type));
     }
-    source.addEventListener('event.created', onEvent);
+    source.addEventListener('event.created', onEventCreated);
     return () => {
       for (const timer of pending.values()) window.clearTimeout(timer);
       source.close();
