@@ -113,6 +113,32 @@ describe('paging providers and priority suppression', () => {
     expect(body.message).toContain('Checkout is down');
   });
 
+  it('serves hourly overview buckets from the maintained rollup', async () => {
+    const actor = { kind: 'system' as const, label: 'test' };
+    const first = ctx.services.events.ingest(
+      actor,
+      eventPayload({ service: 'rollup-svc', occurredAt: '2026-06-01T11:15:00.000Z', idempotencyKey: 'rollup-0001' }),
+    );
+    ctx.services.events.ingest(
+      actor,
+      eventPayload({ service: 'rollup-svc', occurredAt: '2026-06-01T11:45:00.000Z', idempotencyKey: 'rollup-0002' }),
+    );
+    ctx.services.events.ingest(
+      actor,
+      eventPayload({ service: 'rollup-svc', occurredAt: '2026-06-01T10:05:00.000Z', idempotencyKey: 'rollup-0003' }),
+    );
+    const overview = ctx.services.overview.get();
+    const bucket11 = overview.hourlyEvents.find((entry) => entry.hour.startsWith('2026-06-01T11'));
+    const bucket10 = overview.hourlyEvents.find((entry) => entry.hour.startsWith('2026-06-01T10'));
+    expect(bucket11?.count).toBe(2);
+    expect(bucket10?.count).toBe(1);
+
+    // The delete trigger keeps the rollup in step with prunes.
+    ctx.db.prepare('DELETE FROM events WHERE id = ?').run(first.event.id);
+    const after = ctx.services.overview.get();
+    expect(after.hourlyEvents.find((entry) => entry.hour.startsWith('2026-06-01T11'))?.count).toBe(1);
+  });
+
   it('suppresses lower-priority firings while a higher-priority incident is active', async () => {
     const admin = await loginAgent(ctx.app, ADMIN_EMAIL);
     ctx.services.settings.update(ctx.users.admin, { suppressionWindowSeconds: 3600 });

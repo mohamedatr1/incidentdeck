@@ -1,9 +1,9 @@
 # IncidentDeck — complete project bundle
 
-Generated: **2026-12-09T23:45:01.981Z**  
+Generated: **2026-12-14T12:36:54.782Z**  
 Root: `F:\incidentdeck-ocx`  
-Included files: **136**  
-Included size: **1.02 MiB**  
+Included files: **138**  
+Included size: **1.03 MiB**  
 Output: `all_project.md`
 
 This file contains the source, tests, configuration and documentation for IncidentDeck.
@@ -57,108 +57,110 @@ Dependency caches, build outputs, databases, logs, backups and local secrets are
 - [`server/src/db/migrations/003_scale_security.sql`](#file-036)
 - [`server/src/db/migrations/004_mfa_backup_codes.sql`](#file-037)
 - [`server/src/db/migrations/005_priority_paging.sql`](#file-038)
-- [`server/src/db/repositories/apiKeys.ts`](#file-039)
-- [`server/src/db/repositories/audit.ts`](#file-040)
-- [`server/src/db/repositories/events.ts`](#file-041)
-- [`server/src/db/repositories/incidents.ts`](#file-042)
-- [`server/src/db/repositories/overview.ts`](#file-043)
-- [`server/src/db/repositories/rateLimits.ts`](#file-044)
-- [`server/src/db/repositories/rules.ts`](#file-045)
-- [`server/src/db/repositories/services.ts`](#file-046)
-- [`server/src/db/repositories/sessions.ts`](#file-047)
-- [`server/src/db/repositories/settings.ts`](#file-048)
-- [`server/src/db/repositories/users.ts`](#file-049)
-- [`server/src/db/seed.ts`](#file-050)
-- [`server/src/db/transaction.ts`](#file-051)
-- [`server/src/domain/incidents.ts`](#file-052)
-- [`server/src/domain/rules.ts`](#file-053)
-- [`server/src/errors.ts`](#file-054)
-- [`server/src/http/express.d.ts`](#file-055)
-- [`server/src/http/middleware/auth.ts`](#file-056)
-- [`server/src/http/middleware/errors.ts`](#file-057)
-- [`server/src/http/middleware/origin.ts`](#file-058)
-- [`server/src/http/middleware/rateLimit.ts`](#file-059)
-- [`server/src/http/middleware/requestContext.ts`](#file-060)
-- [`server/src/http/params.ts`](#file-061)
-- [`server/src/http/routes/auth.ts`](#file-062)
-- [`server/src/http/routes/events.ts`](#file-063)
-- [`server/src/http/routes/health.ts`](#file-064)
-- [`server/src/http/routes/incidents.ts`](#file-065)
-- [`server/src/http/routes/misc.ts`](#file-066)
-- [`server/src/http/routes/realtime.ts`](#file-067)
-- [`server/src/http/routes/rules.ts`](#file-068)
-- [`server/src/http/routes/services.ts`](#file-069)
-- [`server/src/logger.ts`](#file-070)
-- [`server/src/server.ts`](#file-071)
-- [`server/src/services/audit.ts`](#file-072)
-- [`server/src/services/auth.ts`](#file-073)
-- [`server/src/services/cryptoKey.ts`](#file-074)
-- [`server/src/services/events.ts`](#file-075)
-- [`server/src/services/incidents.ts`](#file-076)
-- [`server/src/services/index.ts`](#file-077)
-- [`server/src/services/notify.ts`](#file-078)
-- [`server/src/services/overview.ts`](#file-079)
-- [`server/src/services/realtime.ts`](#file-080)
-- [`server/src/services/retention.ts`](#file-081)
-- [`server/src/services/ruleEngine.ts`](#file-082)
-- [`server/src/services/rules.ts`](#file-083)
-- [`server/src/services/services.ts`](#file-084)
-- [`server/src/services/settings.ts`](#file-085)
-- [`server/src/services/totp.ts`](#file-086)
-- [`server/src/services/workerLock.ts`](#file-087)
-- [`server/src/tenantDispatcher.ts`](#file-088)
-- [`server/src/types.ts`](#file-089)
-- [`server/src/validation/schemas.ts`](#file-090)
-- [`server/src/worker.ts`](#file-091)
-- [`server/tests/api.test.ts`](#file-092)
-- [`server/tests/auth-security.test.ts`](#file-093)
-- [`server/tests/domain.test.ts`](#file-094)
-- [`server/tests/events.test.ts`](#file-095)
-- [`server/tests/features.test.ts`](#file-096)
-- [`server/tests/helpers.ts`](#file-097)
-- [`server/tests/incidents.test.ts`](#file-098)
-- [`server/tests/persistence.test.ts`](#file-099)
-- [`server/tests/rules-engine.test.ts`](#file-100)
-- [`server/tests/scale.test.ts`](#file-101)
-- [`server/tests/scale2.test.ts`](#file-102)
-- [`server/tests/scale3.test.ts`](#file-103)
-- [`server/tests/tenancy.test.ts`](#file-104)
+- [`server/src/db/migrations/006_perf_indexes.sql`](#file-039)
+- [`server/src/db/migrations/007_hourly_stats.sql`](#file-040)
+- [`server/src/db/repositories/apiKeys.ts`](#file-041)
+- [`server/src/db/repositories/audit.ts`](#file-042)
+- [`server/src/db/repositories/events.ts`](#file-043)
+- [`server/src/db/repositories/incidents.ts`](#file-044)
+- [`server/src/db/repositories/overview.ts`](#file-045)
+- [`server/src/db/repositories/rateLimits.ts`](#file-046)
+- [`server/src/db/repositories/rules.ts`](#file-047)
+- [`server/src/db/repositories/services.ts`](#file-048)
+- [`server/src/db/repositories/sessions.ts`](#file-049)
+- [`server/src/db/repositories/settings.ts`](#file-050)
+- [`server/src/db/repositories/users.ts`](#file-051)
+- [`server/src/db/seed.ts`](#file-052)
+- [`server/src/db/transaction.ts`](#file-053)
+- [`server/src/domain/incidents.ts`](#file-054)
+- [`server/src/domain/rules.ts`](#file-055)
+- [`server/src/errors.ts`](#file-056)
+- [`server/src/http/express.d.ts`](#file-057)
+- [`server/src/http/middleware/auth.ts`](#file-058)
+- [`server/src/http/middleware/errors.ts`](#file-059)
+- [`server/src/http/middleware/origin.ts`](#file-060)
+- [`server/src/http/middleware/rateLimit.ts`](#file-061)
+- [`server/src/http/middleware/requestContext.ts`](#file-062)
+- [`server/src/http/params.ts`](#file-063)
+- [`server/src/http/routes/auth.ts`](#file-064)
+- [`server/src/http/routes/events.ts`](#file-065)
+- [`server/src/http/routes/health.ts`](#file-066)
+- [`server/src/http/routes/incidents.ts`](#file-067)
+- [`server/src/http/routes/misc.ts`](#file-068)
+- [`server/src/http/routes/realtime.ts`](#file-069)
+- [`server/src/http/routes/rules.ts`](#file-070)
+- [`server/src/http/routes/services.ts`](#file-071)
+- [`server/src/logger.ts`](#file-072)
+- [`server/src/server.ts`](#file-073)
+- [`server/src/services/audit.ts`](#file-074)
+- [`server/src/services/auth.ts`](#file-075)
+- [`server/src/services/cryptoKey.ts`](#file-076)
+- [`server/src/services/events.ts`](#file-077)
+- [`server/src/services/incidents.ts`](#file-078)
+- [`server/src/services/index.ts`](#file-079)
+- [`server/src/services/notify.ts`](#file-080)
+- [`server/src/services/overview.ts`](#file-081)
+- [`server/src/services/realtime.ts`](#file-082)
+- [`server/src/services/retention.ts`](#file-083)
+- [`server/src/services/ruleEngine.ts`](#file-084)
+- [`server/src/services/rules.ts`](#file-085)
+- [`server/src/services/services.ts`](#file-086)
+- [`server/src/services/settings.ts`](#file-087)
+- [`server/src/services/totp.ts`](#file-088)
+- [`server/src/services/workerLock.ts`](#file-089)
+- [`server/src/tenantDispatcher.ts`](#file-090)
+- [`server/src/types.ts`](#file-091)
+- [`server/src/validation/schemas.ts`](#file-092)
+- [`server/src/worker.ts`](#file-093)
+- [`server/tests/api.test.ts`](#file-094)
+- [`server/tests/auth-security.test.ts`](#file-095)
+- [`server/tests/domain.test.ts`](#file-096)
+- [`server/tests/events.test.ts`](#file-097)
+- [`server/tests/features.test.ts`](#file-098)
+- [`server/tests/helpers.ts`](#file-099)
+- [`server/tests/incidents.test.ts`](#file-100)
+- [`server/tests/persistence.test.ts`](#file-101)
+- [`server/tests/rules-engine.test.ts`](#file-102)
+- [`server/tests/scale.test.ts`](#file-103)
+- [`server/tests/scale2.test.ts`](#file-104)
+- [`server/tests/scale3.test.ts`](#file-105)
+- [`server/tests/tenancy.test.ts`](#file-106)
 
 ### web/
-- [`web/index.html`](#file-105)
-- [`web/public/favicon.svg`](#file-106)
-- [`web/src/App.tsx`](#file-107)
-- [`web/src/components/EventDrawer.tsx`](#file-108)
-- [`web/src/components/EventVolumeChart.tsx`](#file-109)
-- [`web/src/components/Guards.tsx`](#file-110)
-- [`web/src/components/Icon.tsx`](#file-111)
-- [`web/src/components/IncidentRow.tsx`](#file-112)
-- [`web/src/components/Layout.tsx`](#file-113)
-- [`web/src/components/Modal.tsx`](#file-114)
-- [`web/src/components/ui.tsx`](#file-115)
-- [`web/src/context/AuthContext.tsx`](#file-116)
-- [`web/src/context/ToastContext.tsx`](#file-117)
-- [`web/src/lib/api.ts`](#file-118)
-- [`web/src/lib/format.ts`](#file-119)
-- [`web/src/lib/hooks.ts`](#file-120)
-- [`web/src/main.tsx`](#file-121)
-- [`web/src/pages/AuditPage.tsx`](#file-122)
-- [`web/src/pages/EventsPage.tsx`](#file-123)
-- [`web/src/pages/IncidentDetailPage.tsx`](#file-124)
-- [`web/src/pages/IncidentsPage.tsx`](#file-125)
-- [`web/src/pages/LoginPage.tsx`](#file-126)
-- [`web/src/pages/OverviewPage.tsx`](#file-127)
-- [`web/src/pages/RulesPage.tsx`](#file-128)
-- [`web/src/pages/ServicesPage.tsx`](#file-129)
-- [`web/src/pages/SettingsPage.tsx`](#file-130)
-- [`web/src/pages/StatusPage.tsx`](#file-131)
-- [`web/src/styles.css`](#file-132)
-- [`web/src/types.ts`](#file-133)
-- [`web/tsconfig.json`](#file-134)
-- [`web/vite.config.mts`](#file-135)
+- [`web/index.html`](#file-107)
+- [`web/public/favicon.svg`](#file-108)
+- [`web/src/App.tsx`](#file-109)
+- [`web/src/components/EventDrawer.tsx`](#file-110)
+- [`web/src/components/EventVolumeChart.tsx`](#file-111)
+- [`web/src/components/Guards.tsx`](#file-112)
+- [`web/src/components/Icon.tsx`](#file-113)
+- [`web/src/components/IncidentRow.tsx`](#file-114)
+- [`web/src/components/Layout.tsx`](#file-115)
+- [`web/src/components/Modal.tsx`](#file-116)
+- [`web/src/components/ui.tsx`](#file-117)
+- [`web/src/context/AuthContext.tsx`](#file-118)
+- [`web/src/context/ToastContext.tsx`](#file-119)
+- [`web/src/lib/api.ts`](#file-120)
+- [`web/src/lib/format.ts`](#file-121)
+- [`web/src/lib/hooks.ts`](#file-122)
+- [`web/src/main.tsx`](#file-123)
+- [`web/src/pages/AuditPage.tsx`](#file-124)
+- [`web/src/pages/EventsPage.tsx`](#file-125)
+- [`web/src/pages/IncidentDetailPage.tsx`](#file-126)
+- [`web/src/pages/IncidentsPage.tsx`](#file-127)
+- [`web/src/pages/LoginPage.tsx`](#file-128)
+- [`web/src/pages/OverviewPage.tsx`](#file-129)
+- [`web/src/pages/RulesPage.tsx`](#file-130)
+- [`web/src/pages/ServicesPage.tsx`](#file-131)
+- [`web/src/pages/SettingsPage.tsx`](#file-132)
+- [`web/src/pages/StatusPage.tsx`](#file-133)
+- [`web/src/styles.css`](#file-134)
+- [`web/src/types.ts`](#file-135)
+- [`web/tsconfig.json`](#file-136)
+- [`web/vite.config.mts`](#file-137)
 
 ### .github/
-- [`.github/workflows/ci.yml`](#file-136)
+- [`.github/workflows/ci.yml`](#file-138)
 
 ## Exclusions
 
@@ -212,7 +214,7 @@ Screenshots are regenerated against a seeded temporary database by `npm run test
 - **Operations UI** — warm "signal paper" workspace with an ink navigation rail and burnt-amber accent: overview, incident queue, incident detail, event explorer, rules, services, audit history and settings. Inter/JetBrains Mono bundled locally, tabular figures, flat hairline surfaces, and full keyboard/focus support. Real API data, pagination, search, filters, loading/error/empty states, confirmations and responsive layouts.
 - **Security** — Argon2id passwords, optional TOTP MFA with single-use backup codes (secrets encrypted at rest with `MFA_ENCRYPTION_KEY`), optional generic OIDC SSO, hashed opaque sessions, HTTP-only/SameSite cookies, CSRF tokens, origin checks, RBAC, database-backed rate limits, scoped/quota'd API keys, parameterized SQL, Helmet headers and safe error envelopes.
 - **Operations** — health endpoint, public status page (`/status`, names/counts only), checksummed migrations, graceful shutdown, structured logs, startup configuration validation, atomic demo seeding, event simulator, integrity-checked backup, guarded restore, and retention pruning of unlinked events (`npm run prune`).
-- **Verification** — 109 automated tests across domain, services, HTTP, security, concurrency, persistence and the scale/security tranche; a reproducible 18-assertion API end-to-end scenario that restarts the server and tests reopening; a 38-assertion browser E2E (with `--visual`) driving the real UI including Settings administration and MFA; and local load smokes (burst + sustained). CI (`.github/workflows/ci.yml`) runs the same gates.
+- **Verification** — 110 automated tests across domain, services, HTTP, security, concurrency, persistence and the scale/security tranche; a reproducible 18-assertion API end-to-end scenario that restarts the server and tests reopening; a 38-assertion browser E2E (with `--visual`) driving the real UI including Settings administration and MFA; and local load smokes (burst + sustained). CI (`.github/workflows/ci.yml`) runs the same gates.
 
 ## Quick start
 
@@ -378,7 +380,7 @@ Final verification on Windows, Node 24.14.1:
 
 ```
 npm run typecheck   → passed (server + web)
-npm test            → 12 files, 109 tests passed
+npm test            → 12 files, 110 tests passed
 npm run test:e2e    → E2E PASS — 18 assertions passed (API lifecycle, restart, reopen)
 npm run build       → server compile + Vite production build passed
 npm run test:ui -- --visual
@@ -10272,7 +10274,62 @@ INSERT INTO settings (key, value, updated_at) VALUES
 
 <a id="file-039"></a>
 
-## 39. `server/src/db/repositories/apiKeys.ts`
+## 39. `server/src/db/migrations/006_perf_indexes.sql`
+
+*479 B · 7 lines · sql*
+
+```sql
+-- Covering indexes for overview aggregates and incident time averages,
+-- so 24h/48h event windows and MTTA/MTTR scans stay index-only.
+CREATE INDEX idx_events_occurred_severity_service ON events(occurred_at, severity, service);
+CREATE INDEX idx_incidents_created_status ON incidents(created_at, status);
+CREATE INDEX idx_incidents_created_ack ON incidents(created_at, acknowledged_at, resolved_at);
+CREATE INDEX idx_incidents_status_resolved ON incidents(status, resolved_at);
+```
+
+<a id="file-040"></a>
+
+## 40. `server/src/db/migrations/007_hourly_stats.sql`
+
+*1.3 KiB · 32 lines · sql*
+
+```sql
+-- Hourly rollup maintained by triggers so the overview chart reads
+-- pre-aggregated buckets instead of grouping the whole events table
+-- (strftime over 100k rows measured ~160ms; the rollup reads ~24 rows).
+CREATE TABLE event_hourly_stats (
+  hour TEXT NOT NULL,
+  severity TEXT NOT NULL,
+  service TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (hour, severity, service)
+);
+CREATE INDEX idx_event_hourly_stats_hour ON event_hourly_stats(hour);
+
+INSERT INTO event_hourly_stats (hour, severity, service, count)
+SELECT substr(occurred_at, 1, 13) || ':00:00Z', severity, service, COUNT(*)
+FROM events
+GROUP BY 1, 2, 3;
+
+CREATE TRIGGER trg_events_stats_ai AFTER INSERT ON events BEGIN
+  INSERT INTO event_hourly_stats (hour, severity, service, count)
+  VALUES (substr(NEW.occurred_at, 1, 13) || ':00:00Z', NEW.severity, NEW.service, 1)
+  ON CONFLICT(hour, severity, service) DO UPDATE SET count = count + 1;
+END;
+
+CREATE TRIGGER trg_events_stats_ad AFTER DELETE ON events BEGIN
+  UPDATE event_hourly_stats SET count = count - 1
+  WHERE hour = substr(OLD.occurred_at, 1, 13) || ':00:00Z'
+    AND severity = OLD.severity AND service = OLD.service;
+  DELETE FROM event_hourly_stats
+  WHERE hour = substr(OLD.occurred_at, 1, 13) || ':00:00Z'
+    AND severity = OLD.severity AND service = OLD.service AND count <= 0;
+END;
+```
+
+<a id="file-041"></a>
+
+## 41. `server/src/db/repositories/apiKeys.ts`
 
 *2.6 KiB · 97 lines · typescript*
 
@@ -10375,9 +10432,9 @@ export class ApiKeyRepository {
 }
 ```
 
-<a id="file-040"></a>
+<a id="file-042"></a>
 
-## 40. `server/src/db/repositories/audit.ts`
+## 42. `server/src/db/repositories/audit.ts`
 
 *5.1 KiB · 168 lines · typescript*
 
@@ -10551,9 +10608,9 @@ export class AuditRepository {
 }
 ```
 
-<a id="file-041"></a>
+<a id="file-043"></a>
 
-## 41. `server/src/db/repositories/events.ts`
+## 43. `server/src/db/repositories/events.ts`
 
 *11.7 KiB · 349 lines · typescript*
 
@@ -10908,9 +10965,9 @@ export class EventRepository {
 }
 ```
 
-<a id="file-042"></a>
+<a id="file-044"></a>
 
-## 42. `server/src/db/repositories/incidents.ts`
+## 44. `server/src/db/repositories/incidents.ts`
 
 *14.5 KiB · 453 lines · typescript*
 
@@ -11369,11 +11426,11 @@ export class IncidentRepository {
 }
 ```
 
-<a id="file-043"></a>
+<a id="file-045"></a>
 
-## 43. `server/src/db/repositories/overview.ts`
+## 45. `server/src/db/repositories/overview.ts`
 
-*2.6 KiB · 83 lines · typescript*
+*2.7 KiB · 84 lines · typescript*
 
 ```typescript
 import type { Db } from '../index';
@@ -11424,13 +11481,14 @@ export class OverviewRepository {
   }
 
   hourlyEventCounts(since: string): Array<{ hour: string; count: number }> {
+    const hourSince = /^\d{4}-\d{2}-\d{2}T\d{2}/.test(since) ? `${since.slice(0, 13)}:00:00Z` : since;
     return this.db
       .prepare(
-        `SELECT strftime('%Y-%m-%dT%H:00:00Z', occurred_at) AS hour, COUNT(*) AS count
-         FROM events WHERE occurred_at >= ?
+        `SELECT hour, SUM(count) AS count
+         FROM event_hourly_stats WHERE hour >= ?
          GROUP BY hour ORDER BY hour ASC`,
       )
-      .all(since) as Array<{ hour: string; count: number }>;
+      .all(hourSince) as Array<{ hour: string; count: number }>;
   }
 
   topServices(since: string, limit = 5): Array<{ service: string; count: number }> {
@@ -11460,9 +11518,9 @@ export class OverviewRepository {
 }
 ```
 
-<a id="file-044"></a>
+<a id="file-046"></a>
 
-## 44. `server/src/db/repositories/rateLimits.ts`
+## 46. `server/src/db/repositories/rateLimits.ts`
 
 *1.7 KiB · 48 lines · typescript*
 
@@ -11516,9 +11574,9 @@ export class RateLimitRepository {
 }
 ```
 
-<a id="file-045"></a>
+<a id="file-047"></a>
 
-## 45. `server/src/db/repositories/rules.ts`
+## 47. `server/src/db/repositories/rules.ts`
 
 *8.5 KiB · 276 lines · typescript*
 
@@ -11800,9 +11858,9 @@ export class RuleRepository {
 }
 ```
 
-<a id="file-046"></a>
+<a id="file-048"></a>
 
-## 46. `server/src/db/repositories/services.ts`
+## 48. `server/src/db/repositories/services.ts`
 
 *6.9 KiB · 211 lines · typescript*
 
@@ -12019,9 +12077,9 @@ export class ServiceRepository {
 }
 ```
 
-<a id="file-047"></a>
+<a id="file-049"></a>
 
-## 47. `server/src/db/repositories/sessions.ts`
+## 49. `server/src/db/repositories/sessions.ts`
 
 *2.2 KiB · 81 lines · typescript*
 
@@ -12108,9 +12166,9 @@ export class SessionRepository {
 }
 ```
 
-<a id="file-048"></a>
+<a id="file-050"></a>
 
-## 48. `server/src/db/repositories/settings.ts`
+## 50. `server/src/db/repositories/settings.ts`
 
 *1.1 KiB · 37 lines · typescript*
 
@@ -12153,9 +12211,9 @@ export class SettingsRepository {
 }
 ```
 
-<a id="file-049"></a>
+<a id="file-051"></a>
 
-## 49. `server/src/db/repositories/users.ts`
+## 51. `server/src/db/repositories/users.ts`
 
 *2.9 KiB · 103 lines · typescript*
 
@@ -12264,9 +12322,9 @@ export class UserRepository {
 }
 ```
 
-<a id="file-050"></a>
+<a id="file-052"></a>
 
-## 50. `server/src/db/seed.ts`
+## 52. `server/src/db/seed.ts`
 
 *13.9 KiB · 419 lines · typescript*
 
@@ -12691,9 +12749,9 @@ export function ensureSchema(db: Db): void {
 }
 ```
 
-<a id="file-051"></a>
+<a id="file-053"></a>
 
-## 51. `server/src/db/transaction.ts`
+## 53. `server/src/db/transaction.ts`
 
 *1.7 KiB · 64 lines · typescript*
 
@@ -12763,9 +12821,9 @@ export function deferredTransaction<T>(db: Db, fn: () => T): T {
 }
 ```
 
-<a id="file-052"></a>
+<a id="file-054"></a>
 
-## 52. `server/src/domain/incidents.ts`
+## 54. `server/src/domain/incidents.ts`
 
 *1.9 KiB · 66 lines · typescript*
 
@@ -12837,9 +12895,9 @@ export function severityRank(severity: string): number {
 }
 ```
 
-<a id="file-053"></a>
+<a id="file-055"></a>
 
-## 53. `server/src/domain/rules.ts`
+## 55. `server/src/domain/rules.ts`
 
 *3.5 KiB · 109 lines · typescript*
 
@@ -12954,9 +13012,9 @@ export function isSeverity(value: string): value is Severity {
 }
 ```
 
-<a id="file-054"></a>
+<a id="file-056"></a>
 
-## 54. `server/src/errors.ts`
+## 56. `server/src/errors.ts`
 
 *1.5 KiB · 48 lines · typescript*
 
@@ -13010,9 +13068,9 @@ export function isSqliteConstraint(error: unknown): error is Error & { code: str
 }
 ```
 
-<a id="file-055"></a>
+<a id="file-057"></a>
 
-## 55. `server/src/http/express.d.ts`
+## 57. `server/src/http/express.d.ts`
 
 *242 B · 14 lines · typescript*
 
@@ -13032,9 +13090,9 @@ declare global {
 export {};
 ```
 
-<a id="file-056"></a>
+<a id="file-058"></a>
 
-## 56. `server/src/http/middleware/auth.ts`
+## 58. `server/src/http/middleware/auth.ts`
 
 *3.1 KiB · 96 lines · typescript*
 
@@ -13136,9 +13194,9 @@ export function requireCsrfIfSession(req: Request): void {
 }
 ```
 
-<a id="file-057"></a>
+<a id="file-059"></a>
 
-## 57. `server/src/http/middleware/errors.ts`
+## 59. `server/src/http/middleware/errors.ts`
 
 *2.0 KiB · 71 lines · typescript*
 
@@ -13215,9 +13273,9 @@ export function errorHandler(logger: Logger) {
 }
 ```
 
-<a id="file-058"></a>
+<a id="file-060"></a>
 
-## 58. `server/src/http/middleware/origin.ts`
+## 60. `server/src/http/middleware/origin.ts`
 
 *1.1 KiB · 39 lines · typescript*
 
@@ -13262,9 +13320,9 @@ export function originGuard(req: Request, _res: Response, next: NextFunction): v
 }
 ```
 
-<a id="file-059"></a>
+<a id="file-061"></a>
 
-## 59. `server/src/http/middleware/rateLimit.ts`
+## 61. `server/src/http/middleware/rateLimit.ts`
 
 *1.9 KiB · 63 lines · typescript*
 
@@ -13333,9 +13391,9 @@ export function createRateLimiters(config: AppConfig, db: Db): RateLimiters {
 }
 ```
 
-<a id="file-060"></a>
+<a id="file-062"></a>
 
-## 60. `server/src/http/middleware/requestContext.ts`
+## 62. `server/src/http/middleware/requestContext.ts`
 
 *1.0 KiB · 30 lines · typescript*
 
@@ -13371,9 +13429,9 @@ export function requestContext(logger: Logger) {
 }
 ```
 
-<a id="file-061"></a>
+<a id="file-063"></a>
 
-## 61. `server/src/http/params.ts`
+## 63. `server/src/http/params.ts`
 
 *435 B · 12 lines · typescript*
 
@@ -13391,9 +13449,9 @@ export function routeParam(req: Request, name: string): string {
 }
 ```
 
-<a id="file-062"></a>
+<a id="file-064"></a>
 
-## 62. `server/src/http/routes/auth.ts`
+## 64. `server/src/http/routes/auth.ts`
 
 *6.9 KiB · 211 lines · typescript*
 
@@ -13610,9 +13668,9 @@ export function authRoutes(
 }
 ```
 
-<a id="file-063"></a>
+<a id="file-065"></a>
 
-## 63. `server/src/http/routes/events.ts`
+## 65. `server/src/http/routes/events.ts`
 
 *2.8 KiB · 79 lines · typescript*
 
@@ -13697,9 +13755,9 @@ export function eventRoutes(services: ServiceContainer, logger: Logger): Router 
 }
 ```
 
-<a id="file-064"></a>
+<a id="file-066"></a>
 
-## 64. `server/src/http/routes/health.ts`
+## 66. `server/src/http/routes/health.ts`
 
 *767 B · 29 lines · typescript*
 
@@ -13734,9 +13792,9 @@ export function healthRoutes(db: Db): Router {
 }
 ```
 
-<a id="file-065"></a>
+<a id="file-067"></a>
 
-## 65. `server/src/http/routes/incidents.ts`
+## 67. `server/src/http/routes/incidents.ts`
 
 *3.6 KiB · 112 lines · typescript*
 
@@ -13854,9 +13912,9 @@ export function incidentRoutes(services: ServiceContainer): Router {
 }
 ```
 
-<a id="file-066"></a>
+<a id="file-068"></a>
 
-## 66. `server/src/http/routes/misc.ts`
+## 68. `server/src/http/routes/misc.ts`
 
 *1.5 KiB · 58 lines · typescript*
 
@@ -13920,9 +13978,9 @@ export function settingsRoutes(services: ServiceContainer): Router {
 }
 ```
 
-<a id="file-067"></a>
+<a id="file-069"></a>
 
-## 67. `server/src/http/routes/realtime.ts`
+## 69. `server/src/http/routes/realtime.ts`
 
 *1.0 KiB · 36 lines · typescript*
 
@@ -13964,9 +14022,9 @@ export function realtimeRoutes(services: ServiceContainer): Router {
 }
 ```
 
-<a id="file-068"></a>
+<a id="file-070"></a>
 
-## 68. `server/src/http/routes/rules.ts`
+## 70. `server/src/http/routes/rules.ts`
 
 *2.3 KiB · 70 lines · typescript*
 
@@ -14042,9 +14100,9 @@ export function ruleRoutes(services: ServiceContainer): Router {
 }
 ```
 
-<a id="file-069"></a>
+<a id="file-071"></a>
 
-## 69. `server/src/http/routes/services.ts`
+## 71. `server/src/http/routes/services.ts`
 
 *1.7 KiB · 51 lines · typescript*
 
@@ -14101,9 +14159,9 @@ export function serviceRoutes(services: ServiceContainer): Router {
 }
 ```
 
-<a id="file-070"></a>
+<a id="file-072"></a>
 
-## 70. `server/src/logger.ts`
+## 72. `server/src/logger.ts`
 
 *838 B · 34 lines · typescript*
 
@@ -14143,9 +14201,9 @@ export function createLogger(config: AppConfig): Logger {
 }
 ```
 
-<a id="file-071"></a>
+<a id="file-073"></a>
 
-## 71. `server/src/server.ts`
+## 73. `server/src/server.ts`
 
 *5.2 KiB · 157 lines · typescript*
 
@@ -14308,9 +14366,9 @@ main().catch((error) => {
 });
 ```
 
-<a id="file-072"></a>
+<a id="file-074"></a>
 
-## 72. `server/src/services/audit.ts`
+## 74. `server/src/services/audit.ts`
 
 *1.2 KiB · 60 lines · typescript*
 
@@ -14376,9 +14434,9 @@ export class AuditService {
 }
 ```
 
-<a id="file-073"></a>
+<a id="file-075"></a>
 
-## 73. `server/src/services/auth.ts`
+## 75. `server/src/services/auth.ts`
 
 *25.1 KiB · 705 lines · typescript*
 
@@ -15089,9 +15147,9 @@ export class AuthService {
 }
 ```
 
-<a id="file-074"></a>
+<a id="file-076"></a>
 
-## 74. `server/src/services/cryptoKey.ts`
+## 76. `server/src/services/cryptoKey.ts`
 
 *2.2 KiB · 52 lines · typescript*
 
@@ -15149,9 +15207,9 @@ export function decryptText(key: Buffer, payload: string): string {
 }
 ```
 
-<a id="file-075"></a>
+<a id="file-077"></a>
 
-## 75. `server/src/services/events.ts`
+## 77. `server/src/services/events.ts`
 
 *5.9 KiB · 177 lines · typescript*
 
@@ -15334,9 +15392,9 @@ export class EventService {
 }
 ```
 
-<a id="file-076"></a>
+<a id="file-078"></a>
 
-## 76. `server/src/services/incidents.ts`
+## 78. `server/src/services/incidents.ts`
 
 *23.6 KiB · 662 lines · typescript*
 
@@ -16004,9 +16062,9 @@ export class IncidentService {
 }
 ```
 
-<a id="file-077"></a>
+<a id="file-079"></a>
 
-## 77. `server/src/services/index.ts`
+## 79. `server/src/services/index.ts`
 
 *3.1 KiB · 93 lines · typescript*
 
@@ -16105,9 +16163,9 @@ export function createServices(
 }
 ```
 
-<a id="file-078"></a>
+<a id="file-080"></a>
 
-## 78. `server/src/services/notify.ts`
+## 80. `server/src/services/notify.ts`
 
 *4.7 KiB · 126 lines · typescript*
 
@@ -16239,9 +16297,9 @@ export class NotificationService {
 }
 ```
 
-<a id="file-079"></a>
+<a id="file-081"></a>
 
-## 79. `server/src/services/overview.ts`
+## 81. `server/src/services/overview.ts`
 
 *4.5 KiB · 110 lines · typescript*
 
@@ -16357,9 +16415,9 @@ export class OverviewService {
 }
 ```
 
-<a id="file-080"></a>
+<a id="file-082"></a>
 
-## 80. `server/src/services/realtime.ts`
+## 82. `server/src/services/realtime.ts`
 
 *731 B · 33 lines · typescript*
 
@@ -16398,9 +16456,9 @@ export class RealtimeHub {
 }
 ```
 
-<a id="file-081"></a>
+<a id="file-083"></a>
 
-## 81. `server/src/services/retention.ts`
+## 83. `server/src/services/retention.ts`
 
 *1.1 KiB · 36 lines · typescript*
 
@@ -16442,9 +16500,9 @@ export function pruneUnlinkedEvents(db: Db, olderThanIso: string, apply: boolean
 }
 ```
 
-<a id="file-082"></a>
+<a id="file-084"></a>
 
-## 82. `server/src/services/ruleEngine.ts`
+## 84. `server/src/services/ruleEngine.ts`
 
 *5.8 KiB · 180 lines · typescript*
 
@@ -16630,9 +16688,9 @@ export class RuleEngine {
 }
 ```
 
-<a id="file-083"></a>
+<a id="file-085"></a>
 
-## 83. `server/src/services/rules.ts`
+## 85. `server/src/services/rules.ts`
 
 *6.5 KiB · 193 lines · typescript*
 
@@ -16831,9 +16889,9 @@ export class RuleService {
 }
 ```
 
-<a id="file-084"></a>
+<a id="file-086"></a>
 
-## 84. `server/src/services/services.ts`
+## 86. `server/src/services/services.ts`
 
 *4.4 KiB · 132 lines · typescript*
 
@@ -16971,9 +17029,9 @@ export class ServiceDirectoryService {
 }
 ```
 
-<a id="file-085"></a>
+<a id="file-087"></a>
 
-## 85. `server/src/services/settings.ts`
+## 87. `server/src/services/settings.ts`
 
 *4.2 KiB · 121 lines · typescript*
 
@@ -17100,9 +17158,9 @@ export class SettingsService {
 }
 ```
 
-<a id="file-086"></a>
+<a id="file-088"></a>
 
-## 86. `server/src/services/totp.ts`
+## 88. `server/src/services/totp.ts`
 
 *2.5 KiB · 79 lines · typescript*
 
@@ -17187,9 +17245,9 @@ export function otpauthUri(secretBase32: string, accountEmail: string): string {
 }
 ```
 
-<a id="file-087"></a>
+<a id="file-089"></a>
 
-## 87. `server/src/services/workerLock.ts`
+## 89. `server/src/services/workerLock.ts`
 
 *1.7 KiB · 51 lines · typescript*
 
@@ -17246,9 +17304,9 @@ export class WorkerLock {
 }
 ```
 
-<a id="file-088"></a>
+<a id="file-090"></a>
 
-## 88. `server/src/tenantDispatcher.ts`
+## 90. `server/src/tenantDispatcher.ts`
 
 *1.1 KiB · 33 lines · typescript*
 
@@ -17287,9 +17345,9 @@ export function tenantDispatcher(routes: TenantRoute[]) {
 }
 ```
 
-<a id="file-089"></a>
+<a id="file-091"></a>
 
-## 89. `server/src/types.ts`
+## 91. `server/src/types.ts`
 
 *2.9 KiB · 114 lines · typescript*
 
@@ -17409,9 +17467,9 @@ export function parseJsonArray(value: string | null): string[] | null {
 }
 ```
 
-<a id="file-090"></a>
+<a id="file-092"></a>
 
-## 90. `server/src/validation/schemas.ts`
+## 92. `server/src/validation/schemas.ts`
 
 *11.9 KiB · 368 lines · typescript*
 
@@ -17785,9 +17843,9 @@ export function pageResult<T>(items: T[], total: number, page: number, pageSize:
 }
 ```
 
-<a id="file-091"></a>
+<a id="file-093"></a>
 
-## 91. `server/src/worker.ts`
+## 93. `server/src/worker.ts`
 
 *1.0 KiB · 46 lines · typescript*
 
@@ -17839,9 +17897,9 @@ export function startRuleWorker(
 }
 ```
 
-<a id="file-092"></a>
+<a id="file-094"></a>
 
-## 92. `server/tests/api.test.ts`
+## 94. `server/tests/api.test.ts`
 
 *15.7 KiB · 396 lines · typescript*
 
@@ -18243,9 +18301,9 @@ describe('concurrent operations', () => {
 });
 ```
 
-<a id="file-093"></a>
+<a id="file-095"></a>
 
-## 93. `server/tests/auth-security.test.ts`
+## 95. `server/tests/auth-security.test.ts`
 
 *11.7 KiB · 322 lines · typescript*
 
@@ -18573,9 +18631,9 @@ describe('rate limiting', () => {
 });
 ```
 
-<a id="file-094"></a>
+<a id="file-096"></a>
 
-## 94. `server/tests/domain.test.ts`
+## 96. `server/tests/domain.test.ts`
 
 *6.7 KiB · 192 lines · typescript*
 
@@ -18773,9 +18831,9 @@ describe('fingerprints and severity ordering', () => {
 });
 ```
 
-<a id="file-095"></a>
+<a id="file-097"></a>
 
-## 95. `server/tests/events.test.ts`
+## 97. `server/tests/events.test.ts`
 
 *7.0 KiB · 182 lines · typescript*
 
@@ -18963,9 +19021,9 @@ describe('EventService', () => {
 });
 ```
 
-<a id="file-096"></a>
+<a id="file-098"></a>
 
-## 96. `server/tests/features.test.ts`
+## 98. `server/tests/features.test.ts`
 
 *12.6 KiB · 281 lines · typescript*
 
@@ -19252,9 +19310,9 @@ describe('feature tranche', () => {
 });
 ```
 
-<a id="file-097"></a>
+<a id="file-099"></a>
 
-## 97. `server/tests/helpers.ts`
+## 99. `server/tests/helpers.ts`
 
 *7.5 KiB · 235 lines · typescript*
 
@@ -19495,9 +19553,9 @@ export async function requestAsAdmin(
 }
 ```
 
-<a id="file-098"></a>
+<a id="file-100"></a>
 
-## 98. `server/tests/incidents.test.ts`
+## 100. `server/tests/incidents.test.ts`
 
 *8.6 KiB · 229 lines · typescript*
 
@@ -19732,9 +19790,9 @@ describe('IncidentService lifecycle', () => {
 });
 ```
 
-<a id="file-099"></a>
+<a id="file-101"></a>
 
-## 99. `server/tests/persistence.test.ts`
+## 101. `server/tests/persistence.test.ts`
 
 *5.2 KiB · 144 lines · typescript*
 
@@ -19884,9 +19942,9 @@ describe('database migrations and persistence', () => {
 });
 ```
 
-<a id="file-100"></a>
+<a id="file-102"></a>
 
-## 100. `server/tests/rules-engine.test.ts`
+## 102. `server/tests/rules-engine.test.ts`
 
 *10.3 KiB · 237 lines · typescript*
 
@@ -20129,9 +20187,9 @@ describe('alert rules and rule engine', () => {
 });
 ```
 
-<a id="file-101"></a>
+<a id="file-103"></a>
 
-## 101. `server/tests/scale.test.ts`
+## 103. `server/tests/scale.test.ts`
 
 *10.7 KiB · 246 lines · typescript*
 
@@ -20383,9 +20441,9 @@ describe('scale and security tranche', () => {
 });
 ```
 
-<a id="file-102"></a>
+<a id="file-104"></a>
 
-## 102. `server/tests/scale2.test.ts`
+## 104. `server/tests/scale2.test.ts`
 
 *9.7 KiB · 230 lines · typescript*
 
@@ -20621,11 +20679,11 @@ describe('remaining-work tranche', () => {
 });
 ```
 
-<a id="file-103"></a>
+<a id="file-105"></a>
 
-## 103. `server/tests/scale3.test.ts`
+## 105. `server/tests/scale3.test.ts`
 
-*6.0 KiB · 160 lines · typescript*
+*7.2 KiB · 186 lines · typescript*
 
 ```typescript
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -20743,6 +20801,32 @@ describe('paging providers and priority suppression', () => {
     expect(body.message).toContain('Checkout is down');
   });
 
+  it('serves hourly overview buckets from the maintained rollup', async () => {
+    const actor = { kind: 'system' as const, label: 'test' };
+    const first = ctx.services.events.ingest(
+      actor,
+      eventPayload({ service: 'rollup-svc', occurredAt: '2026-06-01T11:15:00.000Z', idempotencyKey: 'rollup-0001' }),
+    );
+    ctx.services.events.ingest(
+      actor,
+      eventPayload({ service: 'rollup-svc', occurredAt: '2026-06-01T11:45:00.000Z', idempotencyKey: 'rollup-0002' }),
+    );
+    ctx.services.events.ingest(
+      actor,
+      eventPayload({ service: 'rollup-svc', occurredAt: '2026-06-01T10:05:00.000Z', idempotencyKey: 'rollup-0003' }),
+    );
+    const overview = ctx.services.overview.get();
+    const bucket11 = overview.hourlyEvents.find((entry) => entry.hour.startsWith('2026-06-01T11'));
+    const bucket10 = overview.hourlyEvents.find((entry) => entry.hour.startsWith('2026-06-01T10'));
+    expect(bucket11?.count).toBe(2);
+    expect(bucket10?.count).toBe(1);
+
+    // The delete trigger keeps the rollup in step with prunes.
+    ctx.db.prepare('DELETE FROM events WHERE id = ?').run(first.event.id);
+    const after = ctx.services.overview.get();
+    expect(after.hourlyEvents.find((entry) => entry.hour.startsWith('2026-06-01T11'))?.count).toBe(1);
+  });
+
   it('suppresses lower-priority firings while a higher-priority incident is active', async () => {
     const admin = await loginAgent(ctx.app, ADMIN_EMAIL);
     ctx.services.settings.update(ctx.users.admin, { suppressionWindowSeconds: 3600 });
@@ -20789,9 +20873,9 @@ describe('paging providers and priority suppression', () => {
 });
 ```
 
-<a id="file-104"></a>
+<a id="file-106"></a>
 
-## 104. `server/tests/tenancy.test.ts`
+## 106. `server/tests/tenancy.test.ts`
 
 *4.6 KiB · 131 lines · typescript*
 
@@ -20928,9 +21012,9 @@ describe('encryption at rest and tenancy', () => {
 });
 ```
 
-<a id="file-105"></a>
+<a id="file-107"></a>
 
-## 105. `web/index.html`
+## 107. `web/index.html`
 
 *599 B · 20 lines · html*
 
@@ -20956,9 +21040,9 @@ describe('encryption at rest and tenancy', () => {
 </html>
 ```
 
-<a id="file-106"></a>
+<a id="file-108"></a>
 
-## 106. `web/public/favicon.svg`
+## 108. `web/public/favicon.svg`
 
 *359 B · 7 lines · xml*
 
@@ -20971,9 +21055,9 @@ describe('encryption at rest and tenancy', () => {
 </svg>
 ```
 
-<a id="file-107"></a>
+<a id="file-109"></a>
 
-## 107. `web/src/App.tsx`
+## 109. `web/src/App.tsx`
 
 *3.1 KiB · 85 lines · tsx*
 
@@ -21064,9 +21148,9 @@ export default function App() {
 }
 ```
 
-<a id="file-108"></a>
+<a id="file-110"></a>
 
-## 108. `web/src/components/EventDrawer.tsx`
+## 110. `web/src/components/EventDrawer.tsx`
 
 *4.1 KiB · 108 lines · tsx*
 
@@ -21180,9 +21264,9 @@ export function EventDrawer({ event, onClose }: { event: EventRecord; onClose():
 }
 ```
 
-<a id="file-109"></a>
+<a id="file-111"></a>
 
-## 109. `web/src/components/EventVolumeChart.tsx`
+## 111. `web/src/components/EventVolumeChart.tsx`
 
 *1.9 KiB · 59 lines · tsx*
 
@@ -21247,9 +21331,9 @@ export function EventVolumeChart({
 }
 ```
 
-<a id="file-110"></a>
+<a id="file-112"></a>
 
-## 110. `web/src/components/Guards.tsx`
+## 112. `web/src/components/Guards.tsx`
 
 *1.8 KiB · 61 lines · tsx*
 
@@ -21316,9 +21400,9 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBo
 }
 ```
 
-<a id="file-111"></a>
+<a id="file-113"></a>
 
-## 111. `web/src/components/Icon.tsx`
+## 113. `web/src/components/Icon.tsx`
 
 *4.8 KiB · 211 lines · tsx*
 
@@ -21535,9 +21619,9 @@ export function Icon({
 }
 ```
 
-<a id="file-112"></a>
+<a id="file-114"></a>
 
-## 112. `web/src/components/IncidentRow.tsx`
+## 114. `web/src/components/IncidentRow.tsx`
 
 *1.0 KiB · 27 lines · tsx*
 
@@ -21570,11 +21654,11 @@ export function IncidentRow({ incident, compact = false }: { incident: Incident;
 }
 ```
 
-<a id="file-113"></a>
+<a id="file-115"></a>
 
-## 113. `web/src/components/Layout.tsx`
+## 115. `web/src/components/Layout.tsx`
 
-*7.9 KiB · 240 lines · tsx*
+*8.8 KiB · 263 lines · tsx*
 
 ```tsx
 import { useEffect, useRef, useState } from 'react';
@@ -21634,22 +21718,45 @@ export function AppShell() {
   useEffect(() => {
     if (!user) return;
     const source = new EventSource('/api/realtime', { withCredentials: true });
-    let timer: number | undefined;
-    const invalidate = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        void queryClient.invalidateQueries({ queryKey: ['incidents'] });
-        void queryClient.invalidateQueries({ queryKey: ['incident'] });
-        void queryClient.invalidateQueries({ queryKey: ['overview'] });
-        void queryClient.invalidateQueries({ queryKey: ['events'] });
-        void queryClient.invalidateQueries({ queryKey: ['audit'] });
-      }, 250);
+    // Throttle invalidations per query family: during an ingestion burst the
+    // stream fires per event, and refetching aggregates on every event makes
+    // the UI lag and the manual Refresh button look dead. Trailing-edge
+    // limits keep data fresh (<=5s) without a refetch storm; local mutations
+    // still invalidate immediately through their own handlers.
+    const lastRun = new Map<string, number>();
+    const pending = new Map<string, number>();
+    const schedule = (family: string, intervalMs: number) => {
+      const now = Date.now();
+      const elapsed = now - (lastRun.get(family) ?? 0);
+      if (elapsed >= intervalMs) {
+        lastRun.set(family, now);
+        void queryClient.invalidateQueries({ queryKey: [family] });
+        return;
+      }
+      if (pending.has(family)) return;
+      const timer = window.setTimeout(() => {
+        pending.delete(family);
+        lastRun.set(family, Date.now());
+        void queryClient.invalidateQueries({ queryKey: [family] });
+      }, intervalMs - elapsed);
+      pending.set(family, timer);
     };
-    for (const type of ['incident.created', 'incident.resolved', 'incident.reopened', 'event.created']) {
-      source.addEventListener(type, invalidate);
+    const onIncident = () => {
+      schedule('incidents', 2000);
+      schedule('incident', 2000);
+      schedule('overview', 5000);
+      schedule('audit', 5000);
+    };
+    const onEvent = () => {
+      schedule('events', 5000);
+      schedule('overview', 5000);
+    };
+    for (const type of ['incident.created', 'incident.resolved', 'incident.reopened']) {
+      source.addEventListener(type, onIncident);
     }
+    source.addEventListener('event.created', onEvent);
     return () => {
-      window.clearTimeout(timer);
+      for (const timer of pending.values()) window.clearTimeout(timer);
       source.close();
     };
   }, [user, queryClient]);
@@ -21818,9 +21925,9 @@ export function LoginLink() {
 }
 ```
 
-<a id="file-114"></a>
+<a id="file-116"></a>
 
-## 114. `web/src/components/Modal.tsx`
+## 116. `web/src/components/Modal.tsx`
 
 *4.5 KiB · 164 lines · tsx*
 
@@ -21990,9 +22097,9 @@ export function ConfirmDialog({
 }
 ```
 
-<a id="file-115"></a>
+<a id="file-117"></a>
 
-## 115. `web/src/components/ui.tsx`
+## 117. `web/src/components/ui.tsx`
 
 *8.2 KiB · 331 lines · tsx*
 
@@ -22329,9 +22436,9 @@ export function InlineCode({ children }: { children: ReactNode }) {
 }
 ```
 
-<a id="file-116"></a>
+<a id="file-118"></a>
 
-## 116. `web/src/context/AuthContext.tsx`
+## 118. `web/src/context/AuthContext.tsx`
 
 *3.2 KiB · 122 lines · tsx*
 
@@ -22459,9 +22566,9 @@ export function useAuth(): AuthContextValue {
 }
 ```
 
-<a id="file-117"></a>
+<a id="file-119"></a>
 
-## 117. `web/src/context/ToastContext.tsx`
+## 119. `web/src/context/ToastContext.tsx`
 
 *2.2 KiB · 79 lines · tsx*
 
@@ -22546,9 +22653,9 @@ export function useToast(): ToastContextValue {
 }
 ```
 
-<a id="file-118"></a>
+<a id="file-120"></a>
 
-## 118. `web/src/lib/api.ts`
+## 120. `web/src/lib/api.ts`
 
 *2.8 KiB · 97 lines · typescript*
 
@@ -22651,9 +22758,9 @@ const remove = <T>(path: string) => request<T>(path, { method: 'DELETE' });
 export const api = { get, post, patch, delete: remove, request };
 ```
 
-<a id="file-119"></a>
+<a id="file-121"></a>
 
-## 119. `web/src/lib/format.ts`
+## 121. `web/src/lib/format.ts`
 
 *3.7 KiB · 115 lines · typescript*
 
@@ -22774,9 +22881,9 @@ export function secondsLabel(seconds: number): string {
 }
 ```
 
-<a id="file-120"></a>
+<a id="file-122"></a>
 
-## 120. `web/src/lib/hooks.ts`
+## 122. `web/src/lib/hooks.ts`
 
 *786 B · 26 lines · typescript*
 
@@ -22808,9 +22915,9 @@ export function useNow(intervalMs = 30_000): number {
 }
 ```
 
-<a id="file-121"></a>
+<a id="file-123"></a>
 
-## 121. `web/src/main.tsx`
+## 123. `web/src/main.tsx`
 
 *315 B · 13 lines · tsx*
 
@@ -22829,9 +22936,9 @@ createRoot(document.getElementById('root')!).render(
 );
 ```
 
-<a id="file-122"></a>
+<a id="file-124"></a>
 
-## 122. `web/src/pages/AuditPage.tsx`
+## 124. `web/src/pages/AuditPage.tsx`
 
 *10.8 KiB · 261 lines · tsx*
 
@@ -23098,9 +23205,9 @@ export function AuditPage() {
 }
 ```
 
-<a id="file-123"></a>
+<a id="file-125"></a>
 
-## 123. `web/src/pages/EventsPage.tsx`
+## 125. `web/src/pages/EventsPage.tsx`
 
 *11.7 KiB · 325 lines · tsx*
 
@@ -23431,9 +23538,9 @@ function toLocalInput(iso: string): string {
 }
 ```
 
-<a id="file-124"></a>
+<a id="file-126"></a>
 
-## 124. `web/src/pages/IncidentDetailPage.tsx`
+## 126. `web/src/pages/IncidentDetailPage.tsx`
 
 *32.9 KiB · 783 lines · tsx*
 
@@ -24222,9 +24329,9 @@ function DetailSkeleton() {
 }
 ```
 
-<a id="file-125"></a>
+<a id="file-127"></a>
 
-## 125. `web/src/pages/IncidentsPage.tsx`
+## 127. `web/src/pages/IncidentsPage.tsx`
 
 *10.8 KiB · 308 lines · tsx*
 
@@ -24538,9 +24645,9 @@ export function IncidentsPage() {
 }
 ```
 
-<a id="file-126"></a>
+<a id="file-128"></a>
 
-## 126. `web/src/pages/LoginPage.tsx`
+## 128. `web/src/pages/LoginPage.tsx`
 
 *8.2 KiB · 220 lines · tsx*
 
@@ -24766,9 +24873,9 @@ export function LoginPage() {
 }
 ```
 
-<a id="file-127"></a>
+<a id="file-129"></a>
 
-## 127. `web/src/pages/OverviewPage.tsx`
+## 129. `web/src/pages/OverviewPage.tsx`
 
 *11.0 KiB · 291 lines · tsx*
 
@@ -25065,9 +25172,9 @@ function OverviewSkeleton() {
 }
 ```
 
-<a id="file-128"></a>
+<a id="file-130"></a>
 
-## 128. `web/src/pages/RulesPage.tsx`
+## 130. `web/src/pages/RulesPage.tsx`
 
 *28.2 KiB · 632 lines · tsx*
 
@@ -25705,9 +25812,9 @@ function splitList(value: string): string[] | null {
 }
 ```
 
-<a id="file-129"></a>
+<a id="file-131"></a>
 
-## 129. `web/src/pages/ServicesPage.tsx`
+## 131. `web/src/pages/ServicesPage.tsx`
 
 *17.1 KiB · 369 lines · tsx*
 
@@ -26082,9 +26189,9 @@ export function ServicesPage() {
 }
 ```
 
-<a id="file-130"></a>
+<a id="file-132"></a>
 
-## 130. `web/src/pages/SettingsPage.tsx`
+## 132. `web/src/pages/SettingsPage.tsx`
 
 *39.7 KiB · 825 lines · tsx*
 
@@ -26915,9 +27022,9 @@ export function SettingsPage() {
 }
 ```
 
-<a id="file-131"></a>
+<a id="file-133"></a>
 
-## 131. `web/src/pages/StatusPage.tsx`
+## 133. `web/src/pages/StatusPage.tsx`
 
 *3.7 KiB · 87 lines · tsx*
 
@@ -27010,9 +27117,9 @@ export function StatusPage() {
 }
 ```
 
-<a id="file-132"></a>
+<a id="file-134"></a>
 
-## 132. `web/src/styles.css`
+## 134. `web/src/styles.css`
 
 *67.0 KiB · 2404 lines · css*
 
@@ -29422,9 +29529,9 @@ code, pre, kbd {
 }
 ```
 
-<a id="file-133"></a>
+<a id="file-135"></a>
 
-## 133. `web/src/types.ts`
+## 135. `web/src/types.ts`
 
 *4.2 KiB · 179 lines · typescript*
 
@@ -29609,9 +29716,9 @@ export interface MeResponse {
 }
 ```
 
-<a id="file-134"></a>
+<a id="file-136"></a>
 
-## 134. `web/tsconfig.json`
+## 136. `web/tsconfig.json`
 
 *500 B · 21 lines · json*
 
@@ -29638,9 +29745,9 @@ export interface MeResponse {
 }
 ```
 
-<a id="file-135"></a>
+<a id="file-137"></a>
 
-## 135. `web/vite.config.mts`
+## 137. `web/vite.config.mts`
 
 *529 B · 26 lines · typescript*
 
@@ -29672,9 +29779,9 @@ export default defineConfig({
 });
 ```
 
-<a id="file-136"></a>
+<a id="file-138"></a>
 
-## 136. `.github/workflows/ci.yml`
+## 138. `.github/workflows/ci.yml`
 
 *1023 B · 38 lines · yaml*
 

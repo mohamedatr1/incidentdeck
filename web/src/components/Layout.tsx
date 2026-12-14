@@ -55,22 +55,45 @@ export function AppShell() {
   useEffect(() => {
     if (!user) return;
     const source = new EventSource('/api/realtime', { withCredentials: true });
-    let timer: number | undefined;
-    const invalidate = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        void queryClient.invalidateQueries({ queryKey: ['incidents'] });
-        void queryClient.invalidateQueries({ queryKey: ['incident'] });
-        void queryClient.invalidateQueries({ queryKey: ['overview'] });
-        void queryClient.invalidateQueries({ queryKey: ['events'] });
-        void queryClient.invalidateQueries({ queryKey: ['audit'] });
-      }, 250);
+    // Throttle invalidations per query family: during an ingestion burst the
+    // stream fires per event, and refetching aggregates on every event makes
+    // the UI lag and the manual Refresh button look dead. Trailing-edge
+    // limits keep data fresh (<=5s) without a refetch storm; local mutations
+    // still invalidate immediately through their own handlers.
+    const lastRun = new Map<string, number>();
+    const pending = new Map<string, number>();
+    const schedule = (family: string, intervalMs: number) => {
+      const now = Date.now();
+      const elapsed = now - (lastRun.get(family) ?? 0);
+      if (elapsed >= intervalMs) {
+        lastRun.set(family, now);
+        void queryClient.invalidateQueries({ queryKey: [family] });
+        return;
+      }
+      if (pending.has(family)) return;
+      const timer = window.setTimeout(() => {
+        pending.delete(family);
+        lastRun.set(family, Date.now());
+        void queryClient.invalidateQueries({ queryKey: [family] });
+      }, intervalMs - elapsed);
+      pending.set(family, timer);
     };
-    for (const type of ['incident.created', 'incident.resolved', 'incident.reopened', 'event.created']) {
-      source.addEventListener(type, invalidate);
+    const onIncident = () => {
+      schedule('incidents', 2000);
+      schedule('incident', 2000);
+      schedule('overview', 5000);
+      schedule('audit', 5000);
+    };
+    const onEvent = () => {
+      schedule('events', 5000);
+      schedule('overview', 5000);
+    };
+    for (const type of ['incident.created', 'incident.resolved', 'incident.reopened']) {
+      source.addEventListener(type, onIncident);
     }
+    source.addEventListener('event.created', onEvent);
     return () => {
-      window.clearTimeout(timer);
+      for (const timer of pending.values()) window.clearTimeout(timer);
       source.close();
     };
   }, [user, queryClient]);

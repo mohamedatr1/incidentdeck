@@ -46,13 +46,14 @@ export class OverviewRepository {
   }
 
   hourlyEventCounts(since: string): Array<{ hour: string; count: number }> {
+    const hourSince = /^\d{4}-\d{2}-\d{2}T\d{2}/.test(since) ? `${since.slice(0, 13)}:00:00Z` : since;
     return this.db
       .prepare(
-        `SELECT strftime('%Y-%m-%dT%H:00:00Z', occurred_at) AS hour, COUNT(*) AS count
-         FROM events WHERE occurred_at >= ?
+        `SELECT hour, SUM(count) AS count
+         FROM event_hourly_stats WHERE hour >= ?
          GROUP BY hour ORDER BY hour ASC`,
       )
-      .all(since) as Array<{ hour: string; count: number }>;
+      .all(hourSince) as Array<{ hour: string; count: number }>;
   }
 
   topServices(since: string, limit = 5): Array<{ service: string; count: number }> {
