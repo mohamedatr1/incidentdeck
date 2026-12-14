@@ -217,10 +217,12 @@ export function AppShell() {
       }
       schedule('incidents', 1000);
       schedule('incident', 1000);
+      schedule('incident-activity', 1000);
+      schedule('incident-events', 1000);
       schedule('overview', 2000);
       schedule('audit', 2000);
     };
-    for (const type of ['incident.created', 'incident.resolved', 'incident.reopened']) {
+    for (const type of ['incident.created', 'incident.resolved', 'incident.reopened', 'incident.updated']) {
       source.addEventListener(type, onIncidentEvent(type));
     }
     source.addEventListener('event.created', onEventCreated);

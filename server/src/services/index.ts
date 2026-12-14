@@ -52,7 +52,9 @@ export function createServices(
     config.pagerDutyRoutingKey,
   );
   const incidents = new IncidentService(db, clock, audit, (event) => {
-    void notify.notify(event);
+    // 'updated' (a further firing on an active incident) is realtime-only:
+    // paging/webhook consumers only hear about created/resolved/reopened.
+    if (event.type !== 'updated') void notify.notify(event);
     realtime.publish({
       type: `incident.${event.type}`,
       data: { incident: event.incident },

@@ -195,7 +195,7 @@ Final verification on Windows, Node 24.14.1:
 
 ```
 npm run typecheck   → passed (server + web)
-npm test            → 12 files, 110 tests passed
+npm test            → 12 files, 111 tests passed
 npm run test:e2e    → E2E PASS — 18 assertions passed (API lifecycle, restart, reopen)
 npm run build       → server compile + Vite production build passed
 npm run test:ui -- --visual

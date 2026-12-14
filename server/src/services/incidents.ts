@@ -45,7 +45,7 @@ function transitionAppError(error: unknown): never {
 }
 
 export interface IncidentEventNotification {
-  type: 'created' | 'resolved' | 'reopened';
+  type: 'created' | 'resolved' | 'reopened' | 'updated';
   incident: IncidentRecord;
 }
 
@@ -598,7 +598,7 @@ export class IncidentService {
       });
       return { incident: this.get(incidentId), action: 'created' as const };
     });
-    if (raiseResult.action === 'created' || raiseResult.action === 'reopened') {
+    if (raiseResult.action === 'created' || raiseResult.action === 'reopened' || raiseResult.action === 'updated') {
       this.onIncidentEvent?.({ type: raiseResult.action, incident: raiseResult.incident });
     }
     return raiseResult;

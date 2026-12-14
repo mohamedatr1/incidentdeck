@@ -67,6 +67,7 @@ export function IncidentsPage() {
     queryKey: ['incidents', query],
     queryFn: () => api.get<Page<Incident>>(`/incidents${query}`),
     placeholderData: (previous) => previous,
+    refetchInterval: 10_000,
   });
   const services = useQuery({
     queryKey: ['services'],

@@ -1,6 +1,6 @@
 # IncidentDeck — complete project bundle
 
-Generated: **2026-12-14T13:12:08.855Z**  
+Generated: **2026-12-14T13:38:41.872Z**  
 Root: `F:\incidentdeck-ocx`  
 Included files: **138**  
 Included size: **1.03 MiB**  
@@ -15447,7 +15447,7 @@ function transitionAppError(error: unknown): never {
 }
 
 export interface IncidentEventNotification {
-  type: 'created' | 'resolved' | 'reopened';
+  type: 'created' | 'resolved' | 'reopened' | 'updated';
   incident: IncidentRecord;
 }
 
@@ -16000,7 +16000,7 @@ export class IncidentService {
       });
       return { incident: this.get(incidentId), action: 'created' as const };
     });
-    if (raiseResult.action === 'created' || raiseResult.action === 'reopened') {
+    if (raiseResult.action === 'created' || raiseResult.action === 'reopened' || raiseResult.action === 'updated') {
       this.onIncidentEvent?.({ type: raiseResult.action, incident: raiseResult.incident });
     }
     return raiseResult;
@@ -16067,7 +16067,7 @@ export class IncidentService {
 
 ## 79. `server/src/services/index.ts`
 
-*2.7 KiB · 75 lines · typescript*
+*2.9 KiB · 77 lines · typescript*
 
 ```typescript
 import type { Db } from '../db';
@@ -16124,7 +16124,9 @@ export function createServices(
     config.pagerDutyRoutingKey,
   );
   const incidents = new IncidentService(db, clock, audit, (event) => {
-    void notify.notify(event);
+    // 'updated' (a further firing on an active incident) is realtime-only:
+    // paging/webhook consumers only hear about created/resolved/reopened.
+    if (event.type !== 'updated') void notify.notify(event);
     realtime.publish({
       type: `incident.${event.type}`,
       data: { incident: event.incident },
@@ -20666,7 +20668,7 @@ describe('remaining-work tranche', () => {
 
 ## 105. `server/tests/scale3.test.ts`
 
-*7.2 KiB · 186 lines · typescript*
+*10.1 KiB · 251 lines · typescript*
 
 ```typescript
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -20674,6 +20676,7 @@ import request from 'supertest';
 import { NotificationService } from '../src/services/notify';
 import {
   ADMIN_EMAIL,
+  TEST_PASSWORD,
   createRuleInput,
   createTestContext,
   eventPayload,
@@ -20852,6 +20855,70 @@ describe('paging providers and priority suppression', () => {
     const afterSecond = ctx.services.incidents.list({ page: 1, pageSize: 10 });
     expect(afterSecond.total).toBe(2);
     expect(afterSecond.items.find((entry) => entry.id !== incident.id)?.ruleId).toBe(low.body.rule.id);
+  });
+
+  it('publishes incident.updated over SSE when an active incident fires again', async () => {
+    const admin = await loginAgent(ctx.app, ADMIN_EMAIL);
+    const rule = await admin.agent
+      .post('/api/rules')
+      .set('x-csrf-token', admin.csrfToken)
+      .send(createRuleInput({ name: 'SSE update rule', servicePattern: 'upd-svc', threshold: 1, cooldownSeconds: 0 }));
+    expect(rule.status).toBe(201);
+
+    const server = ctx.app.listen(0);
+    try {
+      const address = server.address();
+      if (!address || typeof address === 'string') throw new Error('no ephemeral port');
+      const base = `http://127.0.0.1:${address.port}`;
+      const login = await fetch(`${base}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: ADMIN_EMAIL, password: TEST_PASSWORD }),
+      });
+      expect(login.status).toBe(200);
+      const cookie = String(login.headers.getSetCookie()[0] ?? '').split(';')[0]!;
+      await login.body?.cancel();
+
+      const controller = new AbortController();
+      const stream = await fetch(`${base}/api/realtime`, { headers: { cookie }, signal: controller.signal });
+      expect(stream.status).toBe(200);
+      const reader = stream.body!.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      const pump = (async () => {
+        for (;;) {
+          const chunk = await reader.read();
+          if (chunk.done) return;
+          buffer += decoder.decode(chunk.value, { stream: true });
+          if (buffer.includes('incident.updated')) return;
+        }
+      })();
+
+      const first = await request(ctx.app)
+        .post('/api/events')
+        .set('x-api-key', ctx.apiKey)
+        .send(eventPayload({ service: 'upd-svc', idempotencyKey: 'upd-0001' }));
+      expect(first.status).toBe(201);
+      const incidentId = ctx.services.incidents.list({ page: 1, pageSize: 5 }).items[0]!.id;
+
+      ctx.clock.advanceSeconds(2);
+      const second = await request(ctx.app)
+        .post('/api/events')
+        .set('x-api-key', ctx.apiKey)
+        .send(eventPayload({ service: 'upd-svc', idempotencyKey: 'upd-0002' }));
+      expect(second.status).toBe(201);
+
+      await Promise.race([
+        pump,
+        new Promise((_resolve, reject) => setTimeout(() => reject(new Error('incident.updated not received')), 10000)),
+      ]);
+      expect(buffer).toContain('incident.created');
+      expect(buffer).toContain('incident.updated');
+      expect(buffer).toContain(incidentId);
+      controller.abort();
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
   });
 });
 ```
@@ -21641,7 +21708,7 @@ export function IncidentRow({ incident, compact = false }: { incident: Incident;
 
 ## 115. `web/src/components/Layout.tsx`
 
-*15.0 KiB · 395 lines · tsx*
+*15.1 KiB · 397 lines · tsx*
 
 ```tsx
 import { useEffect, useRef, useState } from 'react';
@@ -21863,10 +21930,12 @@ export function AppShell() {
       }
       schedule('incidents', 1000);
       schedule('incident', 1000);
+      schedule('incident-activity', 1000);
+      schedule('incident-events', 1000);
       schedule('overview', 2000);
       schedule('audit', 2000);
     };
-    for (const type of ['incident.created', 'incident.resolved', 'incident.reopened']) {
+    for (const type of ['incident.created', 'incident.resolved', 'incident.reopened', 'incident.updated']) {
       source.addEventListener(type, onIncidentEvent(type));
     }
     source.addEventListener('event.created', onEventCreated);
@@ -24448,7 +24517,7 @@ function DetailSkeleton() {
 
 ## 127. `web/src/pages/IncidentsPage.tsx`
 
-*10.8 KiB · 308 lines · tsx*
+*10.9 KiB · 309 lines · tsx*
 
 ```tsx
 import { useEffect, useState } from 'react';
@@ -24520,6 +24589,7 @@ export function IncidentsPage() {
     queryKey: ['incidents', query],
     queryFn: () => api.get<Page<Incident>>(`/incidents${query}`),
     placeholderData: (previous) => previous,
+    refetchInterval: 10_000,
   });
   const services = useQuery({
     queryKey: ['services'],
