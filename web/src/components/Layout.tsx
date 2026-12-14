@@ -79,14 +79,14 @@ export function AppShell() {
       pending.set(family, timer);
     };
     const onIncident = () => {
-      schedule('incidents', 2000);
-      schedule('incident', 2000);
-      schedule('overview', 5000);
-      schedule('audit', 5000);
+      schedule('incidents', 1000);
+      schedule('incident', 1000);
+      schedule('overview', 1000);
+      schedule('audit', 1000);
     };
     const onEvent = () => {
-      schedule('events', 5000);
-      schedule('overview', 5000);
+      schedule('events', 1000);
+      schedule('overview', 1000);
     };
     for (const type of ['incident.created', 'incident.resolved', 'incident.reopened']) {
       source.addEventListener(type, onIncident);

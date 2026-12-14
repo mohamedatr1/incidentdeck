@@ -68,7 +68,7 @@ export function EventsPage() {
   const events = useQuery({
     queryKey: ['events', query],
     queryFn: () => api.get<Page<EventRecord>>(`/events${query}`),
-    refetchInterval: 30_000,
+    refetchInterval: 10_000,
     placeholderData: (previous) => previous,
   });
   const services = useQuery({
@@ -199,7 +199,7 @@ export function EventsPage() {
               updateParam('to', toIso(event.target.value))
             }
           />
-          <span className="live-inline"><span className="live-dot" /> Refresh every 30s</span>
+          <span className="live-inline"><span className="live-dot" /> Live updates · refreshes every 10s</span>
         </div>
       </div>
 

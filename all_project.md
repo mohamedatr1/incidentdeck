@@ -1,6 +1,6 @@
 # IncidentDeck — complete project bundle
 
-Generated: **2026-12-14T12:36:54.782Z**  
+Generated: **2026-12-14T13:02:55.525Z**  
 Root: `F:\incidentdeck-ocx`  
 Included files: **138**  
 Included size: **1.03 MiB**  
@@ -6333,7 +6333,7 @@ The database is not encrypted at rest. Protect the data directory with OS permis
 
 ## 13. `docs/engineering-report.md`
 
-*14.1 KiB · 186 lines · markdown*
+*14.2 KiB · 186 lines · markdown*
 
 ````markdown
 # Engineering report — IncidentDeck
@@ -6474,7 +6474,7 @@ Remaining:
 - Database encryption at rest is opt-in SQLCipher (`DATABASE_ENCRYPTION_KEY`); without it the database file is plaintext. Backups can also be encrypted with `--encrypt`.
 - No automatic retention for events/incidents/audit; data grows until manually maintained.
 - Metadata is visible to every authenticated user and stored plaintext; do not put secrets in it.
-- The UI polls every 30s and also subscribes to the SSE realtime stream for invalidation; the stream is best-effort with polling fallback.
+- The UI polls every 10s (overview/events) and also subscribes to the SSE realtime stream for invalidation, throttled to 1s per query family so ingestion bursts stay fresh without a refetch storm; the stream is best-effort with polling fallback.
 - 100-event linking cap per firing; counts remain accurate.
 - Reopen policy is global by default with an optional per-rule override.
 - Manual reopen is allowed indefinitely; automatic reopen is bounded by the settings window.
@@ -13982,7 +13982,7 @@ export function settingsRoutes(services: ServiceContainer): Router {
 
 ## 69. `server/src/http/routes/realtime.ts`
 
-*1.0 KiB · 36 lines · typescript*
+*1.1 KiB · 37 lines · typescript*
 
 ```typescript
 import { Router } from 'express';
@@ -14002,6 +14002,7 @@ export function realtimeRoutes(services: ServiceContainer): Router {
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('Connection', 'keep-alive');
     res.flushHeaders?.();
+    res.socket?.setNoDelay(true);
     res.write('event: ready\ndata: {"ok":true}\n\n');
 
     const unsubscribe = services.realtime.subscribe((event) => {
@@ -21085,7 +21086,7 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 10_000,
-      refetchOnWindowFocus: false,
+      refetchOnWindowFocus: true,
       retry: (failureCount, error) => {
         if (error instanceof ApiError && error.status < 500) return false;
         return failureCount < 1;
@@ -21742,14 +21743,14 @@ export function AppShell() {
       pending.set(family, timer);
     };
     const onIncident = () => {
-      schedule('incidents', 2000);
-      schedule('incident', 2000);
-      schedule('overview', 5000);
-      schedule('audit', 5000);
+      schedule('incidents', 1000);
+      schedule('incident', 1000);
+      schedule('overview', 1000);
+      schedule('audit', 1000);
     };
     const onEvent = () => {
-      schedule('events', 5000);
-      schedule('overview', 5000);
+      schedule('events', 1000);
+      schedule('overview', 1000);
     };
     for (const type of ['incident.created', 'incident.resolved', 'incident.reopened']) {
       source.addEventListener(type, onIncident);
@@ -23282,7 +23283,7 @@ export function EventsPage() {
   const events = useQuery({
     queryKey: ['events', query],
     queryFn: () => api.get<Page<EventRecord>>(`/events${query}`),
-    refetchInterval: 30_000,
+    refetchInterval: 10_000,
     placeholderData: (previous) => previous,
   });
   const services = useQuery({
@@ -23413,7 +23414,7 @@ export function EventsPage() {
               updateParam('to', toIso(event.target.value))
             }
           />
-          <span className="live-inline"><span className="live-dot" /> Refresh every 30s</span>
+          <span className="live-inline"><span className="live-dot" /> Live updates · refreshes every 10s</span>
         </div>
       </div>
 
@@ -24898,7 +24899,7 @@ export function OverviewPage() {
   const overview = useQuery({
     queryKey: ['overview'],
     queryFn: () => api.get<Overview>('/overview'),
-    refetchInterval: 30_000,
+    refetchInterval: 10_000,
   });
   const audit = useQuery({
     queryKey: ['audit', 'recent-overview'],

@@ -16,7 +16,7 @@ export function OverviewPage() {
   const overview = useQuery({
     queryKey: ['overview'],
     queryFn: () => api.get<Overview>('/overview'),
-    refetchInterval: 30_000,
+    refetchInterval: 10_000,
   });
   const audit = useQuery({
     queryKey: ['audit', 'recent-overview'],

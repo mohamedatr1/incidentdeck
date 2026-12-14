@@ -15,6 +15,7 @@ export function realtimeRoutes(services: ServiceContainer): Router {
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('Connection', 'keep-alive');
     res.flushHeaders?.();
+    res.socket?.setNoDelay(true);
     res.write('event: ready\ndata: {"ok":true}\n\n');
 
     const unsubscribe = services.realtime.subscribe((event) => {
